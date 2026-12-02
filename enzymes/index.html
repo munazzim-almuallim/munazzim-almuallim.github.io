@@ -460,6 +460,7 @@ input[type=range]{accent-color:var(--mc)}
 @media(max-width:700px){.pr{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}.pr .pm,.pr .pill{grid-column:2;justify-self:start}}
 .mhead:not(:has(.obj)){display:block}
 .note.ext{background:var(--warn-l);color:#5E3510;margin:18px 0 0}
+.mhead{display:block!important}.mhead .obj{margin-top:16px;max-width:560px}
 </style></head>
 <body>
 <div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
@@ -1066,7 +1067,11 @@ VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h
  <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li>
  <li>MLS-201 lecture: <i>Enzymes, Categories and Properties</i>. Dr. Amany Almars, 2026.</li></ol>
  <p style="font-size:14px;color:var(--mut)">In-text marker <span class="mono">[1]</span> refers to the course textbook. No page numbers are given because they were not verified against a printed copy.</p></section>
-<section class="sec"><h2>AI disclosure</h2><div class="ai"><p style="margin:0 0 10px">AI tools were used during the development of this interactive learning resource. Claude (Anthropic) assisted with drafting educational text, generating assessment questions, and supporting website development. Selected scientific illustrations (the home-page image, the six module banners and Figure 1.1) were generated using <span class="ph">[image generation tool — name to be added]</span>. The animated enzyme, substrate and inhibitor shapes, the charts, diagrams and the kinetics laboratory were drawn and implemented in code.</p><p style="margin:0;font-size:14px;color:var(--mut)">The core content follows the lecture and the syllabus guide. Parts marked “Extension” go beyond the lectures and follow the textbook. Students should check key facts against the lecture notes and the textbook.</p></div></section>
+<section class="sec"><h2>AI disclosure</h2><div class="tw"><table><thead><tr><th>Tool</th><th>Used for</th></tr></thead><tbody>
+<tr><td><b>Google Gemini</b></td><td>Generating the images: home page, six module banners and Figure 1.1.</td></tr>
+<tr><td><b>Claude</b> (Anthropic)</td><td>Help with drafting text, quiz questions and website code.</td></tr>
+<tr><td><b>Student</b></td><td>Project idea, choice of topics, checking against the lecture and textbook.</td></tr></tbody></table></div>
+<p style="font-size:14px;color:var(--mut);margin:10px 0 0">The animations, charts and kinetics lab are drawn in code. Please check key facts against the lecture notes and the textbook.</p></section>
 <section class="sec"><h2>About this site</h2><div class="note">Hand-written HTML, CSS and JavaScript with no frameworks or tracking. Progress is stored only on your own device (browser storage) and can be cleared below.</div><div class="row" style="margin-top:12px"><button class="btn o s" id="clr">Reset my progress</button><span id="clrm" style="font-size:13.5px;color:var(--mut)"></span></div></section>`,
  init:()=>{$('#clr').onclick=()=>{const s=Store.s;s.done={};s.visited={};s.known=[];s.review=[];s.best=null;s.last=null;s.wrong=[];Store.save();renderShell();$('#clrm').textContent='Progress has been reset.'}}};
 
