@@ -443,6 +443,22 @@ input[type=range]{accent-color:var(--mc)}
 .face.fr{background:linear-gradient(150deg,var(--mc),color-mix(in srgb,var(--mc) 55%,#14213D))}
 .face.bk{border-color:var(--mc)}
 .qbar i,.meter i{background:var(--mc)}
+
+/* simplified wayfinding */
+.where{display:none!important}
+.sec.tl,.sec.tl.last{margin:44px 0 0!important;padding:0!important;border:0!important;background:none!important}
+.sec.tl>.sh::before{display:none!important}
+.toc{position:static}
+.pg{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin:22px 0 8px}
+.path{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--mc,var(--teal));border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.pr:hover{border-color:var(--ink);border-left-color:var(--mc,var(--teal));transform:translateX(2px)}
+.pr .pn{font:700 16px var(--mono);color:var(--mc,var(--teal))}
+.pr .pt b{display:block;font:600 17px/1.25 var(--serif)}.pr .pt small{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+.pr .pm{font-size:13px;color:var(--mut);white-space:nowrap}
+.foot-link{margin:18px 0 0;font-size:14.5px}
+@media(max-width:700px){.pr{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}.pr .pm,.pr .pill{grid-column:2;justify-self:start}}
+.mhead:not(:has(.obj)){display:block}
 </style></head>
 <body>
 <div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
@@ -629,9 +645,9 @@ function overall(){const s=Store.s;const m=MODULES.filter(x=>s.done[x.id]).lengt
 
 /* ===== Shell ===== */
 const ROUTES=[['home','Overview','home'],...MODULES.map(m=>[m.id,m.title,m.n]),['lab','Kinetics Laboratory','lab'],['cards','Flashcards','cards'],['quiz','Knowledge Assessment','quiz'],['refs','Sources & Credits','book']];
-function navHTML(){const s=Store.s;let h='<a href="#/home" data-r="home"><span class="no">—</span>Overview</a><div class="g">1 · Learn</div>';
+function navHTML(){const s=Store.s;let h='<a href="#/home" data-r="home"><span class="no">⌂</span>Overview</a><div class="g">Learn</div>';
  MODULES.forEach(m=>{const st=s.done[m.id]?'d':s.visited[m.id]?'v':'';h+=`<a href="#/${m.id}" data-r="${m.id}" style="--mc:${MC[m.id]}"><span class="no">${m.n}</span>${m.title}<span class="st ${st}" aria-label="${st==='d'?'Completed':st==='v'?'Started':'Not started'}"></span></a>`});
- h+='<div class="g">2–3 · Practise &amp; test</div><a href="#/lab" data-r="lab"><span class="no">H</span>Kinetics Laboratory</a><a href="#/cards" data-r="cards"><span class="no">I</span>Flashcards</a><a href="#/quiz" data-r="quiz"><span class="no">J</span>Knowledge Assessment</a><div class="g">Academic</div><a href="#/refs" data-r="refs"><span class="no">K</span>Sources &amp; Credits</a>';
+ h+='<div class="g">Practise and test</div><a href="#/lab" data-r="lab"><span class="no">07</span>Kinetics Lab</a><a href="#/cards" data-r="cards"><span class="no">08</span>Flashcards</a><a href="#/quiz" data-r="quiz"><span class="no">09</span>Quiz</a><div class="g">About</div><a href="#/refs" data-r="refs"><span class="no">i</span>Sources &amp; Credits</a>';
  return h}
 function ring(p,size=44){const r=size/2-4,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#E9E4D6" stroke-width="4"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#0B6B66" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" font-size="11" font-weight="700" fill="#14213D" font-family="JetBrains Mono,monospace">${p}%</text></svg>`}
 function sideHTML(){const o=overall();return `<a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8FD3CC" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#8FD3CC" stroke="none"/></svg></span><span><span>MLS-201 · KAU</span><b>Enzymes</b></span></a>
@@ -863,31 +879,22 @@ function initZy(){let t1;const z=$('#zy');$('#zyb').onclick=()=>{if(z.classList.
 
 /* ===== Views ===== */
 const VIEWS={};
-VIEWS.home={html:()=>{const s=Store.s,o=overall();return `
+VIEWS.home={html:()=>{const s=Store.s;
+const row=(href,n,t,d,meta,st,c)=>`<a class="pr" href="${href}" style="--mc:${c}"><span class="pn">${n}</span><span class="pt"><b>${t}</b><small>${d}</small></span><span class="pm">${meta}</span>${st?`<span class="pill ${st[0]}">${st[1]}</span>`:''}</a>`;
+return `
 <section class="hero"><div><div class="kick">MLS-201 Biochemistry</div><h1>Enzymes</h1>
- <p class="tag">Understand the mechanisms. <i>Explore the kinetics.</i> Master the concepts.</p>
- <p>Six short modules, an interactive kinetics lab, ${F.length} flashcards and a ${Q.length}-question assessment.</p>
- <div class="row"><a class="btn" href="#/m1">Start Learning →</a><a class="btn o" href="#/lab">Explore Interactive Lab</a></div>
- </div></div>
+ <p class="tag">A study resource to learn, practise and test the basics of enzymes.</p>
+ <p>Made for MLS-201 students: six short modules, a kinetics lab, ${F.length} flashcards and a ${Q.length}-question quiz.</p>
+ <div class="row"><a class="btn" href="#/m1">Start with Module 1 →</a><a class="btn o" href="#/quiz">Go to the quiz</a></div>
+ </div>
  <figure class="hfig hero-img"><img src="img/hero.jpg" alt="Three-dimensional surface of an enzyme with a substrate molecule bound in its active site" width="1600" height="1195"><figcaption>An enzyme with its substrate bound in the active site.</figcaption></figure></section>
+<section class="sec"><h2>Course path</h2><p class="sub" style="margin-bottom:14px">Follow the steps in order, 1 to 9. Your progress is saved on this device.</p>
+ <h3 class="pg">Learn</h3><div class="path">${MODULES.map(m=>{const st=s.done[m.id]?['d','Done']:s.visited[m.id]?['v','Started']:null;return row('#/'+m.id,m.n,m.title,sci(m.short),'≈ '+m.time+' min',st,MC[m.id])}).join('')}</div>
+ <h3 class="pg">Practise and test</h3><div class="path">${row('#/lab','07','Kinetics Lab','Run 6 experiments and see how Km and Vmax change.','Interactive',null,MC.lab)}${row('#/cards','08','Flashcards',F.length+' cards by module.',s.known.length+' / '+F.length+' known',null,MC.cards)}${row('#/quiz','09','Quiz',Q.length+' questions with a report at the end.',s.best==null?'Not taken':'Best '+Math.round(s.best/Q.length*100)+'%',null,MC.quiz)}</div>
+ <p class="foot-link"><a href="#/refs">Sources, AI disclosure and project information →</a></p></section>
 <section class="about" aria-labelledby="abt"><div class="about-l"><div class="kick" id="abt">About this project</div><h2>Why I made this resource</h2>
  <p>Enzyme terms are easy to confuse: the six classes, K<sub>m</sub> and V<sub>max</sub>, and the types of inhibition. I made this resource so my classmates can <b>see</b> how enzymes work, <b>experiment</b> with kinetics, and <b>test themselves</b>, all in one place.</p></div>
- <div class="idcard"><div class="row1"><span>Prepared by</span><b>Abdullah Salem Al-Saadi</b></div><div class="row1"><span>Student ID</span><b class="mono">2639094</b></div><div class="row1"><span>Course</span><b>MLS-201 Biochemistry</b></div><div class="row1"><span>Activity</span><b>Interactive Learning Resource</b></div><div class="row1"><span>Institution</span><b>King Abdulaziz University · Faculty of Applied Medical Sciences</b></div><div class="row1"><span>Academic year</span><b>2026–2027</b></div></div></section>
-<div class="stats"><div class="stat">${ring(o.pct,54)}<span><b style="font:600 15px var(--sans);display:block;color:var(--ink)">Overall progress</b>Modules, flashcards and quiz</span></div>
- <div class="stat"><b>${o.m}/6</b><span>Modules completed<div class="meter"><i style="width:${o.m/6*100}%"></i></div></span></div>
- <div class="stat"><b>${s.best==null?'—':Math.round(s.best/Q.length*100)+'%'}</b><span>Best assessment score<br>${s.known.length}/${F.length} flashcards known</span></div></div>
-<section class="sec"><h2>How to use this site</h2><div class="steps3">
- <a href="#/m1" style="--mc:#0B8A7F"><i>1</i><b>Learn</b><span>Go through the six modules: short notes, animations and quick checks.</span></a>
- <a href="#/lab" style="--mc:#C98A12"><i>2</i><b>Practise</b><span>Run experiments in the Kinetics Lab and see how K<sub>m</sub> and V<sub>max</sub> change.</span></a>
- <a href="#/quiz" style="--mc:#2F6FD0"><i>3</i><b>Test yourself</b><span>Revise with ${F.length} flashcards, then take the ${Q.length}-question assessment.</span></a></div></section>
-<section class="sec"><h2>Step 1 · Learning modules</h2>
- <div class="mods">${MODULES.map(m=>{const st=s.done[m.id]?['d','Completed']:s.visited[m.id]?['v','In progress']:['','Not started'];return `<a class="mod" href="#/${m.id}" style="--mc:${MC[m.id]}"><div class="top"><span class="n">${m.n}</span><span class="pill ${st[0]}">${st[1]}</span></div><h3>${m.title}</h3><p>${sci(m.short)}</p><div class="ft"><span>≈ ${m.time} min</span><b>Open module →</b></div></a>`}).join('')}</div></section>
-<section class="sec"><h2>Steps 2 and 3 · Practise and test</h2><div class="quick">
- <a class="qa" href="#/lab" style="--mc:#C98A12">${ICONS.lab}<span><b>Kinetics Lab</b><span>Six preset experiments</span></span></a>
- <a class="qa" href="#/cards" style="--mc:#6D4FC2">${ICONS.cards}<span><b>Flashcards</b><span>${F.length} cards · ${s.known.length} known</span></span></a>
- <a class="qa" href="#/quiz" style="--mc:#2F6FD0">${ICONS.quiz}<span><b>Quiz</b><span>${Q.length} questions</span></span></a>
- <a class="qa" href="#/quiz/review" style="--mc:#C2416B">${ICONS.rev}<span><b>Review Mistakes</b><span>${s.wrong.length?s.wrong.length+' to review':'None yet'}</span></span></a></div></section>`}};
-
+ <div class="idcard"><div class="row1"><span>Prepared by</span><b>Abdullah Salem Al-Saadi</b></div><div class="row1"><span>Student ID</span><b class="mono">2639094</b></div><div class="row1"><span>Course</span><b>MLS-201 Biochemistry</b></div><div class="row1"><span>Activity</span><b>Interactive Learning Resource</b></div><div class="row1"><span>Institution</span><b>King Abdulaziz University · Faculty of Applied Medical Sciences</b></div><div class="row1"><span>Academic year</span><b>2026–2027</b></div></div></section>`}};
 VIEWS.m1={html:()=>{const m=MODULES[0];return modHead(m)+`
 <section class="sec">${H('watch','The catalytic cycle','Play it, or step through with the arrows.')}${playerHTML()}</section>
 <section class="sec">${H('read','Key concepts','Tap “More” for detail.')}
@@ -934,7 +941,7 @@ VIEWS.m4={html:()=>{const m=MODULES[3];return modHead(m)+`
   mmChart($('#m4c'),{K0:k.K0,V0:k.V0,Ka:k.Ka,Va:k.Va,S:p.S});$('#m4i').innerHTML=interpret(p,k)};
   ['k4','v4','e4','s4'].forEach(i=>$('#'+i).oninput=u);u();bindFoot(MODULES[3])}};
 
-VIEWS.lab={html:()=>`<header class="mhead"><div><div class="kick">H · Interactive laboratory</div><h1>Enzyme Kinetics Lab</h1><p class="lead">Explore how enzyme parameters influence reaction velocity.</p></div>
+VIEWS.lab={html:()=>`<header class="mhead"><div><div class="kick">Step 7 · Interactive lab</div><h1>Enzyme Kinetics Lab</h1><p class="lead">Explore how enzyme parameters influence reaction velocity.</p></div>
  <div class="obj"><b>How to use</b><ul><li>Pick an experiment or move the sliders</li><li>Record runs to compare them</li></ul></div></header>
 <section class="sec" style="margin-top:26px">${H('try','Step 1 · Choose an experiment','')}<div class="presets" role="group" aria-label="Preset experiments">${[['01','Normal kinetics'],['02','Increased Km'],['03','Increased Vmax'],['04','Competitive inhibition'],['05','Pure noncompetitive'],['06','Mixed inhibition']].map((x,i)=>`<button data-p="${i}" aria-pressed="false"><b>Experiment ${x[0]}</b>${sci(x[1])}</button>`).join('')}</div></section>
 <section class="sec" style="margin-top:28px">${H('check','Step 2 · Read the result','')}<div class="labgrid"><div>
@@ -995,7 +1002,7 @@ VIEWS.m6={html:()=>{const m=MODULES[5];return modHead(m)+`
  $$('#ench .chip').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);bindChecks(SCEN);bindFoot(MODULES[5])}};
 
 /* Flashcards */
-VIEWS.cards={html:()=>`<header class="mhead"><div><div class="kick">I · Practice</div><h1>Flashcards</h1><p class="lead">${F.length} cards, by module.</p></div><div class="obj"><b>Your progress</b><div style="font:600 28px var(--mono);margin-top:4px" id="fkn"></div><div class="meter"><i id="fkm"></i></div></div></header>
+VIEWS.cards={html:()=>`<header class="mhead"><div><div class="kick">Step 8 · Practise</div><h1>Flashcards</h1><p class="lead">${F.length} cards, by module.</p></div><div class="obj"><b>Your progress</b><div style="font:600 28px var(--mono);margin-top:4px" id="fkn"></div><div class="meter"><i id="fkm"></i></div></div></header>
 <section class="sec fc-wrap" style="margin-top:26px"><p class="howto">Tap the card to flip · mark <b>Known</b> or <b>Need review</b>.</p><div class="chips" id="fch"></div>
  <button class="flip" id="flip" aria-label="Flip card"><div class="in"><div class="face fr"><small id="fm"></small><div class="t" id="ft"></div><div class="h">Click or press Space to reveal</div></div><div class="face bk"><small id="fm2" style="color:var(--teal)"></small><div class="d" id="fb"></div></div></div></button>
  <div class="fbar"><span class="cnt" id="fcnt"></span><button class="ib" id="fpv" aria-label="Previous card"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="ib" id="fsh" aria-label="Shuffle"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h3l6 8h3M2 12h3l6-8h3"/></svg></button><button class="ib" id="fnx" aria-label="Next card"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -1019,7 +1026,7 @@ VIEWS.cards={html:()=>`<header class="mhead"><div><div class="kick">I · Practic
  addEventListener('keydown',key);cleanups.push(()=>removeEventListener('keydown',key));build();chips();r()}};
 
 /* Quiz */
-VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">J · Assessment</div><h1>Knowledge Assessment</h1><p class="lead">${Q.length} questions across all six modules.</p></div><div class="obj"><b>Format</b><ul><li>One question per screen, one best answer</li><li>Feedback and explanation after each answer</li><li>Report with performance by topic</li></ul></div></header><section class="sec qwrap" id="qz" style="margin-top:26px"></section>`,
+VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">Step 9 · Test yourself</div><h1>Knowledge Assessment</h1><p class="lead">${Q.length} questions across all six modules.</p></div><div class="obj"><b>Format</b><ul><li>One question per screen, one best answer</li><li>Feedback and explanation after each answer</li><li>Report with performance by topic</li></ul></div></header><section class="sec qwrap" id="qz" style="margin-top:26px"></section>`,
  init:(sub)=>{const s=Store.s;let order=[],qi=0,ans=[],mode='full';const box=$('#qz');
  const start=(ids,m)=>{mode=m;order=shuffle(ids).map(id=>({id,perm:shuffle([0,1,2,3])}));qi=0;ans=[];q()};
  const intro=()=>{box.innerHTML=`<div class="card"><h2 style="margin:0 0 6px;font-size:24px">Ready to start?</h2><p style="color:var(--mut);margin:0 0 14px">${Q.length} questions in random order, with feedback after each answer.</p>
@@ -1046,7 +1053,7 @@ VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">J · Assessme
   if($('#qre'))$('#qre').onclick=()=>start(wrong,'review');$('#qnew').onclick=()=>start(Q.map((_,i)=>i),'full');window.scrollTo(0,0)};
  if(sub==='review'){if(s.wrong.length)start(s.wrong.slice(),'review');else box.innerHTML=`<div class="card empty"><b>No mistakes to review yet</b>Take the assessment first; any questions you answer incorrectly will appear here.<br><br><button class="btn" id="qs0">Start the assessment</button></div>`,$('#qs0').onclick=()=>start(Q.map((_,i)=>i),'full')}else intro()}};
 
-VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">K · Academic</div><h1>Sources &amp; Credits</h1><p class="lead">References, AI disclosure and project information.</p></div><div class="obj"><b>Project</b><ul><li>MLS-201 Biochemistry — Interactive Learning Resource</li><li>Abdullah Salem Al-Saadi · ID 2639094</li><li>King Abdulaziz University, Faculty of Applied Medical Sciences, 2026–2027</li></ul></div></header>
+VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h1>Sources &amp; Credits</h1><p class="lead">References, AI disclosure and project information.</p></div><div class="obj"><b>Project</b><ul><li>MLS-201 Biochemistry — Interactive Learning Resource</li><li>Abdullah Salem Al-Saadi · ID 2639094</li><li>King Abdulaziz University, Faculty of Applied Medical Sciences, 2026–2027</li></ul></div></header>
 <section class="sec refs"><h2>Supplied references</h2><ol>
  <li id="r1">Champe PC, Harvey RA. <i>Lippincott's Illustrated Reviews: Biochemistry</i>. 5th ed. Lippincott Williams &amp; Wilkins; 2011. Enzymes chapter.</li>
  <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li>
