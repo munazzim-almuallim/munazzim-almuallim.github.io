@@ -657,7 +657,7 @@ function ring(p,size=44){const r=size/2-4,c=2*Math.PI*r;return `<svg width="${si
 function sideHTML(){const o=overall();return `<a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8FD3CC" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#8FD3CC" stroke="none"/></svg></span><span><span>MLS-201 · KAU</span><b>Enzymes</b></span></a>
  <div class="prog">${ring(o.pct)}<div><b>Learning progress</b><span>${o.m} of 6 modules complete</span></div></div>
  <nav class="nav" aria-label="Learning navigation">${navHTML()}</nav>
- <div class="who">Prepared by <b>Abdullah Salem Al-Saadi</b><br>ID 2639094 · MLS-201 Biochemistry<br>King Abdulaziz University · 2026–2027</div>`}
+ <div class="who">Prepared by <b>Abdollh Salem Alsaedi</b><br>ID 2639094 · MLS-201 Biochemistry<br>King Abdulaziz University · 2026–2027</div>`}
 function renderShell(){$('#side').innerHTML=sideHTML();$('#dpn').innerHTML=sideHTML()+'<button class="btn o s" id="dclose">Close menu</button>';$('#pc').textContent=overall().pct+'%';
  $('#dclose').onclick=closeDrawer;markNav()}
 function markNav(){const r=cur();$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));$$('.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.t===r||(a.dataset.t==='home'&&/^m\d|home|refs/.test(r))))}
@@ -898,7 +898,7 @@ return `
  <p class="foot-link"><a href="#/refs">Sources, AI disclosure and project information →</a></p></section>
 <section class="about" aria-labelledby="abt"><div class="about-l"><div class="kick" id="abt">About this project</div><h2>Why I made this resource</h2>
  <p>Enzyme terms are easy to confuse: the six classes, K<sub>m</sub> and V<sub>max</sub>, and the types of inhibition. I made this resource so my classmates can <b>see</b> how enzymes work, <b>experiment</b> with kinetics, and <b>test themselves</b>, all in one place.</p></div>
- <div class="idcard"><div class="row1"><span>Prepared by</span><b>Abdullah Salem Al-Saadi</b></div><div class="row1"><span>Student ID</span><b class="mono">2639094</b></div><div class="row1"><span>Course</span><b>MLS-201 Biochemistry</b></div><div class="row1"><span>Activity</span><b>Interactive Learning Resource</b></div><div class="row1"><span>Institution</span><b>King Abdulaziz University · Faculty of Applied Medical Sciences</b></div><div class="row1"><span>Academic year</span><b>2026–2027</b></div></div></section>`}};
+ <div class="idcard"><div class="row1"><span>Prepared by</span><b>Abdollh Salem Alsaedi</b></div><div class="row1"><span>Student ID</span><b class="mono">2639094</b></div><div class="row1"><span>Course</span><b>MLS-201 Biochemistry</b></div><div class="row1"><span>Activity</span><b>Interactive Learning Resource</b></div><div class="row1"><span>Institution</span><b>King Abdulaziz University · Faculty of Applied Medical Sciences</b></div><div class="row1"><span>Academic year</span><b>2026–2027</b></div></div></section>`}};
 VIEWS.m1={html:()=>{const m=MODULES[0];return modHead(m)+`
 <section class="sec">${H('watch','The catalytic cycle','Play it, or step through with the arrows.')}${playerHTML()}</section>
 <section class="sec">${H('read','Key concepts','Tap “More” for detail.')}
@@ -1061,7 +1061,7 @@ VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">Step 9 · Tes
   if($('#qre'))$('#qre').onclick=()=>start(wrong,'review');$('#qnew').onclick=()=>start(Q.map((_,i)=>i),'full');window.scrollTo(0,0)};
  if(sub==='review'){if(s.wrong.length)start(s.wrong.slice(),'review');else box.innerHTML=`<div class="card empty"><b>No mistakes to review yet</b>Take the assessment first; any questions you answer incorrectly will appear here.<br><br><button class="btn" id="qs0">Start the assessment</button></div>`,$('#qs0').onclick=()=>start(Q.map((_,i)=>i),'full')}else intro()}};
 
-VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h1>Sources &amp; Credits</h1><p class="lead">References, AI disclosure and project information.</p></div><div class="obj"><b>Project</b><ul><li>MLS-201 Biochemistry — Interactive Learning Resource</li><li>Abdullah Salem Al-Saadi · ID 2639094</li><li>King Abdulaziz University, Faculty of Applied Medical Sciences, 2026–2027</li></ul></div></header>
+VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h1>Sources &amp; Credits</h1><p class="lead">References, AI disclosure and project information.</p></div><div class="obj"><b>Project</b><ul><li>MLS-201 Biochemistry — Interactive Learning Resource</li><li>Abdollh Salem Alsaedi · ID 2639094</li><li>King Abdulaziz University, Faculty of Applied Medical Sciences, 2026–2027</li></ul></div></header>
 <section class="sec refs"><h2>Supplied references</h2><ol>
  <li id="r1">Champe PC, Harvey RA. <i>Lippincott's Illustrated Reviews: Biochemistry</i>. 5th ed. Lippincott Williams &amp; Wilkins; 2011. Enzymes chapter.</li>
  <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li>
