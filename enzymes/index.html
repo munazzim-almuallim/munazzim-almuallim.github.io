@@ -657,7 +657,7 @@ function ring(p,size=44){const r=size/2-4,c=2*Math.PI*r;return `<svg width="${si
 function sideHTML(){const o=overall();return `<a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8FD3CC" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#8FD3CC" stroke="none"/></svg></span><span><span>MLS-201 · KAU</span><b>Enzymes</b></span></a>
  <div class="prog">${ring(o.pct)}<div><b>Learning progress</b><span>${o.m} of 6 modules complete</span></div></div>
  <nav class="nav" aria-label="Learning navigation">${navHTML()}</nav>
- <div class="who">Prepared by <b>Abdollh Salem Alsaedi</b><br>ID 2639094 · MLS-201 Biochemistry<br>King Abdulaziz University · 2026–2027</div>`}
+ <div class="who">Prepared by <b>Abdollh Salem Alsaedi</b><br>ID 2639094 · MLS-201 Biochemistry<br>King Abdulaziz University</div>`}
 function renderShell(){$('#side').innerHTML=sideHTML();$('#dpn').innerHTML=sideHTML()+'<button class="btn o s" id="dclose">Close menu</button>';$('#pc').textContent=overall().pct+'%';
  $('#dclose').onclick=closeDrawer;markNav()}
 function markNav(){const r=cur();$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));$$('.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.t===r||(a.dataset.t==='home'&&/^m\d|home|refs/.test(r))))}
@@ -886,9 +886,9 @@ const VIEWS={};
 VIEWS.home={html:()=>{const s=Store.s;
 const row=(href,n,t,d,meta,st,c)=>`<a class="pr" href="${href}" style="--mc:${c}"><span class="pn">${n}</span><span class="pt"><b>${t}</b><small>${d}</small></span><span class="pm">${meta}</span>${st?`<span class="pill ${st[0]}">${st[1]}</span>`:''}</a>`;
 return `
-<section class="hero"><div><div class="kick">MLS-201 Biochemistry</div><h1>Enzymes</h1>
+<section class="hero"><div><div class="kick">MLS-201 Biochemistry · King Abdulaziz University</div><h1>Enzymes</h1>
  <p class="tag">A study resource to learn, practise and test the basics of enzymes.</p>
- <p>Made for MLS-201 students: six short modules, a kinetics lab, ${F.length} flashcards and a ${Q.length}-question quiz.</p>
+ <p>Based on the MLS-201 enzymes lecture. Six short modules, a kinetics lab, ${F.length} flashcards and a ${Q.length}-question quiz.</p>
  <div class="row"><a class="btn" href="#/m1">Start with Module 1 →</a><a class="btn o" href="#/quiz">Go to the quiz</a></div>
  </div>
  <figure class="hfig hero-img"><img src="img/hero.jpg" alt="Three-dimensional surface of an enzyme with a substrate molecule bound in its active site" width="1600" height="1195"><figcaption>An enzyme with its substrate bound in the active site.</figcaption></figure></section>
@@ -897,8 +897,8 @@ return `
  <h3 class="pg">Practise and test</h3><div class="path">${row('#/lab','07','Kinetics Lab','Run 6 experiments and see how Km and Vmax change.','Interactive',null,MC.lab)}${row('#/cards','08','Flashcards',F.length+' cards by module.',s.known.length+' / '+F.length+' known',null,MC.cards)}${row('#/quiz','09','Quiz',Q.length+' questions with a report at the end.',s.best==null?'Not taken':'Best '+Math.round(s.best/Q.length*100)+'%',null,MC.quiz)}</div>
  <p class="foot-link"><a href="#/refs">Sources, AI disclosure and project information →</a></p></section>
 <section class="about" aria-labelledby="abt"><div class="about-l"><div class="kick" id="abt">About this project</div><h2>Why I made this resource</h2>
- <p>Enzyme terms are easy to confuse: the six classes, K<sub>m</sub> and V<sub>max</sub>, and the types of inhibition. I made this resource so my classmates can <b>see</b> how enzymes work, <b>experiment</b> with kinetics, and <b>test themselves</b>, all in one place.</p></div>
- <div class="idcard"><div class="row1"><span>Prepared by</span><b>Abdollh Salem Alsaedi</b></div><div class="row1"><span>Student ID</span><b class="mono">2639094</b></div><div class="row1"><span>Course</span><b>MLS-201 Biochemistry</b></div><div class="row1"><span>Activity</span><b>Interactive Learning Resource</b></div><div class="row1"><span>Institution</span><b>King Abdulaziz University · Faculty of Applied Medical Sciences</b></div><div class="row1"><span>Academic year</span><b>2026–2027</b></div></div></section>`}};
+ <p>This resource is based on the MLS-201 enzymes lecture. Enzyme terms are easy to confuse: the six classes, K<sub>m</sub> and V<sub>max</sub>, and the types of inhibition. I made it so my classmates can <b>see</b> how enzymes work, <b>experiment</b> with kinetics, and <b>test themselves</b>, all in one place.</p></div>
+ <div class="idcard"><div class="row1"><span>Prepared by</span><b>Abdollh Salem Alsaedi</b></div><div class="row1"><span>Student ID</span><b class="mono">2639094</b></div><div class="row1"><span>Course</span><b>MLS-201 Biochemistry</b></div></div></section>`}};
 VIEWS.m1={html:()=>{const m=MODULES[0];return modHead(m)+`
 <section class="sec">${H('watch','The catalytic cycle','Play it, or step through with the arrows.')}${playerHTML()}</section>
 <section class="sec">${H('read','Key concepts','Tap “More” for detail.')}
@@ -1061,11 +1061,11 @@ VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">Step 9 · Tes
   if($('#qre'))$('#qre').onclick=()=>start(wrong,'review');$('#qnew').onclick=()=>start(Q.map((_,i)=>i),'full');window.scrollTo(0,0)};
  if(sub==='review'){if(s.wrong.length)start(s.wrong.slice(),'review');else box.innerHTML=`<div class="card empty"><b>No mistakes to review yet</b>Take the assessment first; any questions you answer incorrectly will appear here.<br><br><button class="btn" id="qs0">Start the assessment</button></div>`,$('#qs0').onclick=()=>start(Q.map((_,i)=>i),'full')}else intro()}};
 
-VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h1>Sources &amp; Credits</h1><p class="lead">References, AI disclosure and project information.</p></div><div class="obj"><b>Project</b><ul><li>MLS-201 Biochemistry — Interactive Learning Resource</li><li>Abdollh Salem Alsaedi · ID 2639094</li><li>King Abdulaziz University, Faculty of Applied Medical Sciences, 2026–2027</li></ul></div></header>
-<section class="sec refs"><h2>Supplied references</h2><ol>
+VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h1>Sources &amp; Credits</h1><p class="lead">References, AI disclosure and project information.</p></div><div class="obj"><b>Project</b><ul><li>MLS-201 Biochemistry</li><li>Abdollh Salem Alsaedi · ID 2639094</li><li>King Abdulaziz University, Faculty of Applied Medical Sciences</li></ul></div></header>
+<section class="sec refs"><h2>Main source</h2><p style="margin:0 0 6px">MLS-201 lecture: <i>Enzymes, Categories and Properties</i>. Dr. Amany Almars, King Abdulaziz University, 2026. The core content of this site follows this lecture.</p>
+ <h2 style="font-size:22px;margin-top:26px">Other references</h2><ol>
  <li id="r1">Champe PC, Harvey RA. <i>Lippincott's Illustrated Reviews: Biochemistry</i>. 5th ed. Lippincott Williams &amp; Wilkins; 2011. Enzymes chapter.</li>
- <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li>
- <li>MLS-201 lecture: <i>Enzymes, Categories and Properties</i>. Dr. Amany Almars, 2026.</li></ol>
+ <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li></ol>
  <p style="font-size:14px;color:var(--mut)">In-text marker <span class="mono">[1]</span> refers to the course textbook. No page numbers are given because they were not verified against a printed copy.</p></section>
 <section class="sec"><h2>AI disclosure</h2><div class="tw"><table><thead><tr><th>Tool</th><th>Used for</th></tr></thead><tbody>
 <tr><td><b>Google Gemini</b></td><td>Generating the images: home page, six module banners and Figure 1.1.</td></tr>
