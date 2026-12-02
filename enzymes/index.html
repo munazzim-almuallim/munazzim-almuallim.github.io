@@ -459,6 +459,7 @@ input[type=range]{accent-color:var(--mc)}
 .foot-link{margin:18px 0 0;font-size:14.5px}
 @media(max-width:700px){.pr{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}.pr .pm,.pr .pill{grid-column:2;justify-self:start}}
 .mhead:not(:has(.obj)){display:block}
+.note.ext{background:var(--warn-l);color:#5E3510;margin:18px 0 0}
 </style></head>
 <body>
 <div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
@@ -513,6 +514,8 @@ const M1=[
  ['Coenzymes','Small organic molecules, often from vitamins, that carry electrons or groups.','A cosubstrate (NAD⁺) binds briefly and leaves changed; a prosthetic group (FAD, biotin) stays bound and is regenerated each cycle.','NAD⁺ from niacin, FAD from riboflavin.'],
  ['Apoenzyme and holoenzyme','Apoenzyme = protein alone (inactive). Holoenzyme = protein + cofactor/coenzyme (active).','Apoenzyme + cofactor or coenzyme → holoenzyme.','Carbonic anhydrase is active only with Zn²⁺ bound.'],
  ['Specificity','Each enzyme acts on one substrate or a small group and catalyses one type of reaction.','Specificity comes from the 3-D shape and chemical groups of the active site.','Lactase hydrolyses lactose but not sucrose.'],
+ ['Catalytic efficiency','Enzymes speed up reactions about 10³ to 10⁸ times.','The turnover number (kcat) is the number of substrate molecules one enzyme converts to product per second; typical values are about 10²–10⁴ s⁻¹.','Urease speeds up the breakdown of urea into CO₂ and ammonia.'],
+ ['Location in the cell','Enzymes are kept in specific organelles.','This separates reactions, gives each a suitable environment and organises metabolic pathways.','Different pathways run in different compartments of the cell.'],
 ];
 const M1CHECK=[
  {q:'Which part of an enzyme holds and orients the substrate?',o:['The binding site of the active site','The allosteric site','The prosthetic group'],a:0,e:'The binding site of the active site holds the substrate; the catalytic site does the chemistry.'},
@@ -907,7 +910,11 @@ VIEWS.m2={html:()=>{const m=MODULES[1];return modHead(m)+`
  <div class="ctabs" role="tablist">${CLASSES.map((c,i)=>`<button class="ctab" role="tab" aria-selected="${i===0}" data-i="${i}"><b>${c.ec}</b><span>${c.name}</span></button>`).join('')}</div>
  <div class="card" id="cpan" role="tabpanel"></div></section>
 <section class="sec">${H('compare','Comparison table','')}<div class="tw"><table><thead><tr><th>Class</th><th>Main function</th><th>Reaction type</th><th>Example</th></tr></thead><tbody>${CLASSES.map(c=>`<tr><td><b>${c.ec} · ${c.name}</b></td><td>${c.fn}</td><td>${c.type}</td><td>${c.ex.split(',')[0]}</td></tr>`).join('')}</tbody></table></div>
- <p class="note" style="margin-top:14px"><b>Quick rule:</b> electrons → oxido­reductase · group moved → transferase · bond broken with water → hydrolase, without → lyase · rearranged → isomerase · joined with ATP → ligase. <span style="color:var(--mut)">(EC 7 translocases, added in 2018, are outside this course's six-class scope<a class="cite" href="#/refs">[A]</a>.)</span></p></section>`+modFoot(m)},
+ <p class="note" style="margin-top:14px"><b>Quick rule:</b> electrons → oxido­reductase · group moved → transferase · bond broken with water → hydrolase, without → lyase · rearranged → isomerase · joined with ATP → ligase.</p></section>
+<section class="sec">${H('read','Naming enzymes','Two kinds of name.')}<div class="grid2">
+ <div class="card"><b>Recommended name</b><p style="margin:6px 0 0">Most names end in <b>-ase</b>. An enzyme can be named after its substrate (urease, glucosidase) or its reaction (lactate dehydrogenase). Some keep old names (trypsin, pepsin).</p></div>
+ <div class="card"><b>Systematic name</b><p style="margin:6px 0 0">A detailed name that describes the reaction it catalyses. Each enzyme also has a classification (EC) number.</p></div></div>
+ <details class="card" style="margin-top:12px"><summary>Quick practice: name the enzyme</summary><p>Breaks down lipids → <b>lipase</b> · maltose to glucose → <b>maltase</b> · RNA to its units → <b>RNase</b>.</p></details></section>`+modFoot(m)},
  init:()=>{const show=i=>{const c=CLASSES[i];$$('.ctab').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
   $('#cpan').innerHTML=`<div class="cpanel"><div class="ill">${classIll(i)}</div><div><div class="kick">${c.ec} · ${c.type}</div><h3 style="font-size:26px;margin:4px 0 12px">${c.name}</h3><dl><div><dt>General function</dt><dd>${c.fn}</dd></div><div><dt>General reaction</dt><dd><code class="eq">${c.eq}</code></dd></div><div><dt>Representative reaction</dt><dd><code class="eq">${c.rx}</code></dd></div><div><dt>Important examples</dt><dd>${c.ex}</dd></div><div><dt>Medical laboratory relevance</dt><dd>${c.lab}</dd></div></dl></div></div><div style="margin-top:16px">${check(c.q,i)}</div>`;bindChecks(CLASSES.map(x=>x.q))};
   $$('.ctab').forEach(b=>{b.onclick=()=>show(+b.dataset.i);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(+b.dataset.i+(e.key==='ArrowRight'?1:5))%6;show(n);$$('.ctab')[n].focus()}}});show(0);bindFoot(MODULES[1])}};
@@ -916,7 +923,7 @@ VIEWS.m3={html:()=>{const m=MODULES[2];return modHead(m)+`
 <section class="sec">${H('read','Activation energy','Enzymes lower ΔG‡.')}
  <figure class="fig">${ENERGY}<figcaption><b>Figure 3.1</b> The enzyme lowers ΔG‡ (green) but does not change the overall ΔG, so the equilibrium is the same.</figcaption></figure></section>
 <section class="sec">${H('watch','Lock-and-key vs induced fit','')}${fitHTML()}</section>
-<section class="sec">${H('try','Temperature','Move the slider.')}${tempHTML()}</section>
+<section class="sec">${H('try','Temperature','Move the slider.')}${tempHTML()}<p class="note" style="margin-top:14px"><b>Remember.</b> Most human enzymes work best at about 35–40 °C and denature above 40 °C. Enzymes from heat-loving bacteria work near 70 °C; heat-stable Taq polymerase is used in PCR.</p></section>
 <section class="sec">${H('try','pH','Pick an enzyme, move the slider.')}${phHTML()}</section>`+modFoot(m)},
  init:()=>{initFit();initTemp();initPH();bindFoot(MODULES[2])}};
 
@@ -945,7 +952,7 @@ VIEWS.lab={html:()=>`<header class="mhead"><div><div class="kick">Step 7 · Inte
  <div class="obj"><b>How to use</b><ul><li>Pick an experiment or move the sliders</li><li>Record runs to compare them</li></ul></div></header>
 <section class="sec" style="margin-top:26px">${H('try','Step 1 · Choose an experiment','')}<div class="presets" role="group" aria-label="Preset experiments">${[['01','Normal kinetics'],['02','Increased Km'],['03','Increased Vmax'],['04','Competitive inhibition'],['05','Pure noncompetitive'],['06','Mixed inhibition']].map((x,i)=>`<button data-p="${i}" aria-pressed="false"><b>Experiment ${x[0]}</b>${sci(x[1])}</button>`).join('')}</div></section>
 <section class="sec" style="margin-top:28px">${H('check','Step 2 · Read the result','')}<div class="labgrid"><div>
- <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="Plot type"><button data-v="mm" aria-pressed="true">Michaelis–Menten</button><button data-v="lb" aria-pressed="false">Lineweaver–Burk</button></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="Plot type"><button data-v="mm" aria-pressed="true">Michaelis–Menten</button><button data-v="lb" aria-pressed="false">Lineweaver–Burk (extension)</button></div>
  <div class="legend"><span><i style="border-color:#0B6B66"></i>Current</span><span><i style="border-color:#8A93A6;border-top-style:dashed"></i>Reference (no inhibitor)</span></div></div>
  <svg class="chart" id="labc" role="img" aria-label="Kinetic plot"></svg>
  <div class="vals" style="margin-top:10px"><div><small>v at [S]</small><b id="o1"></b></div><div><small>Apparent K<sub>m</sub></small><b id="o2"></b></div><div><small>Apparent V<sub>max</sub></small><b id="o3"></b></div><div><small>½ V<sub>max</sub></small><b id="o4"></b></div></div></div>
@@ -993,7 +1000,7 @@ VIEWS.m5={html:()=>{const m=MODULES[4];const T=[
 <section class="sec">${H('try','Zymogen activation','')}${ZY}</section>`+modFoot(m)},
  init:()=>{initFb();initZy();bindFoot(MODULES[4])}};
 
-VIEWS.m6={html:()=>{const m=MODULES[5];return modHead(m)+`
+VIEWS.m6={html:()=>{const m=MODULES[5];return modHead(m)+`<p class="note ext"><b>Extension.</b> This part goes beyond the lectures and follows the course textbook<a class="cite" href="#/refs">[1]</a>.</p>
 <section class="sec">${H('read','Key principle','')}<div class="note warn"><b>Remember.</b> Damaged cells leak enzymes into the blood. Results are interpreted with the history, other tests and reference intervals; one enzyme alone never makes a diagnosis.</div></section>
 <section class="sec">${H('read','Diagnostic enzymes','Tap an enzyme.')}<div class="chips" id="ench">${CLIN.map((c,i)=>`<button class="chip" aria-pressed="${i===0}" data-i="${i}">${c.ab}</button>`).join('')}</div><div class="card" id="enp" aria-live="polite"></div></section>
 <section class="sec">${H('check','Clinical scenarios','Choose the best answer.')}<div class="grid3">${SCEN.map((s,i)=>`<div class="chk" data-chk="${i}"><div class="kick" style="margin-bottom:6px">${s.t}</div><p style="font-size:14.5px;margin:0 0 8px">${s.s}</p><p class="q">${s.q}</p><div class="o">${s.o.map((o,k)=>`<button class="op" data-i="${k}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</div></section>
@@ -1058,9 +1065,8 @@ VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h
  <li id="r1">Champe PC, Harvey RA. <i>Lippincott's Illustrated Reviews: Biochemistry</i>. 5th ed. Lippincott Williams &amp; Wilkins; 2011. Enzymes chapter.</li>
  <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li>
  <li>MLS-201 lecture: <i>Enzymes, Categories and Properties</i>. Dr. Amany Almars, 2026.</li></ol>
- <h2 style="font-size:22px;margin-top:26px">Additional source</h2><ol type="A"><li>Nomenclature Committee of the International Union of Biochemistry and Molecular Biology (NC-IUBMB). <i>Enzyme Nomenclature</i> (online database). https://iubmb.qmul.ac.uk/enzyme/ — used only for the note on EC 7 translocases in Module 02.</li></ol>
- <p style="font-size:14px;color:var(--mut)">In-text markers <span class="mono">[1]</span> refer to the course textbook; <span class="mono">[A]</span> refers to the additional source. No page numbers are given because they were not verified against a printed copy.</p></section>
-<section class="sec"><h2>AI disclosure</h2><div class="ai"><p style="margin:0 0 10px">AI tools were used during the development of this interactive learning resource. Claude (Anthropic) assisted with drafting educational text, generating assessment questions, and supporting website development. Selected scientific illustrations (the home-page image, the six module banners and Figure 1.1) were generated using <span class="ph">[image generation tool — name to be added]</span>. The animated enzyme, substrate and inhibitor shapes, the charts, diagrams and the kinetics laboratory were drawn and implemented in code.</p><p style="margin:0;font-size:14px;color:var(--mut)">The content was written to follow the course textbook and the supplied course resources. Students should check key facts against the textbook.</p></div></section>
+ <p style="font-size:14px;color:var(--mut)">In-text marker <span class="mono">[1]</span> refers to the course textbook. No page numbers are given because they were not verified against a printed copy.</p></section>
+<section class="sec"><h2>AI disclosure</h2><div class="ai"><p style="margin:0 0 10px">AI tools were used during the development of this interactive learning resource. Claude (Anthropic) assisted with drafting educational text, generating assessment questions, and supporting website development. Selected scientific illustrations (the home-page image, the six module banners and Figure 1.1) were generated using <span class="ph">[image generation tool — name to be added]</span>. The animated enzyme, substrate and inhibitor shapes, the charts, diagrams and the kinetics laboratory were drawn and implemented in code.</p><p style="margin:0;font-size:14px;color:var(--mut)">The core content follows the lecture and the syllabus guide. Parts marked “Extension” go beyond the lectures and follow the textbook. Students should check key facts against the lecture notes and the textbook.</p></div></section>
 <section class="sec"><h2>About this site</h2><div class="note">Hand-written HTML, CSS and JavaScript with no frameworks or tracking. Progress is stored only on your own device (browser storage) and can be cleared below.</div><div class="row" style="margin-top:12px"><button class="btn o s" id="clr">Reset my progress</button><span id="clrm" style="font-size:13.5px;color:var(--mut)"></span></div></section>`,
  init:()=>{$('#clr').onclick=()=>{const s=Store.s;s.done={};s.visited={};s.known=[];s.review=[];s.best=null;s.last=null;s.wrong=[];Store.save();renderShell();$('#clrm').textContent='Progress has been reset.'}}};
 
