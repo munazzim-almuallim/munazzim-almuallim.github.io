@@ -483,6 +483,8 @@ input[type=range]{accent-color:var(--mc)}
 .actv div{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
 .actv span{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);min-width:92px}
 .actv b{color:var(--teal);font:600 15px var(--sans)}
+.actv div{display:grid!important;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}
+.actv span{min-width:0!important}
 </style></head>
 <body>
 <div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
@@ -531,7 +533,7 @@ const MODULES=[
 const M1=[
  ['Enzymes as catalysts','Proteins that speed up reactions. They are not used up and do not change the equilibrium.','Enzymes speed up the forward and reverse reactions equally, so ΔG and the equilibrium stay the same. Reactions become about 10³ to 10⁸ times faster.','Carbonic anhydrase speeds CO₂ + H₂O ⇌ H₂CO₃ in both directions.'],
  ['Activation energy','The energy needed to start the reaction (ΔG‡).','Enzymes give the reaction an easier path with a lower ΔG‡. They do this mainly by holding the transition state tightly.','See the energy diagram in Module 03.'],
- ['Active site','The pocket where the substrate binds and the reaction takes place.','It has a binding site that holds the substrate and a catalytic site where the reaction happens.','The hexagonal pocket in the animation above.'],
+ ['Active site','The pocket where the substrate binds and the reaction takes place.','It has a binding site that holds the substrate and a catalytic site where the reaction happens.','The pocket of the enzyme in the animation above.'],
  ['Substrate, ES complex and products','E + S ⇌ ES → E + P','The substrate binds with weak bonds to form the enzyme–substrate (ES) complex, which becomes an enzyme–product (EP) complex. The products are then released and the enzyme can be used again.','Pyruvate → lactate with lactate dehydrogenase.'],
  ['Cofactors','Metal ions that some enzymes need to work.','Metal ions help hold the substrate or take part in the reaction.','Zn²⁺ in carbonic anhydrase; Mg²⁺ with ATP in kinases.'],
  ['Coenzymes','Small organic molecules, often made from vitamins, that carry electrons or groups.','A cosubstrate (NAD⁺) binds briefly and leaves changed; a prosthetic group (FAD) stays bound and returns to its original form.','NAD⁺ from niacin, FAD from riboflavin.'],
@@ -908,8 +910,8 @@ const VIEWS={};
 VIEWS.home={html:()=>{const s=Store.s;
 const row=(href,n,t,d,meta,st,c)=>`<a class="pr" href="${href}" style="--mc:${c}"><span class="pn">${n}</span><span class="pt"><b>${t}</b><small>${d}</small></span><span class="pm">${meta}</span>${st?`<span class="pill ${st[0]}">${st[1]}</span>`:''}</a>`;
 return `
-<section class="hero"><div><div class="kick">Course assignment · MLS-201 Biochemistry</div><h1>Enzymes</h1>
- <div class="actv"><div><span>Assignment</span><b>Interactive Learning Resource Creation (coursework)</b></div></div><p class="tag">A study resource to learn, practise and test the basics of enzymes.</p>
+<section class="hero"><div><div class="kick">Course assignment</div><h1>Enzymes</h1>
+ <div class="actv"><div><span>Course</span><b>MLS-201 Biochemistry</b></div><div><span>Assignment</span><b>Interactive Learning Resource Creation (coursework)</b></div></div><p class="tag">A study resource to learn, practise and test the basics of enzymes.</p>
  <p>Based on the MLS-201 enzyme lectures and the course textbook. Six short modules, a kinetics lab, ${F.length} flashcards and a ${Q.length}-question quiz.</p><p class="idl" style="font-size:14.5px;margin:-12px 0 20px">King Abdulaziz University · Faculty of Applied Medical Sciences</p>
  <div class="row"><a class="btn" href="#/m1">Start with Module 1 →</a><a class="btn o" href="#/quiz">Go to the quiz</a></div>
  </div>
@@ -971,7 +973,7 @@ VIEWS.m4={html:()=>{const m=MODULES[3];return modHead(m)+`
   mmChart($('#m4c'),{K0:k.K0,V0:k.V0,Ka:k.Ka,Va:k.Va,S:p.S});$('#m4i').innerHTML=interpret(p,k)};
   ['k4','v4','e4','s4'].forEach(i=>$('#'+i).oninput=u);u();bindFoot(MODULES[3])}};
 
-VIEWS.lab={html:()=>`<header class="mhead"><div><div class="kick">Step 7 · Interactive lab</div><h1>Enzyme Kinetics Lab</h1><p class="lead">Explore how enzyme parameters influence reaction velocity.</p></div>
+VIEWS.lab={html:()=>`<header class="mhead"><div><div class="kick">Step 7 · Interactive lab</div><h1>Kinetics Lab</h1><p class="lead">Explore how enzyme parameters influence reaction velocity.</p></div>
  <div class="obj"><b>How to use</b><ul><li>Pick an experiment or move the sliders</li><li>Record runs to compare them</li></ul></div></header>
 <section class="sec" style="margin-top:26px">${H('try','Step 1 · Choose an experiment','')}<div class="presets" role="group" aria-label="Preset experiments">${[['01','Normal kinetics'],['02','Increased Km'],['03','Increased Vmax'],['04','Competitive inhibition'],['05','Pure noncompetitive'],['06','Mixed inhibition']].map((x,i)=>`<button data-p="${i}" aria-pressed="false"><b>Experiment ${x[0]}</b>${sci(x[1])}</button>`).join('')}</div></section>
 <section class="sec" style="margin-top:28px">${H('check','Step 2 · Read the result','')}<div class="labgrid"><div>
@@ -1056,7 +1058,7 @@ VIEWS.cards={html:()=>`<header class="mhead"><div><div class="kick">Step 8 · Pr
  addEventListener('keydown',key);cleanups.push(()=>removeEventListener('keydown',key));build();chips();r()}};
 
 /* Quiz */
-VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">Step 9 · Test yourself</div><h1>Knowledge Assessment</h1><p class="lead">${Q.length} questions across all six modules.</p></div><div class="obj"><b>Format</b><ul><li>One question per screen, one best answer</li><li>Feedback and explanation after each answer</li><li>Report with performance by topic</li></ul></div></header><section class="sec qwrap" id="qz" style="margin-top:26px"></section>`,
+VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">Step 9 · Test yourself</div><h1>Quiz</h1><p class="lead">${Q.length} questions across all six modules.</p></div><div class="obj"><b>Format</b><ul><li>One question per screen, one best answer</li><li>Feedback and explanation after each answer</li><li>Report with performance by topic</li></ul></div></header><section class="sec qwrap" id="qz" style="margin-top:26px"></section>`,
  init:(sub)=>{const s=Store.s;let order=[],qi=0,ans=[],mode='full';const box=$('#qz');
  const start=(ids,m)=>{mode=m;order=shuffle(ids).map(id=>({id,perm:shuffle([0,1,2,3])}));qi=0;ans=[];q()};
  const intro=()=>{box.innerHTML=`<div class="card"><h2 style="margin:0 0 6px;font-size:24px">Ready to start?</h2><p style="color:var(--mut);margin:0 0 14px">${Q.length} questions in random order, with feedback after each answer.</p>
@@ -1089,7 +1091,7 @@ VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h
  <h2 style="font-size:22px;margin-top:26px">Other references</h2><ol>
  <li id="r1">Champe PC, Harvey RA. <i>Lippincott's Illustrated Reviews: Biochemistry</i>. 5th ed. Lippincott Williams &amp; Wilkins; 2011. Enzymes chapter.</li>
  <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li></ol>
- <p style="font-size:14px;color:var(--mut)">In-text marker <span class="mono">[1]</span> refers to the course textbook. No page numbers are given because they were not verified against a printed copy.</p></section>
+ <p style="font-size:14px;color:var(--mut)">In-text marker <span class="mono">[1]</span> refers to the course textbook.</p></section>
 <section class="sec"><h2>AI disclosure</h2><div class="tw"><table><thead><tr><th>Tool</th><th>Used for</th></tr></thead><tbody>
 <tr><td><b>Google Gemini</b></td><td>Generating the images: home page, six module banners and Figure 1.1.</td></tr>
 <tr><td><b>Claude</b> (Anthropic)</td><td>Help with drafting text, quiz questions and website code.</td></tr>
