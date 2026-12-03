@@ -479,6 +479,10 @@ input[type=range]{accent-color:var(--mc)}
 .idl{color:var(--teal)!important;font-weight:600}
 .idcard b{color:#7FDCB4!important}
 .who b,.who .idl{color:var(--teal)!important}
+.actv{display:grid;gap:6px;margin:0 0 16px;padding:10px 14px;border-left:4px solid var(--teal);background:var(--teal-l);border-radius:8px}
+.actv div{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.actv span{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);min-width:92px}
+.actv b{color:var(--teal);font:600 15px var(--sans)}
 </style></head>
 <body>
 <div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
@@ -905,7 +909,7 @@ VIEWS.home={html:()=>{const s=Store.s;
 const row=(href,n,t,d,meta,st,c)=>`<a class="pr" href="${href}" style="--mc:${c}"><span class="pn">${n}</span><span class="pt"><b>${t}</b><small>${d}</small></span><span class="pm">${meta}</span>${st?`<span class="pill ${st[0]}">${st[1]}</span>`:''}</a>`;
 return `
 <section class="hero"><div><div class="kick">Course assignment · MLS-201 Biochemistry</div><h1>Enzymes</h1>
- <p class="tag">A study resource to learn, practise and test the basics of enzymes.</p>
+ <div class="actv"><div><span>Activity</span><b>Interactive Learning Resource Creation</b></div><div><span>Course unit</span><b>Enzymology and Metabolic Catalysis</b></div></div><p class="tag">A study resource to learn, practise and test the basics of enzymes.</p>
  <p>Based on the MLS-201 enzyme lectures and the course textbook. Six short modules, a kinetics lab, ${F.length} flashcards and a ${Q.length}-question quiz.</p><p class="idl" style="font-size:14.5px;margin:-12px 0 20px">King Abdulaziz University · Faculty of Applied Medical Sciences</p>
  <div class="row"><a class="btn" href="#/m1">Start with Module 1 →</a><a class="btn o" href="#/quiz">Go to the quiz</a></div>
  </div>
