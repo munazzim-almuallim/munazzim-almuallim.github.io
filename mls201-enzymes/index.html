@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enzymes · MLS-201 Biochemistry · Course Assignment</title>
+<meta name="description" content="Interactive learning resource on enzymes for MLS-201 Biochemistry, King Abdulaziz University.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+.scene{display:block;width:100%;height:auto;overflow:visible}
+.scene text{fill:var(--sc-ink,#14213D);font-family:inherit}
+/* catalysis 10s */
+.sc-cat .s{animation:cS 10s ease-in-out infinite}
+.sc-cat .pl{animation:cPL 10s ease-in-out infinite}
+.sc-cat .pr{animation:cPR 10s ease-in-out infinite}
+.sc-cat .glow{opacity:0;transform-origin:491px 280px;animation:cG 10s ease-in-out infinite}
+.sc-cat .enz{transform-origin:320px 280px;animation:cE 10s ease-in-out infinite}
+.sc-cat .t1{animation:cT1 10s infinite}.sc-cat .t2{animation:cT2 10s infinite}.sc-cat .t3{animation:cT3 10s infinite}
+@keyframes cS{0%{transform:translate(860px,90px);opacity:0}8%{opacity:1}38%{transform:translate(491px,280px) rotate(0)}58%{transform:translate(491px,280px);opacity:1}59%,100%{transform:translate(491px,280px);opacity:0}}
+@keyframes cPL{0%,58%{transform:translate(491px,280px);opacity:0}59%{opacity:1}88%{transform:translate(740px,170px);opacity:1}100%{transform:translate(790px,150px);opacity:0}}
+@keyframes cPR{0%,58%{transform:translate(491px,280px);opacity:0}59%{opacity:1}88%{transform:translate(700px,400px);opacity:1}100%{transform:translate(730px,420px);opacity:0}}
+@keyframes cG{0%,38%{opacity:0;transform:scale(.7)}45%{opacity:1;transform:scale(1)}57%{opacity:1;transform:scale(1.08)}62%,100%{opacity:0;transform:scale(1.3)}}
+@keyframes cE{0%,36%,62%,100%{transform:scale(1)}46%{transform:scale(1.025,.975)}52%{transform:scale(.985,1.02)}}
+@keyframes cT1{0%,37%{fill:#D7263D;opacity:1}38%,100%{opacity:.25}}
+@keyframes cT2{0%,37%{opacity:.25}38%,58%{fill:#D7263D;opacity:1}59%,100%{opacity:.25}}
+@keyframes cT3{0%,58%{opacity:.25}59%,100%{fill:#D7263D;opacity:1}}
+/* competitive 10s */
+.sc-comp .ci{animation:pCI 10s ease-in-out infinite}
+.sc-comp .s{animation:pS 10s ease-in-out infinite}
+.sc-comp .no{animation:pNo 10s ease-in-out infinite;opacity:0}
+.sc-comp .cap{animation:pCap 10s infinite;opacity:0}
+@keyframes pCI{0%{transform:translate(860px,470px);opacity:0}6%{opacity:1}26%,88%{transform:translate(499px,280px) rotate(0);opacity:1}100%{transform:translate(860px,470px);opacity:0}}
+@keyframes pS{0%,28%{transform:translate(880px,110px);opacity:0}32%{opacity:1}48%{transform:translate(640px,210px)}54%{transform:translate(665px,195px)}72%{transform:translate(870px,100px);opacity:1}76%,100%{transform:translate(880px,100px);opacity:0}}
+@keyframes pNo{0%,47%{opacity:0;transform:translate(600px,170px) scale(.4)}50%,62%{opacity:1;transform:translate(600px,170px) scale(1)}66%,100%{opacity:0;transform:translate(600px,170px) scale(1)}}
+@keyframes pCap{0%,26%{opacity:0}30%,88%{opacity:1}92%,100%{opacity:0}}
+/* noncompetitive 10s */
+.sc-non .ni{animation:nI 10s ease-in-out infinite}
+.sc-non .enz{transform-origin:320px 280px;animation:nE 10s ease-in-out infinite}
+.sc-non .s{animation:nS 10s ease-in-out infinite}
+.sc-non .no{animation:nNo 10s ease-in-out infinite;opacity:0}
+.sc-non .cap{animation:pCap 10s infinite;opacity:0}
+@keyframes nI{0%{transform:translate(60px,600px);opacity:0}6%{opacity:1}24%,88%{transform:translate(150px,500px);opacity:1}100%{transform:translate(60px,600px);opacity:0}}
+@keyframes nE{0%,22%,92%,100%{transform:none}30%,86%{transform:skewY(-5deg) scale(1.04,.9)}}
+@keyframes nS{0%,32%{transform:translate(880px,110px);opacity:0}36%{opacity:1}52%{transform:translate(650px,230px)}58%{transform:translate(675px,215px)}76%{transform:translate(870px,100px);opacity:1}80%,100%{transform:translate(880px,100px);opacity:0}}
+@keyframes nNo{0%,51%{opacity:0;transform:translate(610px,190px) scale(.4)}54%,66%{opacity:1;transform:translate(610px,190px) scale(1)}70%,100%{opacity:0;transform:translate(610px,190px) scale(1)}}
+/* denaturation 10s */
+.sc-den .enz{transform-origin:320px 280px;animation:dE 10s ease-in-out infinite}
+.sc-den .dn{opacity:0;transform-origin:320px 280px;animation:dD 10s ease-in-out infinite}
+.sc-den .merc{transform-origin:778px 440px;animation:dM 10s ease-in-out infinite}
+.sc-den .c37{animation:d37 10s infinite}.sc-den .c70{animation:d70 10s infinite;opacity:0}
+@keyframes dE{0%,15%{transform:none;opacity:1}25%{transform:translate(-4px,0)}30%{transform:translate(5px,0) rotate(1.5deg)}35%{transform:translate(-6px,0)}40%{transform:translate(6px,0)}45%{opacity:1}52%,88%{opacity:0;transform:scale(.9)}96%,100%{opacity:1;transform:none}}
+@keyframes dD{0%,45%{opacity:0;transform:scale(.85)}55%,86%{opacity:1;transform:scale(1)}94%,100%{opacity:0}}
+@keyframes dM{0%,10%{transform:scaleY(.42)}50%,86%{transform:scaleY(.95)}96%,100%{transform:scaleY(.42)}}
+@keyframes d37{0%,20%{opacity:1}30%,90%{opacity:0}96%,100%{opacity:1}}
+@keyframes d70{0%,40%{opacity:0}50%,86%{opacity:1}94%,100%{opacity:0}}
+
+.scene *,.steps-h *{animation-play-state:paused!important}.play .scene *,.play .steps-h *{animation-play-state:running!important}
+@media(prefers-reduced-motion:reduce){
+ .scene *{animation:none!important}
+ .sc-cat .s,.sc-comp .ci{transform:translate(491px,280px)}.sc-cat .pl,.sc-cat .pr,.sc-cat .glow{opacity:0}
+ .sc-comp .s,.sc-non .s,.sc-comp .no,.sc-non .no{opacity:0}.sc-comp .cap,.sc-non .cap{opacity:1}
+ .sc-non .ni{transform:translate(150px,500px)}
+ .sc-den .dn{opacity:1}.sc-den .enz{opacity:0}.sc-den .c70{opacity:1}.sc-den .c37{opacity:0}.sc-den .merc{transform:scaleY(.95)}
+}
+
+:root{
+ --bg:#F2F7F4;--bg2:#E3EEE8;--card:#FFFFFF;--ink:#1E3A5F;--ink2:#34527A;--slate:#566D8F;--mut:#5B6E88;--line:#CBDDD3;--line2:#DAE8E0;
+ --teal:#1F7A5C;--teal2:#27946F;--teal-l:#DCF0E6;--blue-l:#E4EDF7;--mint:#DCF0E6;--warn:#B4560C;--warn-l:#FBEBDD;--bad:#B3261E;--bad-l:#F9E3E1;
+ --serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ --r:14px;--sc-ink:#1E3A5F;--f:var(--sans)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--teal)}
+sub,sup{font-size:.7em;line-height:0}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--teal2);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* loading */
+#load{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .4s,visibility .4s}
+#load.done{opacity:0;visibility:hidden}
+#load .k{font:600 11.5px var(--sans);letter-spacing:.2em;color:var(--slate)}
+#load b{font:600 40px/1 var(--serif)}
+#load .bar{width:180px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+#load .bar i{display:block;height:100%;width:35%;background:var(--teal);border-radius:3px;animation:ld 1.1s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+
+/* layout */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding:22px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px;text-decoration:none;color:var(--ink)}
+.brand .lg{width:36px;height:36px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.brand b{display:block;font:600 17px/1.15 var(--serif)}.brand span{font:600 10.5px var(--sans);letter-spacing:.16em;color:var(--slate)}
+.prog{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.prog svg{flex:none}.prog b{display:block;font:600 14px var(--sans)}.prog span{font-size:12.5px;color:var(--mut)}
+.nav{display:grid;gap:1px}
+.nav .g{font:600 10.5px var(--sans);letter-spacing:.16em;color:var(--slate);text-transform:uppercase;padding:12px 10px 4px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink2);font:500 14.5px/1.3 var(--sans)}
+.nav a:hover{background:var(--bg2)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a .no{font:600 11.5px var(--mono);color:var(--slate);width:20px}.nav a.on .no{color:#9FB4D6}
+.nav a .st{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid #C9C2AF;flex:none;display:grid;place-items:center}
+.nav a .st.v{border-color:var(--teal)}.nav a .st.d{background:var(--teal);border-color:var(--teal)}
+.nav a .st.d::after{content:"";width:6px;height:3.5px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.nav a.on .st{border-color:#7E91B5}.nav a.on .st.d{background:#5FC1B8;border-color:#5FC1B8}
+.who{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px 0;font-size:12px;color:var(--mut);line-height:1.5}
+.who b{color:var(--ink2);font-weight:600}
+main{min-width:0}
+.view{max-width:1040px;margin:0 auto;padding:34px 40px 80px}
+.topbar,.tabbar,.drawer{display:none}
+.store{background:var(--warn-l);color:#6B3A0E;font-size:13px;padding:8px 14px;border-radius:10px;margin:0 0 14px}
+
+/* type & blocks */
+.kick{font:600 12px var(--sans);letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+.lead{font-size:18px;color:var(--ink2);max-width:720px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:20px}
+.sec{margin:44px 0 0}
+.sec>h2{font-size:28px;margin:0 0 6px}
+.sec>p.sub{color:var(--mut);margin:0 0 18px;max-width:720px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cite{font:600 11px var(--mono);color:var(--teal);vertical-align:super;text-decoration:none;margin-left:2px}
+.note{background:var(--blue-l);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.note b{color:var(--ink)}
+.note.warn{background:var(--warn-l);color:#5E3510}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14.5px var(--sans);cursor:pointer;text-decoration:none;min-height:44px;transition:background .15s,transform .15s}
+.btn:hover{background:var(--ink2)}.btn:active{transform:translateY(1px)}
+.btn.t{background:var(--teal)}.btn.t:hover{background:var(--teal2)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.o:hover{background:var(--bg2)}
+.btn.s{padding:8px 13px;min-height:38px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tw{overflow-x:auto;border:1px solid var(--line2);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--slate);background:var(--bg2);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+.up{color:var(--warn);font-weight:600}.dn{color:var(--teal);font-weight:600}
+figure{margin:0}
+.fig{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:14px;min-width:0}
+.fig figcaption{font-size:13.5px;color:var(--mut);padding:10px 2px 0}.fig figcaption b{color:var(--ink)}
+.fig img{display:block;width:100%;height:auto;border-radius:8px}
+svg text{font-family:var(--sans)}
+.fig>.chart{max-width:720px;margin:0 auto}
+
+/* images */
+.mban{margin:22px 0 0;border-radius:16px;overflow:hidden;background:#F7F1E3;border:1px solid var(--line2)}
+.mban img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}
+.hero-img{padding:0;overflow:hidden;background:#F8F2E4}
+.hero-img img{display:block;width:100%;height:auto}
+.hero-img figcaption{font-size:12.5px;color:var(--mut);padding:8px 14px 10px}
+/* location bar + timeline */
+.where{position:sticky;top:0;z-index:40;background:rgba(247,244,236,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.win{max-width:1040px;margin:0 auto;padding:10px 40px;font:500 13.5px var(--sans);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win a{color:var(--teal);text-decoration:none;font-weight:600}.win #wpage{color:var(--ink);font-weight:600}.win em{font-style:normal;color:var(--mut)}
+.win .tg{font-size:9.5px;padding:2px 6px;margin:0 2px}
+#wline{display:block;height:3px;width:0;background:var(--teal);transition:width .1s linear}
+.sec.tl{position:relative;margin:0;margin-left:16px;padding:46px 0 6px 34px;border-left:2px solid var(--line)}
+.sec.tl.last{border-left-color:transparent;background:linear-gradient(var(--line),var(--line)) 0 0/2px 46px no-repeat;margin-left:16px}
+.sec.tl.last{border-left:0;padding-left:36px}
+.sec.tl>.sh{position:relative}
+.sec.tl>.sh::before{content:attr(data-n);position:absolute;left:-52px;top:0;width:34px;height:34px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:700 14px var(--mono);color:var(--mut);transition:all .25s}
+.sec.tl.now{border-left-color:var(--teal)}
+.sec.tl.now>.sh::before{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 0 0 5px var(--teal-l)}
+.sec.tl.last>.sh::before{left:-54px}
+/* wayfinding */
+.sh{margin:0 0 16px}.sh h2{font-size:28px;margin:8px 0 4px}.sh .sub{margin:0;color:var(--mut);max-width:720px;font-size:15.5px}
+.tg{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:6px;vertical-align:middle}
+.tg.read{background:#E6EEF6;color:#2B3A5C}.tg.watch{background:var(--teal-l);color:var(--teal)}.tg.try{background:var(--warn-l);color:var(--warn)}.tg.check{background:var(--mint);color:#1B6B4A}.tg.compare{background:#ECE8F6;color:#4B3E7A}
+.toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line2);border-radius:12px}
+.toc>b{font:600 11.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:4px}
+.toc button{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:5px 12px 5px 6px;font:600 13.5px var(--sans);cursor:pointer;min-height:36px}
+.toc button:hover{border-color:var(--ink)}.toc .tg{font-size:9.5px;padding:3px 7px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps3 a{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.steps3 a:hover{border-color:var(--ink)}
+.steps3 i{grid-row:span 2;font:700 18px var(--mono);font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+.steps3 b{font:600 18px var(--serif)}.steps3 span{font-size:14px;color:var(--mut);line-height:1.45}
+.howto{background:var(--blue-l);border-radius:10px;padding:10px 14px;font-size:14.5px;margin:0 0 14px;color:var(--ink2)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:34px;background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--teal);border-radius:var(--r);padding:24px 26px}
+.about h2{font-size:26px;margin:6px 0 10px}.about p{margin:0 0 10px;color:var(--ink2)}
+.idcard{background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-self:start}
+.idcard .row1{display:grid;gap:1px;border-bottom:1px solid #2B3A5C;padding-bottom:7px}.idcard .row1:last-child{border:0;padding:0}
+.idcard span{font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8FD3CC}.idcard b{font-weight:600;font-size:14.5px}.idcard b.mono{font-size:18px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:8px 0 8px}
+.hero h1{font-size:clamp(48px,6.2vw,76px);line-height:.98;margin:12px 0 14px;letter-spacing:-.025em}
+.hero .tag{font:500 21px/1.45 var(--serif);color:var(--ink2);margin:0 0 14px}
+.hero .tag i{font-style:normal;color:var(--teal)}
+.hero p{color:var(--mut);max-width:520px;margin:0 0 22px}
+.ident{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;justify-content:start;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.ident b{display:block;color:var(--ink2);font-weight:600;font-size:13px}
+.hfig{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:14px 14px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.stat{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.stat b{font:600 26px/1 var(--mono);color:var(--ink)}.stat span{font-size:13px;color:var(--mut);line-height:1.35}
+.meter{height:5px;background:var(--bg2);border-radius:5px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--teal);border-radius:5px;transition:width .4s}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mod{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:18px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s}
+.mod:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(20,33,61,.35)}
+.mod .top{display:flex;justify-content:space-between;align-items:center}
+.mod .n{font:600 13px var(--mono);color:var(--teal)}
+.mod h3{font-size:20px;margin:0;line-height:1.2}
+.mod p{margin:0;font-size:14px;color:var(--mut)}
+.mod ul{margin:2px 0 0;padding-left:16px;font-size:13px;color:var(--ink2);line-height:1.5}
+.mod .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;color:var(--mut)}
+.mod .ft b{color:var(--ink);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--sans);padding:3px 9px;border-radius:999px;background:var(--bg2);color:var(--slate)}
+.pill.v{background:var(--blue-l);color:var(--ink2)}.pill.d{background:var(--mint);color:var(--teal)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qa{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;text-decoration:none;transition:background .2s}
+.qa:hover{background:var(--ink2)}
+.qa svg{flex:none;color:#8FD3CC}.qa b{display:block;font-size:15px}.qa span{font-size:12.5px;color:#B8C3D9}
+
+/* module page */
+.mhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.mhead h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;margin:8px 0 10px}
+.obj{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px 16px}
+.obj b{font:600 11.5px var(--sans);letter-spacing:.12em;color:var(--slate);text-transform:uppercase}
+.obj ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+.mfoot{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.done-btn[aria-pressed=true]{background:var(--teal)}
+
+/* concepts */
+.concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cc{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px 16px}
+.cc h3{font:600 16px var(--sans);margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+.cc h3 i{font:600 11px var(--mono);color:var(--teal);font-style:normal}
+.cc p{margin:0 0 6px;font-size:14.5px;color:var(--ink2)}
+.cc .ex{font-size:13.5px;color:var(--mut)}.cc .ex b{color:var(--teal);font-weight:600}
+details{margin-top:4px}
+summary{cursor:pointer;font:600 13px var(--sans);color:var(--slate);list-style:none;display:inline-flex;gap:6px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:600 14px var(--mono);color:var(--teal)}
+details[open] summary::before{content:"−"}
+details p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+
+/* checks */
+.chk{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:16px}
+.chk .q{font-weight:600;margin:0 0 8px}
+.chk .o{display:grid;gap:6px}
+.chk button.op{text-align:left;background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:14.5px;min-height:42px}
+.chk button.op:hover:not(:disabled){border-color:var(--slate)}
+.op.ok{background:var(--mint)!important;border-color:var(--teal)!important;color:#064A46}
+.op.no{background:var(--bad-l)!important;border-color:var(--bad)!important;color:#7A1914}
+.chk .fb{font-size:14px;color:var(--ink2);margin-top:8px}
+
+/* player */
+.player{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center}
+.player .stage{background:#F5F8FB;border-radius:12px;padding:6px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:7px 8px;border-radius:9px;font-size:14px;color:var(--mut);transition:background .25s,color .25s}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 12px var(--mono)}
+.steps li b{display:block;color:var(--ink2);font-weight:600;font-size:14px}
+.steps li.on{background:var(--teal-l);color:var(--ink2)}.steps li.on::before{background:var(--teal);border-color:var(--teal);color:#fff}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ib{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.ib:hover{border-color:var(--ink)}
+.ib.play{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* classes */
+.ctabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.ctab{border:1.5px solid var(--line2);background:var(--card);border-radius:10px;padding:10px 8px;cursor:pointer;text-align:left;min-height:56px}
+.ctab b{display:block;font:600 11px var(--mono);color:var(--teal)}.ctab span{font-size:13.5px;font-weight:600}
+.ctab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.ctab[aria-selected=true] b{color:#8FD3CC}
+.cpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+.cpanel>*{min-width:0}
+.cpanel .ill{background:#F5F8FB;border-radius:12px;display:grid;place-items:center;padding:10px}
+.cpanel dl{margin:0;display:grid;gap:10px}
+.cpanel dt{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.cpanel dd{margin:2px 0 0;font-size:15px}
+.eq{font-family:var(--mono);font-size:14px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;display:block;overflow-x:auto;white-space:nowrap}
+
+/* charts & labs */
+.chart{display:block;width:100%;height:auto;background:#FBFAF6;border:1px solid var(--line2);border-radius:12px}
+.ctl{display:grid;gap:12px}
+.ctl label{display:grid;gap:4px;font:600 13px var(--sans);color:var(--ink2)}
+.ctl label>span{display:block}.ctl label>span output{float:right}
+.ctl output{font:600 13px var(--mono);color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
+select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--card);min-height:42px}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vals div{background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:8px 10px}
+.vals small{display:block;font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.vals b{font:600 18px var(--mono)}
+.interp{background:var(--ink);color:#E7ECF5;border-radius:12px;padding:14px 16px;font-size:14.5px}
+.interp b{color:#fff}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.presets button{border:1.5px solid var(--line2);background:var(--card);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;font-size:13px;min-height:52px}
+.presets button b{display:block;font:600 10.5px var(--mono);color:var(--teal)}
+.presets button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.presets button[aria-pressed=true] b{color:#8FD3CC}
+.seg{display:inline-flex;background:var(--bg2);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font:600 13px var(--sans);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+
+/* sims */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.status{font:600 14px var(--sans);padding:8px 12px;border-radius:10px;background:var(--teal-l);color:var(--teal);display:inline-block}
+.status.w{background:var(--warn-l);color:var(--warn)}.status.b{background:var(--bad-l);color:var(--bad)}
+.shake{animation:shk .18s linear infinite}
+@keyframes shk{25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}}
+.flow{stroke-dasharray:6 10;animation:flw 1s linear infinite}
+@keyframes flw{to{stroke-dashoffset:-32}}
+.zy .pep{transition:transform 1.2s cubic-bezier(.3,.7,.3,1),opacity 1.2s}
+.zy.cut .pep{transform:translate(-60px,-70px) rotate(-25deg);opacity:0}
+.zy .glow{opacity:0;transition:opacity .6s .8s}.zy.cut .glow{opacity:1}
+.zy .scis{opacity:0;transition:opacity .3s}.zy.cutting .scis{opacity:1}
+
+/* flashcards */
+.fc-wrap{max-width:720px}
+.fchips,.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1.5px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 12px;font:600 13px var(--sans);cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.flip{perspective:1400px;cursor:pointer;border:0;background:none;padding:0;width:100%;display:block}
+.flip .in{position:relative;min-height:280px;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.face.fr{background:var(--ink);color:#fff}
+.face.bk{background:var(--card);border:1.5px solid var(--ink);transform:rotateY(180deg)}
+.face small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.face .t{font:600 26px/1.25 var(--serif)}.face .d{font-size:17px;line-height:1.55;color:var(--ink2)}
+.face .h{font-size:12px;opacity:.55}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.fbar .cnt{font:600 13px var(--mono);color:var(--mut);margin-right:auto}
+.known{background:var(--mint)!important;color:var(--teal)!important;box-shadow:inset 0 0 0 1.5px var(--teal)!important}
+.review{background:var(--warn-l)!important;color:var(--warn)!important;box-shadow:inset 0 0 0 1.5px var(--warn)!important}
+.kbd{font-size:12.5px;color:var(--mut);margin-top:10px}.kbd kbd{font:600 11px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--card)}
+
+/* quiz */
+.qwrap{max-width:780px}
+.qmeta{display:flex;justify-content:space-between;font:600 12.5px var(--sans);color:var(--slate);margin-bottom:6px}
+.qbar{height:5px;background:var(--bg2);border-radius:5px;overflow:hidden;margin-bottom:20px}.qbar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.qq{font:600 22px/1.4 var(--serif);margin:0 0 16px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:13px 14px;cursor:pointer;font-size:15.5px;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--slate)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 12px var(--mono)}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.ok .l{background:var(--teal);border-color:var(--teal);color:#fff}.opt.no .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.qfb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:15px}
+.qfb.ok{background:var(--mint)}.qfb.no{background:var(--bad-l)}
+.qfb p{margin:4px 0 0}
+.score{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.score .big{font:600 64px/1 var(--mono)}
+.tbars{display:grid;gap:8px}
+.tbar{display:grid;grid-template-columns:170px 1fr 56px;gap:10px;align-items:center;font-size:13.5px}
+.tbar .m{height:8px;background:var(--bg2);border-radius:5px;overflow:hidden}.tbar .m i{display:block;height:100%;background:var(--teal)}
+.tbar b{font:600 13px var(--mono);text-align:right}
+.rev{border-left:3px solid var(--bad);padding:8px 0 8px 14px;margin:10px 0}
+.rev p{margin:2px 0;font-size:14.5px}
+.empty{text-align:center;padding:40px 20px;color:var(--mut)}
+.empty b{display:block;font:600 20px var(--serif);color:var(--ink);margin-bottom:6px}
+
+/* refs */
+.refs ol{padding-left:20px}.refs li{margin-bottom:10px}
+.ai{border:1.5px solid var(--ink);border-radius:var(--r);padding:20px;background:var(--card)}
+.ph{background:#FFF3C4;padding:0 4px;border-radius:4px}
+
+/* entrance */
+.view>*{animation:vin .45s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+
+/* responsive */
+@media(max-width:1100px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.ctabs{grid-template-columns:repeat(3,minmax(0,1fr))}.labgrid{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{display:none}
+ .topbar{display:flex;position:sticky;top:0;z-index:50;align-items:center;gap:10px;padding:10px 14px;background:rgba(247,244,236,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+ .topbar .brand b{font-size:16px}.topbar .brand .lg{width:32px;height:32px}
+ .topbar .pc{margin-left:auto;font:600 12px var(--mono);color:var(--teal)}
+ .topbar .mb{border:1.5px solid var(--line);background:var(--card);border-radius:10px;height:40px;padding:0 12px;font:600 13px var(--sans);cursor:pointer}
+ .drawer{display:block;position:fixed;inset:0;z-index:80;visibility:hidden}
+ .drawer.open{visibility:visible}
+ .drawer .bg{position:absolute;inset:0;background:rgba(20,33,61,.45);opacity:0;transition:opacity .25s}
+ .drawer.open .bg{opacity:1}
+ .drawer .pn{position:absolute;top:0;bottom:0;left:0;width:min(86vw,320px);background:var(--bg);padding:18px 14px;overflow-y:auto;transform:translateX(-100%);transition:transform .3s cubic-bezier(.3,.7,.3,1);display:flex;flex-direction:column;gap:12px}
+ .drawer.open .pn{transform:none}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .tabbar a{flex:1;display:grid;justify-items:center;gap:2px;padding:7px 0 6px;text-decoration:none;color:var(--mut);font:600 11px var(--sans)}
+ .tabbar a.on{color:var(--teal)}
+ .view{padding:22px 16px 100px}
+ .hero{grid-template-columns:1fr;gap:22px}
+ .hero .tag{font-size:18px}
+ .ident{grid-template-columns:repeat(2,auto)}
+ .stats{grid-template-columns:1fr;gap:8px;margin-top:24px}
+ .about{grid-template-columns:1fr;padding:18px 16px;gap:14px}.about h2{font-size:22px}
+ .mods,.quick,.grid2,.grid3,.concepts{grid-template-columns:1fr}
+ .mhead{grid-template-columns:1fr;gap:16px}
+ .player,.cpanel,.sim{grid-template-columns:minmax(0,1fr)}
+ .eq{white-space:normal}
+ .ctabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sec>h2{font-size:24px}.sh h2{font-size:23px}
+ .steps3{grid-template-columns:1fr}
+ .where{top:61px}.win{padding:8px 16px;font-size:12.5px}
+ .sec.tl{margin-left:6px;padding:36px 0 4px 22px}.sec.tl.last{padding-left:24px}.sec.tl>.sh::before{left:-37px;width:28px;height:28px;font-size:12px}.sec.tl.last>.sh::before{left:-39px}.toc{gap:6px}.toc button{font-size:12.5px}
+ .qq{font-size:19px}
+ .score{grid-template-columns:1fr;gap:12px}
+ .tbar{grid-template-columns:110px 1fr 48px}
+ .flip .in{min-height:250px}.face .t{font-size:22px}.face .d{font-size:16px}
+ .kbd{display:none}
+ #tsv{max-height:210px!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{.side,.topbar,.tabbar,.drawer,#load{display:none!important}.app{display:block}.view{padding:0}}
+
+/* ===== per-module colour ===== */
+:root{--mc:#0B6B66}
+.view .kick{color:var(--mc)}
+.mhead{border-bottom:3px solid var(--mc)}
+.mhead h1{color:var(--ink)}
+.mhead::before{content:"";display:block}
+.mban{border:2px solid color-mix(in srgb,var(--mc) 35%,transparent)}
+#wline{background:var(--mc)}
+.win #wpage{color:var(--mc)}
+.sec.tl.now{border-left-color:var(--mc)}
+.sec.tl.now>.sh::before{background:var(--mc);border-color:var(--mc);box-shadow:0 0 0 5px color-mix(in srgb,var(--mc) 18%,transparent)}
+.sec.tl>.sh::before{border-color:color-mix(in srgb,var(--mc) 40%,var(--line))}
+.toc{border-color:color-mix(in srgb,var(--mc) 35%,var(--line2));background:color-mix(in srgb,var(--mc) 5%,#fff)}
+.nav a .no{color:var(--mc)}
+.nav a.on{background:var(--mc);color:#fff}.nav a.on .no{color:#fff;opacity:.8}
+.nav a .st.v{border-color:var(--mc)}.nav a .st.d{background:var(--mc);border-color:var(--mc)}
+.mod{border-top:5px solid var(--mc)}.mod .n{color:var(--mc)}
+.mod:hover{border-color:var(--mc)}
+.steps3 a{border-top:5px solid var(--mc)}.steps3 i{background:var(--mc)}
+.qa{background:var(--mc)}.qa:hover{background:color-mix(in srgb,var(--mc) 85%,#000)}.qa svg{color:#fff;opacity:.85}.qa span span{color:rgba(255,255,255,.85)}
+.ctab[aria-selected=true]{background:var(--mc);border-color:var(--mc)}.ctab b{color:var(--mc)}.ctab[aria-selected=true] b{color:#fff;opacity:.85}
+.chip[aria-pressed=true]{background:var(--mc);border-color:var(--mc)}
+.btn.done-btn[aria-pressed=true]{background:var(--mc)}
+.interp{background:color-mix(in srgb,var(--mc) 22%,#14213D)}
+input[type=range]{accent-color:var(--mc)}
+.cc h3 i{color:var(--mc)}
+.cc{border-left:3px solid color-mix(in srgb,var(--mc) 55%,transparent)}
+.about{border-left-color:var(--mc)}
+.presets button[aria-pressed=true]{background:var(--mc);border-color:var(--mc)}.presets button b{color:var(--mc)}.presets button[aria-pressed=true] b{color:#fff}
+.face.fr{background:linear-gradient(150deg,var(--mc),color-mix(in srgb,var(--mc) 55%,#14213D))}
+.face.bk{border-color:var(--mc)}
+.qbar i,.meter i{background:var(--mc)}
+
+/* simplified wayfinding */
+.where{display:none!important}
+.sec.tl,.sec.tl.last{margin:44px 0 0!important;padding:0!important;border:0!important;background:none!important}
+.sec.tl>.sh::before{display:none!important}
+.toc{position:static}
+.pg{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin:22px 0 8px}
+.path{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--mc,var(--teal));border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.pr:hover{border-color:var(--ink);border-left-color:var(--mc,var(--teal));transform:translateX(2px)}
+.pr .pn{font:700 16px var(--mono);color:var(--mc,var(--teal))}
+.pr .pt b{display:block;font:600 17px/1.25 var(--serif)}.pr .pt small{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+.pr .pm{font-size:13px;color:var(--mut);white-space:nowrap}
+.foot-link{margin:18px 0 0;font-size:14.5px}
+@media(max-width:700px){.pr{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}.pr .pm,.pr .pill{grid-column:2;justify-self:start}}
+.mhead:not(:has(.obj)){display:block}
+.note.ext{background:var(--warn-l);color:#5E3510;margin:18px 0 0}
+.mhead{display:block!important}.mhead .obj{margin-top:16px;max-width:560px}
+
+/* calm, consistent layout */
+.view{max-width:900px}
+.toc{display:none!important}
+.view{counter-reset:stp}
+.sec.tl,.sec{border-top:1px solid var(--line)!important;padding-top:26px!important;margin-top:34px!important}
+.sec.tl .sh,.sec .sh{counter-increment:stp}
+.sh .tg{background:none!important;color:var(--teal)!important;padding:0!important;font-size:12px;letter-spacing:.14em}
+.sh .tg::before{content:counter(stp) " · ";font-weight:700}
+.sh h2{margin-top:6px}
+.nav a .no{color:var(--slate)}.nav a.on .no{color:#CFE8DD}
+.mban{border:1px solid var(--line2)!important;margin-top:18px}
+.mban img{max-height:190px}
+.mhead{padding-bottom:18px!important}
+.pg{margin-top:26px}
+</style></head>
+<body>
+<div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gEnz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17968F"/><stop offset=".55" stop-color="#0B6B66"/><stop offset="1" stop-color="#08514E"/></linearGradient>
+<linearGradient id="gSub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7BC83"/><stop offset="1" stop-color="#E2873B"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4685E"/><stop offset="1" stop-color="#B3261E"/></linearGradient>
+<linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9478DA"/><stop offset="1" stop-color="#5B3E96"/></linearGradient>
+<radialGradient id="gSh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><symbol id="sp-enzyme" viewBox="0 0 560 534"><clipPath id="cEnz"><path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z"/></clipPath>
+<path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z" fill="url(#gEnz)"/><path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z" fill="url(#gSh)"/>
+<g clip-path="url(#cEnz)"><path d="M540 206 L416 206 L381 267 L416 328 L540 328" fill="none" stroke="#063F3D" stroke-width="34" stroke-linejoin="round" opacity=".55"/>
+<circle cx="150" cy="380" r="9" fill="#fff" opacity=".18"/><circle cx="190" cy="410" r="6" fill="#fff" opacity=".18"/><circle cx="120" cy="420" r="5" fill="#fff" opacity=".18"/><circle cx="230" cy="150" r="7" fill="#fff" opacity=".14"/></g>
+<path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z" fill="none" stroke="#14213D" stroke-width="7" stroke-linejoin="round"/></symbol><symbol id="sp-substrate" viewBox="0 0 560 488"><polygon points="542,244 411,470 149,470 18,244 149,18 411,18" fill="url(#gSub)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/><polygon points="420,244 350,365 210,365 140,244 210,123 350,123" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="12" stroke-linejoin="round"/></symbol><symbol id="sp-products" viewBox="0 0 560 485"><polygon points="264,16 149.0,16 18,242 149.0,468 264,468" fill="url(#gSub)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/><polygon points="296,16 411.0,16 542,242 411.0,468 296,468" fill="url(#gSub)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/></symbol><symbol id="sp-inhib-comp" viewBox="0 0 560 454"><circle cx="74" cy="227" r="56" fill="url(#gRed)" stroke="#14213D" stroke-width="16"/><polygon points="548,227 435,423 209,423 96,227 209,31 435,31" fill="url(#gRed)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/><polygon points="442,227 382,331 262,331 202,227 262,123 382,123" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="12" stroke-linejoin="round"/></symbol><symbol id="sp-inhib-non" viewBox="0 0 560 494"><path d="M238 78 Q280 14 322 78 L512 398 Q546 458 476 458 L84 458 Q14 458 48 398 Z" fill="url(#gPur)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/></symbol><symbol id="sp-denatured" viewBox="0 0 560 535"><path d="M60 360 C 110 250, 200 450, 250 330 S 330 190, 390 330 S 470 480, 510 350 S 420 210, 330 410 S 160 500, 110 410 S 170 250, 230 260" fill="none" stroke="#14213D" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 360 C 110 250, 200 450, 250 330 S 330 190, 390 330 S 470 480, 510 350 S 420 210, 330 410 S 160 500, 110 410 S 170 250, 230 260" fill="none" stroke="url(#gEnz)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 360 C 110 250, 200 450, 250 330 S 330 190, 390 330 S 470 480, 510 350 S 420 210, 330 410 S 160 500, 110 410 S 170 250, 230 260" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="10" stroke-linecap="round" transform="translate(-6 -8)"/>
+<path d="M200 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#14213D" stroke-width="28" stroke-linecap="round"/><path d="M200 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/><path d="M280 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#14213D" stroke-width="28" stroke-linecap="round"/><path d="M280 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/><path d="M360 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#14213D" stroke-width="28" stroke-linecap="round"/><path d="M360 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/></symbol></defs></svg>
+<div class="app">
+<aside class="side" id="side" aria-label="Course navigation"></aside>
+<main>
+<div class="topbar"><a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8FD3CC" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#8FD3CC" stroke="none"/></svg></span><span><b>Enzymes</b></span></a><span class="pc" id="pc" title="Learning progress"></span><button class="mb" id="mb" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+<div class="where" aria-label="You are here"><div class="win"><a href="#/home">Overview</a><span id="wpage"></span><span id="wsec"></span></div><i id="wline"></i></div>
+<div class="view" id="view"></div>
+</main></div>
+<div class="drawer" id="drawer"><div class="bg" id="dbg"></div><div class="pn" id="dpn" role="dialog" aria-label="Course navigation"></div></div>
+<nav class="tabbar" aria-label="Quick navigation"><a href="#/home" data-t="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/></svg>Learn</a><a href="#/lab" data-t="lab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4M4 20h16"/><path d="M5 18c3-8 7-10 14-11"/></svg>Lab</a><a href="#/cards" data-t="cards"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Cards</a><a href="#/quiz" data-t="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Quiz</a></nav>
+<script>
+const SCENES={"cat": "<svg class=\"scene sc-cat\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<circle class=\"glow\" cx=\"491\" cy=\"280\" r=\"84\" fill=\"none\" stroke=\"#2F6FED\" stroke-width=\"4\" stroke-dasharray=\"6 8\"/>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<clipPath id=\"__U__L\"><rect x=\"-80\" y=\"-80\" width=\"80\" height=\"160\"/></clipPath>\n<clipPath id=\"__U__R\"><rect x=\"0\" y=\"-80\" width=\"80\" height=\"160\"/></clipPath>\n<g class=\"pl\"><use href=\"#sp-products\" x=\"-70.5\" y=\"-61\" width=\"141\" height=\"122\" clip-path=\"url(#__U__L)\"/></g>\n<g class=\"pr\"><use href=\"#sp-products\" x=\"-70.5\" y=\"-61\" width=\"141\" height=\"122\" clip-path=\"url(#__U__R)\"/></g></svg>", "comp": "<svg class=\"scene sc-comp\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"ci\"><use href=\"#sp-inhib-comp\" x=\"-68\" y=\"-61\" width=\"151\" height=\"122\"/></g>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<g class=\"no\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#E5484D\"/><path d=\"M-11 -11 L11 11 M11 -11 L-11 11\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>", "non": "<svg class=\"scene sc-non\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"ni\"><use href=\"#sp-inhib-non\" x=\"-50\" y=\"-44\" width=\"100\" height=\"88\"/></g>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<g class=\"no\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#E5484D\"/><path d=\"M-11 -11 L11 11 M11 -11 L-11 11\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>", "den": "<svg class=\"scene sc-den\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"dn\"><use href=\"#sp-denatured\" x=\"40\" y=\"13\" width=\"560\" height=\"535\"/></g>\n<g class=\"thermo\"><rect x=\"760\" y=\"90\" width=\"36\" height=\"340\" rx=\"18\" fill=\"#fff\" stroke=\"#14213D\" stroke-width=\"5\"/>\n <circle cx=\"778\" cy=\"470\" r=\"38\" fill=\"#D7263D\" stroke=\"#14213D\" stroke-width=\"5\"/>\n <rect class=\"merc\" x=\"769\" y=\"100\" width=\"18\" height=\"340\" rx=\"9\" fill=\"#D7263D\"/>\n <text class=\"c37\" x=\"830\" y=\"330\" font-size=\"28\" font-weight=\"700\">37 \u00b0C</text>\n <text class=\"c70\" x=\"830\" y=\"140\" font-size=\"28\" font-weight=\"700\">70 \u00b0C</text></g></svg>"};
+function scene(k,u,l){return SCENES[k].split("__U__").join(u).replace("__L__",l)}
+
+/* ===== Learning content (data only) ===== */
+const MODULES=[
+ {id:'m1',img:'img/m1.jpg',alt:'Three stages of the catalytic cycle: substrate approaching, bound in the active site, and products leaving',n:'01',title:'Enzyme Fundamentals',short:'Catalysts, the active site and helper molecules.',time:12,
+  obj:['Define an enzyme and explain how it speeds up a reaction','Describe the active site and the enzyme–substrate complex','Tell apart cofactors, coenzymes, prosthetic groups, apoenzymes and holoenzymes']},
+ {id:'m2',img:'img/m2.jpg',alt:'Six enzymes, each acting on a molecule in a different way, representing the six enzyme classes',n:'02',title:'Enzyme Classification',short:'The six EC classes and how to tell them apart.',time:10,
+  obj:['Name the six classes in EC order','Match a reaction to its class','Give an example of each class']},
+ {id:'m3',img:'img/m3.jpg',alt:'An enzyme before and after binding its substrate, showing the induced-fit change in shape',n:'03',title:'Catalytic Mechanisms',short:'Activation energy, induced fit, temperature and pH.',time:12,
+  obj:['Explain activation energy and the transition state','Compare the lock-and-key and induced-fit models','Predict the effect of temperature and pH on activity']},
+ {id:'m4',img:'img/m4.jpg',alt:'Enzymes with increasing amounts of substrate, from few bound to fully saturated, with a saturation curve behind',n:'04',title:'Enzyme Kinetics',short:'Michaelis–Menten, Km and Vmax.',time:15,
+  obj:['Use the Michaelis–Menten equation','Explain what Km and Vmax mean','Link Vmax to the amount of enzyme and kcat']},
+ {id:'m5',img:'img/m5.jpg',alt:'Left: an inhibitor in the active site. Right: an inhibitor bound at a separate site distorting the enzyme',n:'05',title:'Enzyme Regulation',short:'Inhibition, allostery, feedback and zymogens.',time:15,
+  obj:['Say how each type of inhibition changes Km and Vmax','Tell competitive inhibition apart from allosteric inhibition','Explain feedback inhibition and zymogen activation']},
+ {id:'m6',img:'img/m6.jpg',alt:'Blood collection tubes with separated serum in a rack, a cuvette, and enzyme molecules above',n:'06',title:'Clinical Enzymology',short:'Diagnostic enzymes and drug targets.',time:12,
+  obj:['Name where common diagnostic enzymes come from in the body','Read enzyme results together with the patient’s history','Give examples of drugs that block enzymes']},
+];
+
+/* Module 01 concepts: [term, short, deeper, example] */
+const M1=[
+ ['Enzymes as catalysts','Proteins that speed up reactions. They are not used up and do not change the equilibrium.','Enzymes speed up the forward and reverse reactions equally, so ΔG and the equilibrium stay the same. Reactions become about 10³ to 10⁸ times faster.','Carbonic anhydrase speeds CO₂ + H₂O ⇌ H₂CO₃ in both directions.'],
+ ['Activation energy','The energy needed to start the reaction (ΔG‡).','Enzymes give the reaction an easier path with a lower ΔG‡. They do this mainly by holding the transition state tightly.','See the energy diagram in Module 03.'],
+ ['Active site','The pocket where the substrate binds and the reaction takes place.','It has a binding site that holds the substrate and a catalytic site where the reaction happens.','The hexagonal pocket in the animation above.'],
+ ['Substrate, ES complex and products','E + S ⇌ ES → E + P','The substrate binds with weak bonds to form the enzyme–substrate (ES) complex, which becomes an enzyme–product (EP) complex. The products are then released and the enzyme can be used again.','Pyruvate → lactate with lactate dehydrogenase.'],
+ ['Cofactors','Metal ions that some enzymes need to work.','Metal ions help hold the substrate or take part in the reaction.','Zn²⁺ in carbonic anhydrase; Mg²⁺ with ATP in kinases.'],
+ ['Coenzymes','Small organic molecules, often made from vitamins, that carry electrons or groups.','A cosubstrate (NAD⁺) binds briefly and leaves changed; a prosthetic group (FAD) stays bound and returns to its original form.','NAD⁺ from niacin, FAD from riboflavin.'],
+ ['Apoenzyme and holoenzyme','Apoenzyme = protein alone (inactive). Holoenzyme = protein + cofactor/coenzyme (active).','Apoenzyme + cofactor or coenzyme → holoenzyme.','Carbonic anhydrase is active only with Zn²⁺ bound.'],
+ ['Specificity','Each enzyme acts on a specific substrate and catalyses a specific type of reaction.','Specificity comes from the shape and chemical groups of the active site.','Lactase hydrolyses lactose but not sucrose.'],
+ ['Catalytic efficiency','Enzymes speed up reactions about 10³ to 10⁸ times.','The turnover number (kcat) is the number of substrate molecules one enzyme converts to product per second; typical values are about 10²–10⁴ s⁻¹.','Urease speeds up the breakdown of urea into CO₂ and ammonia.'],
+ ['Location in the cell','Enzymes are kept in specific organelles.','This separates reactions, gives each a suitable environment and organises metabolic pathways.','Different pathways run in different compartments of the cell.'],
+];
+const M1CHECK=[
+ {q:'Which part of an enzyme holds and orients the substrate?',o:['The binding site of the active site','The allosteric site','The prosthetic group'],a:0,e:'The binding site of the active site holds the substrate; the catalytic site does the chemistry.'},
+ {q:'An enzyme makes a reaction faster. What happens to the equilibrium position?',o:['It does not change','It shifts toward products','It shifts toward substrates'],a:0,e:'Enzymes speed up both directions equally, so the equilibrium is unchanged.'},
+ {q:'NAD⁺ binds a dehydrogenase, accepts electrons and leaves as NADH. NAD⁺ is acting as a…',o:['Cosubstrate','Prosthetic group','Apoenzyme'],a:0,e:'A cosubstrate binds transiently and leaves in a changed form.'},
+];
+
+/* Module 02 classes */
+const CLASSES=[
+ {ec:'EC 1',name:'Oxidoreductases',type:'Oxidation–reduction',fn:'Move electrons from one molecule to another.',eq:'AH₂ + B ⇌ A + BH₂',rx:'Lactate + NAD⁺ ⇌ Pyruvate + NADH + H⁺ (lactate dehydrogenase)',ex:'Lactate dehydrogenase (LDH), glucose oxidase, alcohol dehydrogenase',lab:'LDH is measured in serum as a marker of tissue damage and haemolysis. Glucose oxidase is used in many glucose assays.',
+  q:{q:'Glucose oxidase oxidises glucose and produces H₂O₂. Its class is…',o:['Oxidoreductase','Hydrolase','Transferase'],a:0,e:'It catalyses an oxidation–reduction reaction.'}},
+ {ec:'EC 2',name:'Transferases',type:'Group transfer',fn:'Move a group containing carbon, nitrogen or phosphorus from one molecule to another.',eq:'A–X + B ⇌ A + B–X',rx:'Serine + THF ⇌ Glycine + N⁵,N¹⁰-methylene-THF (serine hydroxymethyltransferase)',ex:'Serine hydroxymethyltransferase, ALT, AST, creatine kinase, hexokinase',lab:'ALT, AST, GGT and CK are routine diagnostic enzymes in the clinical chemistry laboratory.',
+  q:{q:'Hexokinase moves a phosphate from ATP to glucose. Its class is…',o:['Transferase','Ligase','Isomerase'],a:0,e:'A phosphate group is transferred from a donor (ATP) to an acceptor (glucose).'}},
+ {ec:'EC 3',name:'Hydrolases',type:'Hydrolysis',fn:'Break bonds by adding water.',eq:'A–B + H₂O → A–OH + B–H',rx:'Urea + H₂O → 2 NH₃ + CO₂ (urease)',ex:'Amylase, lipase, alkaline phosphatase, trypsin, urease',lab:'Amylase, lipase and ALP are measured in serum; urease is used in some urea (BUN) assays.',
+  q:{q:'Lipase splits triacylglycerols by adding water. Its class is…',o:['Hydrolase','Lyase','Oxidoreductase'],a:0,e:'Bond cleavage by water is hydrolysis.'}},
+ {ec:'EC 4',name:'Lyases',type:'Breaking bonds without water',fn:'Break bonds (such as C–C, C–S and some C–N) without using water and without oxidation.',eq:'A–B ⇌ A=B + X–Y (simplified)',rx:'Pyruvate → Acetaldehyde + CO₂ (pyruvate decarboxylase)',ex:'Pyruvate decarboxylase, aldolase, carbonic anhydrase',lab:'Aldolase can be measured in muscle disease; carbonic anhydrase is central to blood bicarbonate buffering.',
+  q:{q:'Aldolase splits a six-carbon sugar into two three-carbon molecules without adding water. Its class is…',o:['Lyase','Hydrolase','Ligase'],a:0,e:'Cleavage without water or oxidation is the lyase reaction type.'}},
+ {ec:'EC 5',name:'Isomerases',type:'Rearranging a molecule',fn:'Convert one isomer into another (optical or geometric isomers): same atoms, different arrangement.',eq:'A ⇌ A′',rx:'Methylmalonyl-CoA ⇌ Succinyl-CoA (methylmalonyl-CoA mutase)',ex:'Methylmalonyl-CoA mutase, triose phosphate isomerase, phosphoglucomutase',lab:'Methylmalonyl-CoA mutase needs vitamin B₁₂; raised methylmalonic acid is a laboratory sign of B₁₂ deficiency.',
+  q:{q:'Triose phosphate isomerase converts DHAP into glyceraldehyde-3-phosphate. What happens to the molecular formula?',o:['It stays the same','It gains water','It loses a phosphate'],a:0,e:'Isomers share the same formula with a different arrangement.'}},
+ {ec:'EC 6',name:'Ligases',type:'Bond formation using ATP',fn:'Join two molecules using energy from ATP.',eq:'A + B + ATP → A–B + ADP + Pᵢ',rx:'Pyruvate + CO₂ + ATP → Oxaloacetate + ADP + Pᵢ (pyruvate carboxylase)',ex:'Pyruvate carboxylase, DNA ligase, glutamine synthetase',lab:'DNA ligase is a basic tool in molecular diagnostics and cloning.',
+  q:{q:'What distinguishes a ligase from a lyase that adds a group?',o:['Ligases use energy from ATP hydrolysis','Ligases use water','Ligases only act on DNA'],a:0,e:'Ligases couple bond formation to ATP (or similar) hydrolysis.'}},
+];
+
+/* Module 06 clinical enzymes */
+const CLIN=[
+ {ab:'ALT',full:'Alanine aminotransferase',tis:'Liver (hepatocyte cytoplasm); small amounts in kidney and muscle',rel:'Liver cell damage',why:'Part of the liver function panel; monitoring hepatitis and drug toxicity',lim:'Mild rises occur with fatty liver, some drugs and muscle injury; may be near normal in long-standing cirrhosis.'},
+ {ab:'AST',full:'Aspartate aminotransferase',tis:'Liver, heart, skeletal muscle, kidney, red cells',rel:'Liver and muscle injury',why:'Liver function panel; interpreted together with ALT',lim:'Not liver-specific. Haemolysis in the sample falsely raises AST.'},
+ {ab:'ALP',full:'Alkaline phosphatase',tis:'Liver (bile canaliculi), bone (osteoblasts), placenta, intestine',rel:'Blocked bile flow and bone disease',why:'Investigating biliary obstruction or bone disorders',lim:'Physiologically high in growing children and in pregnancy. The source needs to be confirmed, e.g. with GGT.'},
+ {ab:'GGT',full:'Gamma-glutamyl transferase',tis:'Liver and biliary epithelium, kidney, pancreas',rel:'Liver and bile duct disease; alcohol use',why:'Confirms a hepatic source for a raised ALP',lim:'Induced by alcohol and some drugs (e.g. phenytoin); not specific for one disease.'},
+ {ab:'CK',full:'Creatine kinase',tis:'Skeletal muscle, heart muscle, brain',rel:'Muscle damage; CK-MB was used for heart muscle damage',why:'Suspected muscle damage or myopathy',lim:'Rises after heavy exercise, injections or trauma. Cardiac troponin is now preferred for myocardial infarction.'},
+ {ab:'LDH',full:'Lactate dehydrogenase',tis:'Almost all tissues, including red cells, liver, heart and muscle',rel:'General tissue damage and breakdown of red cells (haemolysis)',why:'Evaluating haemolysis and tissue injury',lim:'Very non-specific. Haemolysed samples give falsely high results.'},
+ {ab:'Amylase',full:'α-Amylase',tis:'Pancreas and salivary glands',rel:'Acute pancreatitis',why:'Acute abdominal pain',lim:'Also raised in salivary gland disease, renal failure and macroamylasaemia; returns to normal quickly.'},
+ {ab:'Lipase',full:'Pancreatic lipase',tis:'Pancreas',rel:'Acute pancreatitis',why:'Preferred test for suspected acute pancreatitis',lim:'More specific than amylase and stays raised longer, but can rise in renal failure and other abdominal conditions.'},
+];
+const SCEN=[
+ {t:'Scenario 1 · Raised ALT and AST',s:'An adult has ALT and AST both well above the reference interval, with ALT higher than AST. ALP is only slightly raised.',q:'What is the most appropriate interpretation?',o:['A hepatocellular pattern that needs to be interpreted with history, other tests and reference intervals','A confirmed diagnosis of viral hepatitis','Evidence of myocardial infarction','Evidence of pancreatic damage'],a:0,e:'Aminotransferases rising more than ALP suggests hepatocellular injury. The cause (viral, drug, fatty liver, ischaemia…) cannot be decided from enzymes alone.'},
+ {t:'Scenario 2 · Raised ALP',s:'A 13-year-old has a raised ALP. GGT is normal and the child is well.',q:'What is the most likely explanation?',o:['Normal bone growth (osteoblastic activity)','Biliary obstruction','Alcohol use','Acute pancreatitis'],a:0,e:'ALP is physiologically higher during growth. A normal GGT makes a hepatobiliary source less likely.'},
+ {t:'Scenario 3 · Epigastric pain',s:'A patient has severe epigastric pain radiating to the back. Serum lipase is more than three times the upper reference limit.',q:'How should this result be used?',o:['It supports acute pancreatitis together with the clinical picture and imaging if needed','It proves pancreatic cancer','It indicates liver injury','It should be ignored because amylase is the preferred test'],a:0,e:'Lipase is the preferred pancreatic enzyme; the diagnosis uses clinical features, enzymes and imaging together.'},
+];
+const DRUGS=[
+ ['Statins (e.g. atorvastatin)','HMG-CoA reductase','Competitive inhibition; lowers cholesterol synthesis'],
+ ['Aspirin','Cyclooxygenase (COX)','Irreversible acetylation; reduces prostaglandin and thromboxane synthesis'],
+ ['ACE inhibitors (e.g. captopril)','Angiotensin-converting enzyme','Reduces angiotensin II formation; lowers blood pressure'],
+ ['Allopurinol','Xanthine oxidase','Reduces uric acid production in gout'],
+ ['Methotrexate','Dihydrofolate reductase','Blocks folate recycling; used in cancer and autoimmune disease'],
+ ['Penicillins','Bacterial transpeptidases','Irreversibly block bacterial cell-wall synthesis'],
+];
+
+/* Flashcards: [module, front, back] */
+const F=[
+ ['m1','Why don’t enzymes change the equilibrium of a reaction?','They lower the activation energy for the forward and reverse reactions equally. Both speed up, so ΔG and the equilibrium stay the same.'],
+ ['m1','Apoenzyme vs holoenzyme','Apoenzyme: the protein alone, usually inactive. Holoenzyme: the protein plus its cofactor or coenzyme, active.'],
+ ['m1','Cosubstrate vs prosthetic group','A cosubstrate (NAD⁺) binds transiently and leaves changed. A prosthetic group (FAD) stays bound and returns to its original form.'],
+ ['m1','Where does enzyme specificity come from?','From the shape and chemical groups of the active site, which fit only certain substrates.'],
+ ['m2','How do you tell a hydrolase from a lyase?','A hydrolase uses water to break a bond. A lyase breaks a bond without water or oxidation, often forming a double bond.'],
+ ['m2','Why is ALT a transferase and not a hydrolase?','It moves an amino group from alanine to α-ketoglutarate; no water is used to break the bond.'],
+ ['m2','What do ligases need to join two molecules?','Energy from hydrolysis of ATP (or a similar nucleoside triphosphate).'],
+ ['m2','Which class is lactate dehydrogenase, and why?','An oxidoreductase: it transfers electrons (as hydride) between lactate/pyruvate and NAD⁺/NADH.'],
+ ['m3','Lock-and-key vs induced fit','Lock-and-key: a rigid, pre-shaped site. Induced fit: the site changes shape when the substrate binds, giving a tighter fit.'],
+ ['m3','What is the transition state?','The unstable, highest-energy state between substrate and product. Enzymes hold it tightly, which lowers ΔG‡.'],
+ ['m3','Why does activity fall above the optimum temperature?','Heat breaks the weak bonds that hold the enzyme’s 3-D shape. The enzyme denatures and loses its active site.'],
+ ['m3','Why do pepsin and trypsin have different pH optima?','They work in different places: pepsin in the acidic stomach (about pH 2) and trypsin in the small intestine (about pH 8).'],
+ ['m4','What does Km tell you?','The substrate concentration [S] that gives half of Vmax. A low Km means the enzyme reaches half of Vmax at low [S], which often (not always) means stronger binding.'],
+ ['m4','What sets Vmax?','The amount of active enzyme and its turnover number: Vmax = kcat × [E]ₜ. Doubling [E] doubles Vmax.'],
+ ['m4','What is the velocity when [S] = Km?','Exactly half of Vmax. This is the definition of Km.'],
+ ['m4','What is catalytic efficiency?','kcat/Km. It shows how well an enzyme works when [S] is low.'],
+ ['m5','Competitive vs pure noncompetitive','Competitive: active site, Km ↑, Vmax unchanged. Pure noncompetitive: another site on E and ES, Vmax ↓, Km unchanged.'],
+ ['m5','Uncompetitive inhibition','The inhibitor binds only the ES complex. Apparent Km and Vmax both decrease.'],
+ ['m5','Feedback inhibition','The end product of a pathway inhibits an early (often the first committed) enzyme, preventing overproduction.'],
+ ['m5','Irreversible inhibition','The inhibitor binds covalently (e.g. aspirin acetylates COX). Activity returns only when new enzyme is made.'],
+ ['m5','Why are digestive proteases made as zymogens?','So they stay inactive inside the pancreas. Trypsinogen is activated in the gut by enteropeptidase cleavage.'],
+ ['m6','ALT vs AST','Both rise in hepatocellular injury. ALT is more liver-specific; AST is also found in heart, muscle and red cells.'],
+ ['m6','Why measure GGT when ALP is raised?','A raised GGT supports a hepatobiliary source; a normal GGT points toward bone (or normal growth).'],
+ ['m6','Why is lipase preferred over amylase in acute pancreatitis?','It is more specific to the pancreas and stays raised for longer.'],
+ ['m6','Why can a haemolysed sample give false results?','Red cells contain AST and LDH; when they rupture these enzymes leak into the serum and falsely raise the results.'],
+];
+
+/* Quiz: {m, q, o[4], a, e, x(misconception)} */
+const Q=[
+ {m:'m1',q:'Which statement best explains how an enzyme increases the rate of a reaction?',o:['It lowers the activation energy by holding the transition state tightly','It makes the products more stable than the substrates','It shifts the equilibrium toward the products','It supplies energy that drives the reaction forward'],a:0,e:'Enzymes lower ΔG‡, mainly by binding the transition state tightly.',x:'Enzymes do not change ΔG or the equilibrium; they only change the rate.'},
+ {m:'m1',q:'A purified enzyme shows no activity until Zn²⁺ is added. Before Zn²⁺ is added, the protein is best described as a(n):',o:['Apoenzyme','Holoenzyme','Zymogen','Isoenzyme'],a:0,e:'The protein without its required cofactor is the apoenzyme.',x:'A zymogen is activated by proteolytic cleavage, not by adding a cofactor.'},
+ {m:'m1',q:'During a dehydrogenase reaction NAD⁺ binds, accepts electrons and leaves as NADH. In this reaction NAD⁺ is acting as a:',o:['Cosubstrate','Prosthetic group','Apoenzyme','Allosteric effector'],a:0,e:'A cosubstrate binds transiently and leaves in a changed form.',x:'A prosthetic group stays bound and is regenerated within each cycle (e.g. FAD).'},
+ {m:'m2',q:'ALT transfers an amino group from alanine to α-ketoglutarate. To which class does ALT belong?',o:['Transferases','Hydrolases','Lyases','Ligases'],a:0,e:'Moving a functional group between molecules is group transfer.',x:'"Aminotransferase" describes moving an amino group, not breaking a bond with water.'},
+ {m:'m2',q:'Pyruvate carboxylase uses ATP to join CO₂ to pyruvate, forming oxaloacetate. Its class is:',o:['Ligases','Lyases','Transferases','Isomerases'],a:0,e:'Bond formation coupled to ATP hydrolysis defines ligases.',x:'Lyases can add groups across double bonds but do not couple the reaction to ATP hydrolysis.'},
+ {m:'m2',q:'Lactate dehydrogenase converts pyruvate to lactate while oxidising NADH. Its class is:',o:['Oxidoreductases','Transferases','Hydrolases','Isomerases'],a:0,e:'Dehydrogenases catalyse oxidation–reduction reactions.',x:'Although a hydrogen is moved, the reaction is a redox reaction, not a group transfer.'},
+ {m:'m3',q:'Which statement describes the induced-fit model?',o:['Substrate binding changes the enzyme’s shape for a tighter fit','The active site is a rigid template shaped exactly like the substrate','The enzyme is permanently changed after binding the substrate','Substrates bind only at allosteric sites'],a:0,e:'In induced fit, the active site reshapes around the substrate.',x:'The rigid template is the older lock-and-key model.'},
+ {m:'m3',q:'A human serum enzyme assay is accidentally incubated at 70 °C instead of 37 °C. What is the most likely result?',o:['Much lower activity because the enzyme denatures','About double the activity because rate increases with temperature','Unchanged activity because catalysts are not affected by heat','Higher activity with a lower Km'],a:0,e:'Above the optimum the enzyme unfolds and loses its active site.',x:'Rate rises with temperature only up to the optimum.'},
+ {m:'m3',q:'Pepsin is very active in the stomach but has little activity at pH 8. The main reason is that at pH 8:',o:['Groups in its active site gain or lose protons, which disturbs binding and catalysis','The temperature of the small intestine is too high','Pepsin requires ATP, which is absent at pH 8','Pepsin is converted into trypsin'],a:0,e:'pH changes the protons on active-site groups and can damage the structure.',x:'Temperature in the stomach and intestine is the same.'},
+ {m:'m4',q:'Km is defined as the:',o:['Substrate concentration at which the velocity is half of Vmax','Maximum velocity of the reaction','Enzyme concentration needed to reach Vmax','Substrate concentration at which the velocity equals Vmax'],a:0,e:'When [S] = Km, v = Vmax/2.',x:'Km is a concentration, not a rate; and Vmax is only approached, never reached exactly.'},
+ {m:'m4',q:'An enzyme has Km = 0.1 mM. If [S] = 10 mM, the velocity is approximately:',o:['99% of Vmax','50% of Vmax','25% of Vmax','10% of Vmax'],a:0,e:'v/Vmax = [S]/(Km + [S]) = 10/10.1 ≈ 0.99.',x:'v = ½Vmax only when [S] = Km.'},
+ {m:'m4',q:'Doubling the enzyme concentration while keeping substrate saturating will:',o:['Double Vmax and leave Km unchanged','Double Km and leave Vmax unchanged','Halve Km','Have no effect'],a:0,e:'Vmax = kcat × [E]ₜ, so it is proportional to enzyme concentration. Km is a property of the enzyme–substrate pair.',x:'More enzyme does not change the substrate concentration needed for half-saturation.'},
+ {m:'m4',q:'On a Lineweaver–Burk plot (1/v against 1/[S]), the x-intercept equals:',o:['−1/Km','1/Vmax','Km','−Vmax'],a:0,e:'The line crosses the x-axis at −1/Km and the y-axis at 1/Vmax.',x:'1/Vmax is the y-intercept, not the x-intercept.'},
+ {m:'m5',q:'In the presence of an inhibitor, adding a large excess of substrate restores Vmax, but the apparent Km is higher. The inhibitor is most likely:',o:['Competitive','Pure noncompetitive','Uncompetitive','Irreversible'],a:0,e:'Competitive inhibitors compete for the active site, so high [S] overcomes them; apparent Km rises.',x:'Pure noncompetitive inhibition lowers Vmax, which excess substrate cannot restore.'},
+ {m:'m5',q:'An inhibitor binds only to the enzyme–substrate complex. How does it change the kinetics?',o:['Apparent Km and Vmax both decrease','Km increases and Vmax is unchanged','Vmax decreases and Km is unchanged','Neither Km nor Vmax changes'],a:0,e:'This is uncompetitive inhibition: both apparent values fall by the same factor.',x:'Only an inhibitor that binds free enzyme at the active site raises Km.'},
+ {m:'m5',q:'A plot of velocity against [S] for an allosteric enzyme is typically:',o:['Sigmoidal','Hyperbolic','A straight line through the origin','Bell-shaped'],a:0,e:'Cooperative binding gives an S-shaped curve.',x:'The hyperbola describes simple Michaelis–Menten enzymes.'},
+ {m:'m5',q:'Trypsinogen becomes active trypsin when:',o:['Enteropeptidase cleaves a short peptide from it','It binds a coenzyme','It is phosphorylated by a kinase','It is warmed to body temperature'],a:0,e:'Zymogens are activated by proteolytic cleavage.',x:'Phosphorylation is a different, reversible type of covalent regulation.'},
+ {m:'m6',q:'A patient has ALT 420 U/L and AST 310 U/L, both well above the reference interval. Which interpretation is most appropriate?',o:['A hepatocellular pattern that should be interpreted with the history and other results','This alone confirms viral hepatitis','This indicates a myocardial infarction','This reflects pancreatic damage'],a:0,e:'Raised aminotransferases suggest hepatocellular injury, but the cause needs clinical context.',x:'No single enzyme result is enough for a diagnosis.'},
+ {m:'m6',q:'A 13-year-old has a raised ALP with a normal GGT. What is the most likely explanation?',o:['Bone growth (osteoblastic activity)','Biliary obstruction','Alcohol misuse','Acute pancreatitis'],a:0,e:'ALP is physiologically higher during growth; normal GGT argues against a hepatobiliary source.',x:'A raised ALP is not always liver disease.'},
+ {m:'m6',q:'Statins lower blood cholesterol by inhibiting which enzyme?',o:['HMG-CoA reductase','Cyclooxygenase','Xanthine oxidase','Pancreatic lipase'],a:0,e:'Statins competitively inhibit HMG-CoA reductase, a key enzyme of cholesterol synthesis.',x:'Cyclooxygenase is the target of aspirin.'},
+ {m:'m2',q:'Alkaline phosphatase, amylase and lipase all belong to which enzyme class?',o:['Hydrolases','Transferases','Lyases','Oxidoreductases'],a:0,e:'All three break bonds by adding water.',x:'Phosphatases remove a phosphate by hydrolysis; they do not transfer it to another molecule.'},
+ {m:'m3',q:'Compared with the uncatalysed reaction, the enzyme-catalysed reaction has:',o:['A lower ΔG‡ and the same overall ΔG','A lower ΔG‡ and a more negative ΔG','The same ΔG‡ and a lower ΔG','A higher ΔG‡ and the same ΔG'],a:0,e:'Enzymes lower the activation energy only; the energy difference between substrates and products is unchanged.',x:'Changing ΔG would change the equilibrium, which enzymes do not do.'},
+ {m:'m4',q:'When [S] = 3 × Km, the velocity equals:',o:['75% of Vmax','33% of Vmax','50% of Vmax','100% of Vmax'],a:0,e:'v/Vmax = 3Km/(Km + 3Km) = 3/4.',x:'Vmax is approached only at very high [S]; it is never reached exactly.'},
+ {m:'m5',q:'Aspirin acetylates a serine in cyclooxygenase, permanently blocking it. This is:',o:['Irreversible inhibition','Competitive reversible inhibition','Uncompetitive inhibition','Allosteric activation'],a:0,e:'A covalent modification that destroys activity is irreversible inhibition; platelets cannot make new COX.',x:'Reversible inhibitors bind non-covalently and can dissociate.'},
+ {m:'m6',q:'A blood sample is visibly haemolysed. Which results are most likely to be falsely increased?',o:['AST and LDH','Lipase and amylase','GGT and ALP','CK-MB and troponin'],a:0,e:'Red cells are rich in AST and LDH, which leak into the serum when cells rupture.',x:'Pancreatic enzymes are not stored in red cells.'},
+];
+
+/* ===== Utilities ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sci=s=>String(s).replace(/Vmax/g,'V<sub>max</sub>').replace(/\bKm\b/g,'K<sub>m</sub>').replace(/\bkcat\b/g,'k<sub>cat</sub>').replace(/\bKi\b/g,'K<sub>i</sub>').replace(/\[E\]ₜ/g,'[E]<sub>t</sub>');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const MODNAME=Object.fromEntries(MODULES.map(m=>[m.id,m.title]));
+const ICONS={
+ lab:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4M4 20h16"/><path d="M5 18c3-8 7-10 14-11"/></svg>',
+ cards:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>',
+ quiz:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+ rev:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>',
+ home:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg>',
+};
+
+/* ===== Progress (local persistence) ===== */
+const Store=(()=>{let ok=true,mem={};const K='mls201-enz-v1';
+ let s;try{s=JSON.parse(localStorage.getItem(K)||'{}');localStorage.setItem(K+'-t','1')}catch(e){ok=false;s={}}
+ s=Object.assign({done:{},visited:{},known:[],review:[],best:null,last:null,wrong:[]},s);
+ const save=()=>{if(!ok)return;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){ok=false}};
+ return{get s(){return s},save,get ok(){return ok}};})();
+function overall(){const s=Store.s;const m=MODULES.filter(x=>s.done[x.id]).length;
+ const pct=Math.round(m/6*70+(s.known.length/F.length)*15+((s.best||0)/Q.length)*15);return{m,pct}}
+
+/* ===== Shell ===== */
+const ROUTES=[['home','Overview','home'],...MODULES.map(m=>[m.id,m.title,m.n]),['lab','Kinetics Laboratory','lab'],['cards','Flashcards','cards'],['quiz','Knowledge Assessment','quiz'],['refs','Sources & Credits','book']];
+function navHTML(){const s=Store.s;let h='<a href="#/home" data-r="home"><span class="no">⌂</span>Overview</a><div class="g">Learn</div>';
+ MODULES.forEach(m=>{const st=s.done[m.id]?'d':s.visited[m.id]?'v':'';h+=`<a href="#/${m.id}" data-r="${m.id}" style="--mc:${MC[m.id]}"><span class="no">${m.n}</span>${m.title}<span class="st ${st}" aria-label="${st==='d'?'Completed':st==='v'?'Started':'Not started'}"></span></a>`});
+ h+='<div class="g">Practise and test</div><a href="#/lab" data-r="lab"><span class="no">07</span>Kinetics Lab</a><a href="#/cards" data-r="cards"><span class="no">08</span>Flashcards</a><a href="#/quiz" data-r="quiz"><span class="no">09</span>Quiz</a><div class="g">About</div><a href="#/refs" data-r="refs"><span class="no">i</span>Sources &amp; Credits</a>';
+ return h}
+function ring(p,size=44){const r=size/2-4,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#E9E4D6" stroke-width="4"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#0B6B66" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" font-size="11" font-weight="700" fill="#14213D" font-family="JetBrains Mono,monospace">${p}%</text></svg>`}
+function sideHTML(){const o=overall();return `<a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8FD3CC" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#8FD3CC" stroke="none"/></svg></span><span><span>MLS-201 · KAU</span><b>Enzymes</b></span></a>
+ <div class="prog">${ring(o.pct)}<div><b>Learning progress</b><span>${o.m} of 6 modules complete</span></div></div>
+ <nav class="nav" aria-label="Learning navigation">${navHTML()}</nav>
+ <div class="who">Prepared by <b>Abdollh Salem Alsaedi</b><br>Course assignment · MLS-201 Biochemistry<br>ID 2639094 · King Abdulaziz University</div>`}
+function renderShell(){$('#side').innerHTML=sideHTML();$('#dpn').innerHTML=sideHTML()+'<button class="btn o s" id="dclose">Close menu</button>';$('#pc').textContent=overall().pct+'%';
+ $('#dclose').onclick=closeDrawer;markNav()}
+function markNav(){const r=cur();$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));$$('.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.t===r||(a.dataset.t==='home'&&/^m\d|home|refs/.test(r))))}
+function openDrawer(){$('#drawer').classList.add('open');$('#mb').setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#mb').setAttribute('aria-expanded','false');document.body.style.overflow=''}
+
+/* ===== Router ===== */
+const cur=()=>(location.hash.replace(/^#\/?/,'').split('/')[0]||'home');
+let cleanups=[];
+function route(){cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[];
+ const r=cur(),sub=location.hash.split('/')[2];const v=$('#view');
+ const fn=VIEWS[r]||VIEWS.home;
+ try{v.innerHTML=(Store.ok?'':'<div class="store">Progress cannot be saved in this browser (storage is blocked). Everything still works, but progress resets when you close the page.</div>')+fn.html(sub);fn.init&&fn.init(sub)}
+ catch(e){console.error(e);v.innerHTML='<div class="empty"><b>Something went wrong loading this section.</b>Please reload the page. <br><br><a class="btn" href="#/home">Back to overview</a></div>'}
+ if(/^m\d$/.test(r)&&!Store.s.visited[r]){Store.s.visited[r]=1;Store.save()}
+ const v0=$('#view');v0.style.setProperty('--mc',MC[r]||MC.home);document.documentElement.style.setProperty('--mc',MC[r]||MC.home);addToc();renderShell();closeDrawer();window.scrollTo(0,0);document.title=(ROUTES.find(x=>x[0]===r)||ROUTES[0])[1]+' · Enzymes · MLS-201';
+ observeScenes()}
+
+/* ===== Shared components ===== */
+const MC={home:'#1F7A5C',m1:'#1F7A5C',m2:'#1F7A5C',m3:'#1F7A5C',m4:'#1F7A5C',m5:'#1F7A5C',m6:'#1F7A5C',lab:'#1F7A5C',cards:'#1F7A5C',quiz:'#1F7A5C',refs:'#1F7A5C'};
+const TG={read:'Read',watch:'Watch',try:'Try it',check:'Check',compare:'Compare'};
+const H=(t,title,purpose)=>`<header class="sh"><span class="tg ${t}">${TG[t]}</span><h2>${title}</h2>${purpose?`<p class="sub">${purpose}</p>`:''}</header>`;
+let whereIO;
+function where(){const r=cur(),R=ROUTES.find(x=>x[0]===r)||ROUTES[0],m=MODULES.find(x=>x.id===r);
+ $('#wpage').innerHTML=r==='home'?'':' › '+(m?m.n+' '+m.title:R[1]);$('#wsec').innerHTML='';
+ try{whereIO&&whereIO.disconnect();const hs=$$('#view .sh');if(!hs.length)return;
+  whereIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h=e.target,i=hs.indexOf(h),t=h.querySelector('.tg');
+   $('#wsec').innerHTML=' › <span class="tg '+t.classList[1]+'">'+t.textContent+'</span> '+h.querySelector('h2').textContent+' <em>· '+(i+1)+' of '+hs.length+'</em>';
+   $$('#view .sec.tl').forEach(s=>s.classList.toggle('now',s.contains(h)))}}),{rootMargin:'-20% 0px -65% 0px'});hs.forEach(h=>whereIO.observe(h))}catch(e){}}
+function addToc(){const v=$('#view'),hs=$$('.sh',v);where();if(hs.length<2)return;
+ hs.forEach((h,i)=>{const s=h.closest('.sec');if(s){s.classList.add('tl');h.dataset.n=i+1;if(i===hs.length-1)s.classList.add('last')}});const head=$('.mban',v)||$('.mhead',v);if(!head)return;
+ const n=document.createElement('nav');n.className='toc';n.setAttribute('aria-label','In this page');
+ n.innerHTML='<b>In this '+(cur()==='lab'?'lab':'module')+'</b>'+hs.map((h,i)=>`<button data-i="${i}"><span class="tg ${h.querySelector('.tg').classList[1]}">${h.querySelector('.tg').textContent}</span>${h.querySelector('h2').textContent}</button>`).join('');
+ head.after(n);$$('button',n).forEach(b=>b.onclick=()=>hs[+b.dataset.i].scrollIntoView({behavior:'smooth',block:'start'}))}
+function check(c,id){return `<div class="chk" data-chk="${id}"><p class="q">${sci(c.q)}</p><div class="o">${shuffle(c.o.map((o,i)=>[o,i])).map(([o,i])=>`<button class="op" data-i="${i}">${sci(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}
+function bindChecks(list){$$('[data-chk]').forEach(el=>{const c=list[el.dataset.chk];if(!c)return;
+ $$('.op',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('.op',el).forEach(x=>{const k=+x.dataset.i;x.disabled=true;if(k===c.a)x.classList.add('ok');else if(k===i)x.classList.add('no')});
+  $('.fb',el).innerHTML=`<b>${i===c.a?'Correct.':'Not quite.'}</b> ${sci(c.e)}`})})}
+function modHead(m){return `<header class="mhead"><div><div class="kick">Module ${m.n} · ${m.time} min</div><h1>${m.title}</h1><p class="lead">${sci(m.short)}</p></div></header>${m.img?`<figure class="mban"><img src="${m.img}" alt="${m.alt}" loading="eager"></figure>`:''}`}
+function modFoot(m){const i=MODULES.indexOf(m),p=MODULES[i-1],n=MODULES[i+1],d=!!Store.s.done[m.id];
+ return `<footer class="mfoot"><button class="btn done-btn" aria-pressed="${d}" id="donebtn">${d?'✓ Module completed':'Mark module as complete'}</button><div class="row">${p?`<a class="btn o" href="#/${p.id}">← ${p.n} ${p.title}</a>`:''}${n?`<a class="btn" href="#/${n.id}">${n.n} ${n.title} →</a>`:'<a class="btn t" href="#/lab">Open the Kinetics Lab →</a>'}</div></footer>`}
+function bindFoot(m){const b=$('#donebtn');b.onclick=()=>{Store.s.done[m.id]=!Store.s.done[m.id];Store.save();const d=Store.s.done[m.id];b.setAttribute('aria-pressed',d);b.textContent=d?'✓ Module completed':'Mark module as complete';renderShell()}}
+
+/* scene play/pause when visible */
+let sceneIO;
+function observeScenes(){try{sceneIO&&sceneIO.disconnect();sceneIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{threshold:.15});$$('.loop').forEach(x=>sceneIO.observe(x))}catch(e){$$('.loop').forEach(x=>x.classList.add('play'))}}
+
+/* ===== Kinetics math ===== */
+/* v = Vmax·[S] / (α·Km + α'·[S]);  α = 1+[I]/Ki , α' = 1+[I]/Ki'  */
+const INH={
+ none:{n:'No inhibitor',a:()=>1,b:()=>1},
+ comp:{n:'Competitive',a:r=>1+r,b:()=>1},
+ uncomp:{n:'Uncompetitive',a:()=>1,b:r=>1+r},
+ non:{n:'Pure noncompetitive',a:r=>1+r,b:r=>1+r},
+ mixed:{n:'Mixed (Ki′ = 3·Ki)',a:r=>1+r,b:r=>1+r/3},
+};
+function kin(p){const t=INH[p.type],a=t.a(p.r),b=t.b(p.r);const V0=p.V*p.E;return{V0,K0:p.K,Va:V0/b,Ka:p.K*a/b,a,b}}
+const nice=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+function mmChart(svg,o){/* o:{K0,V0,Ka,Va,S,mode,smax,showBase} */
+ const W=640,H=380,L=62,R=20,T=24,B=56;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const sx=o.smax||100;let g='';
+ if(o.mode==='lb'){/* Lineweaver–Burk */
+  const xmin=-1.15*Math.max(1/o.Ka,1/o.K0),xmax=1/(sx/20);const f=(k,v,x)=>k/v*x+1/v;
+  const ymax=nice(Math.max(f(o.Ka,o.Va,xmax),f(o.K0,o.V0,xmax))*1.1);
+  const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-R),Y=y=>H-B-y/ymax*(H-B-T);
+  g+=`<line x1="${X(0)}" y1="${T}" x2="${X(0)}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/>`;
+  for(let i=0;i<=4;i++){const y=ymax*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#ECE7DA"/><text x="${X(0)-6}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#646F84">${+y.toPrecision(3)}</text>`}
+  const line=(k,v,c,d)=>{const x1=-1/k,x2=xmax;return `<line x1="${X(x1)}" y1="${Y(0)}" x2="${X(x2)}" y2="${Y(f(k,v,x2))}" stroke="${c}" stroke-width="${d?2.5:3.5}" ${d?'stroke-dasharray="7 6"':''}/>`};
+  if(o.showBase)g+=line(o.K0,o.V0,'#8A93A6',1);
+  g+=line(o.Ka,o.Va,'#0B6B66',0);
+  g+=`<circle cx="${X(-1/o.Ka)}" cy="${Y(0)}" r="5" fill="#B4560C"/><text x="${X(-1/o.Ka)}" y="${Y(0)+20}" font-size="12" font-weight="600" text-anchor="middle" fill="#B4560C">−1/K<tspan font-size="9" dy="3">m</tspan></text>`;
+  g+=`<circle cx="${X(0)}" cy="${Y(1/o.Va)}" r="5" fill="#0B6B66"/><text x="${X(0)+8}" y="${Y(1/o.Va)-8}" font-size="12" font-weight="600" fill="#0B6B66">1/V<tspan font-size="9" dy="3">max</tspan></text>`;
+  g+=`<text x="${(W+L)/2}" y="${H-12}" font-size="13" text-anchor="middle" fill="#14213D">1/[S]</text><text x="16" y="${(H-B+T)/2}" font-size="13" text-anchor="middle" fill="#14213D" transform="rotate(-90 16 ${(H-B+T)/2})">1/v</text>`;
+  svg.innerHTML=g;return}
+ const ymax=nice(Math.max(o.V0,o.Va)*1.12);const X=s=>L+s/sx*(W-L-R),Y=v=>H-B-v/ymax*(H-B-T);
+ for(let i=0;i<=5;i++){const y=ymax*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#ECE7DA"/><text x="${L-8}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#646F84">${+y.toPrecision(3)}</text>`}
+ for(let i=0;i<=5;i++){const s=sx*i/5;g+=`<text x="${X(s)}" y="${H-B+18}" font-size="11" text-anchor="middle" fill="#646F84">${s}</text>`}
+ g+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/>`;
+ const pts=(V,K)=>{let a=[];for(let i=0;i<=120;i++){const s=sx*i/120;a.push(X(s).toFixed(1)+','+Y(V*s/(K+s)).toFixed(1))}return a.join(' ')};
+ g+=`<line x1="${L}" x2="${W-R}" y1="${Y(o.Va)}" y2="${Y(o.Va)}" stroke="#0B6B66" stroke-width="1.4" stroke-dasharray="5 5"/><text x="${W-R-4}" y="${Y(o.Va)-7}" font-size="12" font-weight="600" text-anchor="end" fill="#0B6B66">V<tspan font-size="9" dy="3">max</tspan><tspan dy="-3"> = ${+o.Va.toFixed(1)}</tspan></text>`;
+ g+=`<line x1="${L}" x2="${X(Math.min(o.Ka,sx))}" y1="${Y(o.Va/2)}" y2="${Y(o.Va/2)}" stroke="#B4560C" stroke-width="1.4" stroke-dasharray="4 4"/><text x="${L+6}" y="${Y(o.Va/2)-6}" font-size="11.5" font-weight="600" fill="#B4560C">½V<tspan font-size="8.5" dy="3">max</tspan></text>`;
+ if(o.Ka<=sx)g+=`<line x1="${X(o.Ka)}" x2="${X(o.Ka)}" y1="${Y(o.Va/2)}" y2="${H-B}" stroke="#B4560C" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="${X(o.Ka)}" cy="${Y(o.Va/2)}" r="5.5" fill="#B4560C"/><text x="${X(o.Ka)}" y="${H-B+34}" font-size="12" font-weight="700" text-anchor="middle" fill="#B4560C">K<tspan font-size="9" dy="3">m</tspan><tspan dy="-3"> = ${+o.Ka.toFixed(1)}</tspan></text>`;
+ else g+=`<text x="${W-R-4}" y="${H-B-8}" font-size="11.5" text-anchor="end" fill="#B4560C">K<tspan font-size="8.5" dy="3">m</tspan><tspan dy="-3"> = ${+o.Ka.toFixed(1)} (off scale →)</tspan></text>`;
+ if(o.showBase)g+=`<polyline points="${pts(o.V0,o.K0)}" fill="none" stroke="#8A93A6" stroke-width="2.2" stroke-dasharray="7 6"/>`;
+ g+=`<polyline points="${pts(o.Va,o.Ka)}" fill="none" stroke="#0B6B66" stroke-width="3.5" stroke-linecap="round"/>`;
+ if(o.S!=null){const v=o.Va*o.S/(o.Ka+o.S);g+=`<line x1="${X(o.S)}" x2="${X(o.S)}" y1="${Y(v)}" y2="${H-B}" stroke="#14213D" stroke-width="1" stroke-dasharray="2 4"/><circle cx="${X(o.S)}" cy="${Y(v)}" r="7" fill="#fff" stroke="#14213D" stroke-width="2.5"/>`}
+ g+=`<text x="${(W+L)/2}" y="${H-8}" font-size="13" text-anchor="middle" fill="#14213D">Substrate concentration [S] (mM)</text><text x="16" y="${(H-B+T)/2}" font-size="13" text-anchor="middle" fill="#14213D" transform="rotate(-90 16 ${(H-B+T)/2})">Initial velocity v (µmol/min)</text>`;
+ svg.innerHTML=g}
+function interpret(p,k){const t=p.type,parts=[];
+ if(t==='none')parts.push(`<b>No inhibitor.</b> The curve is a rectangular hyperbola: v rises steeply at low [S] and levels off toward V<sub>max</sub> as the active sites become saturated.`);
+ if(t==='comp')parts.push(`<b>Competitive inhibition.</b> The inhibitor competes with substrate for the free enzyme's active site. Apparent K<sub>m</sub> rises from ${k.K0.toFixed(1)} to ${k.Ka.toFixed(1)} mM, while V<sub>max</sub> is unchanged: enough substrate can still outcompete the inhibitor.`);
+ if(t==='uncomp')parts.push(`<b>Uncompetitive inhibition.</b> The inhibitor binds only the ES complex. Apparent V<sub>max</sub> and K<sub>m</sub> both fall by the same factor (${k.b.toFixed(2)}×), so K<sub>m</sub>/V<sub>max</sub> stays constant.`);
+ if(t==='non')parts.push(`<b>Pure noncompetitive inhibition.</b> The inhibitor binds E and ES equally at another site. Apparent V<sub>max</sub> falls from ${k.V0.toFixed(1)} to ${k.Va.toFixed(1)}; K<sub>m</sub> is unchanged. Extra substrate cannot overcome it.`);
+ if(t==='mixed')parts.push(`<b>Mixed inhibition.</b> The inhibitor binds E more tightly than ES (here K<sub>i</sub>′ = 3·K<sub>i</sub>). V<sub>max</sub> falls to ${k.Va.toFixed(1)} and apparent K<sub>m</sub> rises to ${k.Ka.toFixed(1)} mM.`);
+ if(p.E!==1)parts.push(`Enzyme concentration is ${p.E}× the reference, so V<sub>max</sub> (= k<sub>cat</sub>·[E]<sub>t</sub>) is scaled by ${p.E}; K<sub>m</sub> is not affected.`);
+ if(p.S!=null){const v=k.Va*p.S/(k.Ka+p.S),f=v/k.Va;parts.push(`At [S] = ${p.S} mM the enzyme runs at <b>${(f*100).toFixed(0)}%</b> of its apparent V<sub>max</sub> (v = ${v.toFixed(1)}). ${p.S<k.Ka?'[S] is below K<sub>m</sub>, so v is very sensitive to substrate.':'[S] is above K<sub>m</sub>, so the enzyme is approaching saturation.'}`)}
+ return parts.join(' ')}
+
+/* ===== Catalysis player (Module 01) ===== */
+const STEPS=[['Enzyme with an active site','The free enzyme; its pocket is the active site.',0],['Substrate approaches','The substrate diffuses toward the enzyme.',1800],['Substrate binds','Weak non-covalent bonds hold it in the binding site.',3500],['Enzyme–substrate complex','ES forms; the catalytic site acts on the substrate.',4600],['Catalytic transformation','The substrate passes through the transition state.',5600],['Products leave','The products are released from the active site.',7600],['Ready again','The enzyme is unchanged and can bind another substrate.',9900]];
+function playerHTML(){return `<div class="player"><div class="stage" id="pstage">${scene('cat','p1','Animated enzyme catalytic cycle: substrate binds the active site, forms an enzyme–substrate complex and leaves as two products')}</div>
+ <div><ol class="steps" id="psteps">${STEPS.map(s=>`<li><span><b>${s[0]}</b>${s[1]}</span></li>`).join('')}</ol>
+ <div class="ctrls" role="group" aria-label="Animation controls"><button class="ib play" id="pplay" aria-label="Pause">${'<svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>'}</button>
+ <button class="ib" id="pprev" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+ <button class="ib" id="pnext" aria-label="Next step"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+ <button class="ib" id="prestart" aria-label="Restart"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a5 5 0 1 0 1.6-3.7"/><path d="M3 2v3h3"/></svg></button></div></div></div>`}
+function initPlayer(){const st=$('#pstage'),anims=()=>st.querySelector('svg').getAnimations({subtree:true});let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf;
+ const icons={pause:'<svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>',play:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2v12l10-6z" fill="currentColor"/></svg>'};
+ const setT=t=>anims().forEach(a=>{a.currentTime=t});
+ const t=()=>{const a=anims()[0];return a?(a.currentTime||0)%10000:0};
+ const mark=()=>{const now=t();let k=0;STEPS.forEach((s,i)=>{if(now>=s[2]-50)k=i});$$('#psteps li').forEach((li,i)=>li.classList.toggle('on',i===k));return k};
+ const loop=()=>{mark();raf=requestAnimationFrame(loop)};
+ const ui=()=>{$('#pplay').innerHTML=playing?icons.pause:icons.play;$('#pplay').setAttribute('aria-label',playing?'Pause':'Play')};
+ const play=()=>{playing=true;anims().forEach(a=>a.play());ui()},pause=()=>{playing=false;anims().forEach(a=>a.pause());ui()};
+ const go=k=>{pause();k=(k+STEPS.length)%STEPS.length;setT(STEPS[k][2]);mark()};
+ $('#pplay').onclick=()=>playing?pause():play();
+ $('#pnext').onclick=()=>go(mark()+1);$('#pprev').onclick=()=>go(mark()-1);
+ $('#prestart').onclick=()=>{setT(0);play()};
+ $$('#psteps li').forEach((li,i)=>{li.style.cursor='pointer';li.onclick=()=>go(i)});
+ requestAnimationFrame(()=>{playing?play():go(3);loop()});cleanups.push(()=>cancelAnimationFrame(raf))}
+
+/* ===== Induced fit vs lock-and-key (Module 03) ===== */
+function pocketPath(t,rigid){const cx=130,cy=120,R=86;const k=rigid?1:t,L=(a,b)=>a+(b-a)*k;
+ const w=L(32,17.6)*Math.PI/180;const top=[cx+R*Math.cos(w),cy-R*Math.sin(w)],bot=[cx+R*Math.cos(w),cy+R*Math.sin(w)];
+ const i1=[L(178,191),L(80,94)],ap=[L(164,176),120],i3=[L(178,191),L(160,146)];const f=p=>p.map(v=>v.toFixed(1)).join(' ');
+ return `M${f(top)} L${f(i1)} L${f(ap)} L${f(i3)} L${f(bot)} A${R} ${R} 0 1 1 ${f(top)} Z`}
+const hexPts=(x,y,r)=>[0,60,120,180,240,300].map(a=>[x+r*Math.cos(a*Math.PI/180),y+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1)).join(',')).join(' ');
+function fitHTML(){const panel=(id,title,cap)=>`<figure class="fig"><svg viewBox="0 0 300 240" id="${id}" role="img" aria-label="${title} animation"><path class="enz" fill="#0B6B66" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><polygon class="sub" fill="#F0A15E" stroke="#14213D" stroke-width="3"/><text x="150" y="228" text-anchor="middle" font-size="14" font-weight="600" fill="#14213D">${title}</text></svg><figcaption>${cap}</figcaption></figure>`;
+ return `<div class="grid2">${panel('lk','Lock-and-key','<b>Rigid model.</b> The active site already has the exact shape of the substrate.')}${panel('if','Induced fit','<b>Flexible model.</b> The open site closes around the substrate as it binds, positioning the catalytic groups.')}</div><div class="row" style="margin-top:10px"><button class="btn o s" id="fitbtn">Pause</button></div>`}
+function initFit(){let run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),raf,off=0;
+ const draw=(now)=>{const T=((now-t0)/4200)%1;const ph=T<.45?T/.45:T<.75?1:1-(T-.75)/.25;/* substrate approach 0..1 */
+  const sx=290-87*Math.min(1,ph);const close=clamp((ph-.6)/.4,0,1);
+  ['lk','if'].forEach(id=>{const s=$('#'+id);if(!s)return;s.querySelector('.enz').setAttribute('d',pocketPath(id==='lk'?1:close,id==='lk'));s.querySelector('.sub').setAttribute('points',hexPts(sx,120,26))})};
+ const loop=now=>{draw(now);if(run)raf=requestAnimationFrame(loop)};
+ draw(t0+4200*.6);if(run)raf=requestAnimationFrame(loop);else draw(t0+4200*.5);
+ $('#fitbtn').onclick=()=>{run=!run;$('#fitbtn').textContent=run?'Pause':'Play';if(run){t0=performance.now()-off;raf=requestAnimationFrame(loop)}else{off=performance.now()-t0;cancelAnimationFrame(raf)}};
+ cleanups.push(()=>cancelAnimationFrame(raf))}
+
+/* ===== Temperature & pH sims ===== */
+const actT=T=>T<=38?Math.exp((T-38)/12):Math.max(0,1-Math.pow((T-38)/18,2));
+const PH={pepsin:{n:'Pepsin (stomach)',o:2,w:1.3},amylase:{n:'Salivary amylase (mouth)',o:6.8,w:1.4},trypsin:{n:'Trypsin (small intestine)',o:8,w:1.4}};
+function curveSVG(fn,xmin,xmax,xl,ticks,cur,col){const W=420,H=200,L=40,R=12,T=14,B=38;const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-R),Y=y=>H-B-y*(H-B-T);
+ let p=[];for(let i=0;i<=100;i++){const x=xmin+(xmax-xmin)*i/100;p.push(X(x).toFixed(1)+','+Y(fn(x)).toFixed(1))}
+ return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Activity versus ${xl}"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#14213D" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#14213D" stroke-width="1.5"/>${ticks.map(t=>`<text x="${X(t)}" y="${H-B+15}" font-size="11" text-anchor="middle" fill="#646F84">${t}</text>`).join('')}<text x="${(W+L)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="#14213D">${xl}</text><text x="14" y="${(H-B+T)/2}" font-size="12" text-anchor="middle" fill="#14213D" transform="rotate(-90 14 ${(H-B+T)/2})">Activity</text><polyline points="${p.join(' ')}" fill="none" stroke="${col||'#0B6B66'}" stroke-width="3"/><line x1="${X(cur)}" x2="${X(cur)}" y1="${T}" y2="${H-B}" stroke="#B4560C" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${X(cur)}" cy="${Y(fn(cur))}" r="6.5" fill="#B4560C" stroke="#fff" stroke-width="2"/></svg>`}
+function tempHTML(){return `<div class="card sim"><div><svg viewBox="0 0 560 540" id="tsv" role="img" aria-label="Enzyme structure at the selected temperature" style="width:100%;max-height:300px;display:block"><g id="tenz"><use href="#sp-enzyme" x="0" y="0" width="560" height="534"/></g><g id="tden" opacity="0"><use href="#sp-denatured" x="0" y="0" width="560" height="535"/></g></svg></div>
+ <div class="ctl"><label for="temp"><span>Temperature <output id="tv">37 °C</output></span><input type="range" id="temp" min="0" max="80" value="37"></label><div id="tcurve"></div><div><span class="status" id="tst"></span></div><p id="ttx" style="margin:0;font-size:14.5px"></p></div></div>`}
+function initTemp(){const u=()=>{const T=+$('#temp').value,a=actT(T),den=clamp((T-44)/14,0,1);$('#tv').textContent=T+' °C';
+ $('#tcurve').innerHTML=curveSVG(actT,0,80,'Temperature (°C)',[0,20,40,60,80],T);$('#tenz').setAttribute('opacity',1-den);$('#tden').setAttribute('opacity',den);$('#tenz').classList.toggle('shake',T>42&&T<58);
+ const [cls,t,x]=T<30?['w','Below optimum','Molecules move more slowly, so fewer collisions reach the activation energy. Activity is low but the enzyme is not damaged.']:T<=41?['','Near optimum (≈ 35–40 °C)','Maximal activity for most human enzymes: frequent collisions and an intact active site.']:T<56?['w','Denaturation starting','Heat breaks the weak bonds that hold the 3-D structure. The active site distorts and activity falls quickly.']:['b','Denatured','The enzyme has unfolded. Without its active site it has lost its activity, and for most enzymes this is irreversible.'];
+ const s=$('#tst');s.className='status '+cls;s.textContent=t+' · activity '+Math.round(a*100)+'%';$('#ttx').textContent=x};
+ $('#temp').oninput=u;u()}
+function phHTML(){return `<div class="card sim"><div><svg viewBox="0 0 360 230" id="phsv" role="img" aria-label="Ionisable groups in the active site at the selected pH" style="width:100%;display:block;background:#F5F8FB;border-radius:12px"></svg><p style="font-size:12.5px;color:var(--mut);margin:8px 2px 0">Simplified: two groups in the active site gain or lose protons as the pH changes. Very acidic or alkaline pH can denature the enzyme.</p></div>
+ <div class="ctl"><label for="phe">Enzyme<select id="phe">${Object.entries(PH).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label><label for="ph"><span>pH <output id="phv">2.0</output></span><input type="range" id="ph" min="0" max="14" step="0.1" value="2"></label><div id="phc"></div><div><span class="status" id="phst"></span></div></div></div>`}
+function initPH(){const u=()=>{const e=PH[$('#phe').value],ph=+$('#ph').value,fn=x=>Math.exp(-Math.pow((x-e.o)/e.w,2)),a=fn(ph);$('#phv').textContent=ph.toFixed(1);
+ $('#phc').innerHTML=curveSVG(fn,0,14,'pH',[0,2,4,6,8,10,12,14],ph);
+ const cooh=ph<4?'–COOH':'–COO⁻',nh=ph<9?'–NH₃⁺':'–NH₂',dist=clamp(Math.abs(ph-e.o)/6,0,1);
+ $('#phsv').innerHTML=`<g transform="translate(150 118) rotate(${(dist*14).toFixed(1)}) skewX(${(dist*-10).toFixed(1)}) translate(-150 -118)"><use href="#sp-enzyme" x="40" y="20" width="200" height="191"/></g>
+  <g font-family="JetBrains Mono,monospace" font-size="15" font-weight="600"><rect x="232" y="58" width="112" height="34" rx="8" fill="#fff" stroke="${ph<4?'#8A93A6':'#B3261E'}" stroke-width="2"/><text x="288" y="81" text-anchor="middle" fill="${ph<4?'#4A5A7A':'#B3261E'}">${cooh}</text>
+  <rect x="232" y="140" width="112" height="34" rx="8" fill="#fff" stroke="${ph<9?'#0B6B66':'#8A93A6'}" stroke-width="2"/><text x="288" y="163" text-anchor="middle" fill="${ph<9?'#0B6B66':'#4A5A7A'}">${nh}</text></g>
+  <path d="M232 75 L196 104 M232 157 L196 132" stroke="#14213D" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+ const s=$('#phst');const st=a>.7?['','Near the optimum (pH '+e.o+')']:a>.2?['w','Charges in the active site are changing']:['b','Wrong pH · little activity'+((ph<1.2||ph>12.8)?' · risk of denaturation':'')];s.className='status '+st[0];s.textContent=st[1]+' · activity '+Math.round(a*100)+'%'};
+ $('#ph').oninput=u;$('#phe').onchange=()=>{$('#ph').value=PH[$('#phe').value].o;u()};u()}
+
+/* ===== Energy diagram ===== */
+const ENERGY=`<svg viewBox="0 0 640 360" class="chart" role="img" aria-label="Reaction coordinate diagram with and without enzyme, showing transition states and activation energies">
+<line x1="60" y1="320" x2="620" y2="320" stroke="#14213D" stroke-width="1.6"/><line x1="60" y1="20" x2="60" y2="320" stroke="#14213D" stroke-width="1.6"/>
+<path d="M60 230 C150 230 200 50 320 50 C440 50 470 270 610 270" fill="none" stroke="#B4560C" stroke-width="3.5"/>
+<path d="M60 230 C150 230 200 150 320 150 C440 150 470 270 610 270" fill="none" stroke="#0B6B66" stroke-width="3.5"/>
+<line x1="110" y1="230" x2="320" y2="230" stroke="#8A93A6" stroke-dasharray="4 4"/>
+<line x1="290" y1="230" x2="290" y2="56" stroke="#B4560C" stroke-width="1.6"/><path d="M285 64 290 54 295 64" fill="#B4560C"/><text x="248" y="120" font-size="13" font-weight="600" fill="#B4560C" text-anchor="end">ΔG‡ uncatalysed</text>
+<line x1="350" y1="230" x2="350" y2="156" stroke="#0B6B66" stroke-width="1.6"/><path d="M345 164 350 154 355 164" fill="#0B6B66"/><text x="358" y="200" font-size="13" font-weight="600" fill="#0B6B66">ΔG‡ catalysed</text>
+<line x1="560" y1="230" x2="620" y2="230" stroke="#8A93A6" stroke-dasharray="4 4"/><line x1="595" y1="232" x2="595" y2="266" stroke="#14213D" stroke-width="1.4"/><path d="M590 258 595 268 600 258" fill="#14213D"/><text x="586" y="252" font-size="13" font-weight="600" fill="#14213D" text-anchor="end">ΔG (unchanged)</text>
+<text x="320" y="40" font-size="13" text-anchor="middle" fill="#B4560C">Transition state ‡</text><text x="320" y="140" font-size="13" text-anchor="middle" fill="#0B6B66">Transition state ‡ (held tightly)</text>
+<text x="72" y="222" font-size="13" fill="#14213D">S</text><text x="600" y="290" font-size="13" fill="#14213D">P</text>
+<text x="340" y="345" font-size="13" text-anchor="middle" fill="#14213D">Reaction progress →</text><text x="22" y="170" font-size="13" text-anchor="middle" fill="#14213D" transform="rotate(-90 22 170)">Free energy (G)</text></svg>`;
+
+/* ===== Class illustrations ===== */
+function classIll(i){
+ const N='#14213D',T='#0B6B66',S='#4A5A7A',O='#E2873B',Y='#E8C27E';
+ const mol=(x,y,c,l,r=26)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${N}" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${l}</text>`;
+ const box=(x,y,c,l,w=44)=>`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="44" rx="8" fill="${c}" stroke="${N}" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${N}">${l}</text>`;
+ const tag=(x,y,l,c=O)=>`<g><rect x="${x-17}" y="${y-13}" width="34" height="26" rx="13" fill="${c}" stroke="${N}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${N}">${l}</text></g>`;
+ const arr=(e)=>`<line x1="168" y1="95" x2="212" y2="95" stroke="${N}" stroke-width="2.5"/><path d="M208 88 220 95 208 102" fill="${N}"/><text x="194" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="${T}">${e}</text><text x="194" y="122" text-anchor="middle" font-size="10.5" fill="#646F84">enzyme</text>`;
+ const cap=(s)=>`<text x="195" y="178" text-anchor="middle" font-size="14" font-weight="600" fill="${N}">${s}</text>`;
+ const d=[
+  mol(52,95,T,'A')+tag(52,58,'2H')+mol(118,95,S,'B')+arr('LDH')+mol(262,95,T,'A')+mol(328,95,S,'B')+tag(328,58,'2H')+cap('Electrons (as H) move from A to B'),
+  mol(52,95,T,'A')+tag(80,64,'X')+mol(124,95,S,'B')+arr('ALT')+mol(262,95,T,'A')+mol(330,95,S,'B')+tag(358,64,'X')+cap('Group X moves from A to B'),
+  box(58,95,O,'A',48)+box(108,95,Y,'B',48)+`<path d="M83 40 c-7 10-7 16 0 18 c7-2 7-8 0-18z" fill="#9CC9E8" stroke="${N}" stroke-width="2"/><text x="83" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#2B6A9A">H₂O</text>`+arr('Lipase')+box(262,95,O,'A–OH',62)+box(336,95,Y,'H–B',56)+cap('Water breaks the bond'),
+  box(58,95,O,'A',48)+box(108,95,Y,'B',48)+arr('Aldolase')+box(262,95,O,'A',48)+box(330,95,Y,'B',48)+`<text x="296" y="62" text-anchor="middle" font-size="12" fill="#B3261E" font-weight="700">no H₂O</text>`+cap('Bond broken without water'),
+  `<path d="M38 70h66v52h-26v-26h-40z" fill="${O}" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`+arr('Isomerase')+`<path d="M250 70h66v26h-40v26h-26z" fill="${O}" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`+`<text x="72" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="${N}">A</text><text x="282" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="${N}">A′</text>`+cap('Same atoms, new arrangement'),
+  box(52,95,O,'A',44)+box(118,95,Y,'B',44)+tag(85,52,'ATP','#8FD3CC')+arr('Carboxylase')+box(268,95,O,'A',44)+box(312,95,Y,'B',44)+`<text x="290" y="56" text-anchor="middle" font-size="12" fill="#646F84">ADP + Pᵢ</text>`+cap('Two molecules joined, using ATP'),
+ ];return `<svg viewBox="0 0 390 190" width="100%" role="img" aria-label="Schematic of the ${CLASSES[i].name} reaction type">${d[i]}</svg>`}
+
+/* ===== Feedback pathway sim ===== */
+function fbHTML(){const nodes=[['A',60],['B',220],['C',380],['D',540]];return `<div class="card"><svg viewBox="0 0 620 230" role="img" aria-label="Metabolic pathway A to D with feedback inhibition of enzyme E1" style="width:100%;display:block">
+ <path d="M540 150 C 520 215, 160 215, 140 140" fill="none" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="6 5" id="fbl"/><path d="M128 142h24" stroke="#B3261E" stroke-width="4" id="fbt"/>
+ <text x="340" y="222" font-size="12.5" text-anchor="middle" fill="#B3261E" font-weight="600" id="fbx">D inhibits E1 (feedback)</text>
+ ${[0,1,2].map(i=>`<line x1="${nodes[i][1]+30}" y1="80" x2="${nodes[i+1][1]-30}" y2="80" stroke="#C9C2AF" stroke-width="4"/><line class="flow" id="fl${i}" x1="${nodes[i][1]+30}" y1="80" x2="${nodes[i+1][1]-30}" y2="80" stroke="#0B6B66" stroke-width="4"/><path d="M${nodes[i+1][1]-36} 72 ${nodes[i+1][1]-26} 80 ${nodes[i+1][1]-36} 88" fill="#0B6B66"/><g id="en${i}"><rect x="${(nodes[i][1]+nodes[i+1][1])/2-24}" y="100" width="48" height="30" rx="8" fill="#14213D"/><text x="${(nodes[i][1]+nodes[i+1][1])/2}" y="120" font-size="13" text-anchor="middle" fill="#fff" font-weight="600">E${i+1}</text></g>`).join('')}
+ ${nodes.map(([n,x])=>`<circle cx="${x}" cy="80" r="28" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="${x}" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#14213D">${n}</text>`).join('')}
+ <rect x="574" y="20" width="16" height="100" rx="4" fill="#EFEBDF"/><rect id="dbar" x="574" y="120" width="16" height="0" rx="4" fill="#0B6B66"/><text x="582" y="14" font-size="11" text-anchor="middle" fill="#646F84">[D]</text></svg>
+ <div class="row" style="margin-top:8px"><label class="chip" style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="fbon" checked> Feedback inhibition</label><label class="chip" style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="fbp"> E1 phosphorylated (inactive form in this model)</label><label style="display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600">Cell demand for D <select id="fbd" style="width:auto;min-height:36px"><option value="0.01">Low</option><option value="0.05" selected>Medium</option><option value="0.12">High</option></select></label></div>
+ <p id="fbs" style="margin:10px 0 0;font-size:14.5px"></p></div>`}
+function initFb(){let D=.2,id;const step=()=>{const on=$('#fbon').checked,ph=$('#fbp').checked,dem=+$('#fbd').value;
+ const e1=ph?0:(on?1/(1+Math.pow(D/.5,4)):1);const flux=.06*e1;D=clamp(D+flux-dem*D,0,1);
+ [0,1,2].forEach(i=>{const l=$('#fl'+i);if(!l)return;l.style.opacity=(.15+.85*e1).toFixed(2);l.style.animationDuration=(e1>.05?(0.6/Math.max(e1,.15)).toFixed(2):'0')+'s';if(e1<.05)l.style.animationPlayState='paused';else l.style.animationPlayState='running'});
+ $('#en0 rect').setAttribute('fill',e1<.3?'#8A93A6':'#14213D');$('#dbar').setAttribute('y',120-D*100);$('#dbar').setAttribute('height',D*100);
+ ['#fbl','#fbt','#fbx'].forEach(s=>$(s).style.opacity=on?1:.15);
+ $('#fbs').innerHTML=ph?'<b>E1 is switched off by covalent modification.</b> No flux through the pathway; D is used up by the cell.':on?(e1<.4?`<b>[D] is high, so D inhibits E1.</b> Flux slows and D is not over-produced (E1 activity ${Math.round(e1*100)}%).`:`<b>[D] is low.</b> E1 is active (${Math.round(e1*100)}%) and the pathway supplies D.`):`<b>Feedback is off.</b> E1 runs regardless of need, so D accumulates ([D] = ${Math.round(D*100)}%).`};
+ step();id=setInterval(step,120);cleanups.push(()=>clearInterval(id))}
+
+/* ===== Zymogen ===== */
+const ZY=`<div class="card"><svg viewBox="95 8 380 204" class="zy" id="zy" role="img" aria-label="Trypsinogen activation: enteropeptidase cuts off a short peptide, exposing the active site" style="width:100%;display:block">
+ <rect x="120" y="70" width="330" height="96" rx="44" fill="#0B6B66" stroke="#14213D" stroke-width="3"/>
+ <path d="M300 70 l18 26 h36 l18 -26" fill="#F5F8FB" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse class="glow" cx="336" cy="82" rx="34" ry="14" fill="none" stroke="#F0A15E" stroke-width="4"/>
+ <g class="pep">${[0,1,2,3,4,5].map(i=>`<circle cx="${304+i*12+(i>2?6:0)}" cy="${60-(i%2)*6}" r="9" fill="#B4560C" stroke="#14213D" stroke-width="2"/>`).join('')}<path d="M300 66 C 250 70, 200 60, 150 72" fill="none" stroke="#14213D" stroke-width="3"/></g>
+ <g class="scis" transform="translate(292 18)"><circle cx="8" cy="8" r="6" fill="none" stroke="#14213D" stroke-width="2.5"/><circle cx="8" cy="26" r="6" fill="none" stroke="#14213D" stroke-width="2.5"/><path d="M13 11 30 26 M13 23 30 8" stroke="#14213D" stroke-width="2.5"/></g>
+ <text id="zyl" x="285" y="200" text-anchor="middle" font-size="19" font-weight="700" fill="#14213D">Trypsinogen (inactive zymogen)</text></svg>
+ <div class="row"><button class="btn t s" id="zyb">Add enteropeptidase</button><button class="btn o s" id="zyr">Reset</button></div>
+ <p style="margin:10px 0 0;font-size:14.5px" id="zyt">Trypsinogen stays in an inactive shape until a short N-terminal peptide is removed, so it cannot digest the pancreas that makes it.</p></div>`;
+function initZy(){let t1;const z=$('#zy');$('#zyb').onclick=()=>{if(z.classList.contains('cut'))return;z.classList.add('cutting');t1=setTimeout(()=>{z.classList.remove('cutting');z.classList.add('cut');$('#zyl').textContent='Trypsin (active enzyme)';$('#zyt').innerHTML='<b>Activated.</b> Enteropeptidase removed a hexapeptide; the change in shape exposes the active site. Trypsin then activates more trypsinogen and other pancreatic zymogens.'},600)};
+ $('#zyr').onclick=()=>{z.classList.remove('cut','cutting');$('#zyl').textContent='Trypsinogen (inactive zymogen)';$('#zyt').textContent='The active site is blocked by an extra N-terminal peptide, so the enzyme cannot digest the pancreas that makes it.'};cleanups.push(()=>clearTimeout(t1))}
+
+/* ===== Views ===== */
+const VIEWS={};
+VIEWS.home={html:()=>{const s=Store.s;
+const row=(href,n,t,d,meta,st,c)=>`<a class="pr" href="${href}" style="--mc:${c}"><span class="pn">${n}</span><span class="pt"><b>${t}</b><small>${d}</small></span><span class="pm">${meta}</span>${st?`<span class="pill ${st[0]}">${st[1]}</span>`:''}</a>`;
+return `
+<section class="hero"><div><div class="kick">Course assignment · MLS-201 Biochemistry</div><h1>Enzymes</h1>
+ <p class="tag">A study resource to learn, practise and test the basics of enzymes.</p>
+ <p>Based on the MLS-201 enzyme lectures and the course textbook. Six short modules, a kinetics lab, ${F.length} flashcards and a ${Q.length}-question quiz.</p><p style="font-size:14px;margin:-12px 0 20px">King Abdulaziz University · Faculty of Applied Medical Sciences</p>
+ <div class="row"><a class="btn" href="#/m1">Start with Module 1 →</a><a class="btn o" href="#/quiz">Go to the quiz</a></div>
+ </div>
+ <figure class="hfig hero-img"><img src="img/hero.jpg" alt="Three-dimensional surface of an enzyme with a substrate molecule bound in its active site" width="1600" height="1195"><figcaption>An enzyme with its substrate bound in the active site.</figcaption></figure></section>
+<section class="sec"><h2>Course path</h2><p class="sub" style="margin-bottom:14px">Follow the steps in order, 1 to 9. Your progress is saved on this device.</p>
+ <h3 class="pg">Learn</h3><div class="path">${MODULES.map(m=>{const st=s.done[m.id]?['d','Done']:s.visited[m.id]?['v','Started']:null;return row('#/'+m.id,m.n,m.title,sci(m.short),'≈ '+m.time+' min',st,MC[m.id])}).join('')}</div>
+ <h3 class="pg">Practise and test</h3><div class="path">${row('#/lab','07','Kinetics Lab','Run 6 experiments and see how Km and Vmax change.','Interactive',null,MC.lab)}${row('#/cards','08','Flashcards',F.length+' cards by module.',s.known.length+' / '+F.length+' known',null,MC.cards)}${row('#/quiz','09','Quiz',Q.length+' questions with a report at the end.',s.best==null?'Not taken':'Best '+Math.round(s.best/Q.length*100)+'%',null,MC.quiz)}</div>
+ <p class="foot-link"><a href="#/refs">Sources, AI disclosure and project information →</a></p></section>
+<section class="about" aria-labelledby="abt"><div class="about-l"><div class="kick" id="abt">About this project</div><h2>Why I made this resource</h2>
+ <p>This resource is based on the MLS-201 enzyme lectures. Enzyme terms are easy to confuse: the six classes, K<sub>m</sub> and V<sub>max</sub>, and the types of inhibition. I made it so my classmates can <b>see</b> how enzymes work, <b>experiment</b> with kinetics, and <b>test themselves</b>, all in one place.</p></div>
+ <div class="idcard"><div class="row1"><span>Prepared by</span><b>Abdollh Salem Alsaedi</b></div><div class="row1"><span>Student ID</span><b class="mono">2639094</b></div><div class="row1"><span>Submitted as</span><b>Course assignment</b></div><div class="row1"><span>Course</span><b>MLS-201 Biochemistry</b></div></div></section>`}};
+VIEWS.m1={html:()=>{const m=MODULES[0];return modHead(m)+`
+<section class="sec">${H('watch','The catalytic cycle','Play it, or step through with the arrows.')}${playerHTML()}</section>
+<section class="sec">${H('read','Key concepts','Tap “More” for detail.')}
+ <div class="concepts">${M1.map((c,i)=>`<article class="cc"><h3><i>${String(i+1).padStart(2,'0')}</i>${c[0]}</h3><p>${sci(c[1])}</p><details><summary>More</summary><p>${sci(c[2])}</p><p class="ex"><b>Example · </b>${sci(c[3])}</p></details></article>`).join('')}</div></section>
+<section class="sec">${H('check','Check your understanding','Tap an answer.')}<div class="grid2"><figure class="fig"><img src="img/cofactor-coenzyme.jpg" alt="An enzyme with a silver metal-ion cofactor and an orange organic coenzyme bound in its active site" width="1400" height="1045" loading="lazy"><figcaption><b>Figure 1.1</b> Holoenzyme: the protein (apoenzyme) with a metal-ion cofactor (silver) and an organic coenzyme (orange) in the active site.</figcaption></figure><div style="display:grid;gap:12px">${M1CHECK.map((c,i)=>check(c,i)).join('')}</div></div></section>`+modFoot(m)},
+ init:()=>{initPlayer();bindChecks(M1CHECK);bindFoot(MODULES[0])}};
+
+VIEWS.m2={html:()=>{const m=MODULES[1];return modHead(m)+`
+<section class="sec">${H('read','The six classes','Tap a class.')}
+ <div class="ctabs" role="tablist">${CLASSES.map((c,i)=>`<button class="ctab" role="tab" aria-selected="${i===0}" data-i="${i}"><b>${c.ec}</b><span>${c.name}</span></button>`).join('')}</div>
+ <div class="card" id="cpan" role="tabpanel"></div></section>
+<section class="sec">${H('compare','Comparison table','')}<div class="tw"><table><thead><tr><th>Class</th><th>Main function</th><th>Reaction type</th><th>Example</th></tr></thead><tbody>${CLASSES.map(c=>`<tr><td><b>${c.ec} · ${c.name}</b></td><td>${c.fn}</td><td>${c.type}</td><td>${c.ex.split(',')[0]}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin-top:14px"><b>Quick rule:</b> electrons → oxido­reductase · group moved → transferase · bond broken with water → hydrolase, without → lyase · rearranged → isomerase · joined with ATP → ligase.</p></section>
+<section class="sec">${H('read','Naming enzymes','Two kinds of name.')}<div class="grid2">
+ <div class="card"><b>Recommended name</b><p style="margin:6px 0 0">Most names end in <b>-ase</b>. An enzyme can be named after its substrate (urease, glucosidase) or its reaction (lactate dehydrogenase). Some keep old names (trypsin, pepsin).</p></div>
+ <div class="card"><b>Systematic name</b><p style="margin:6px 0 0">A detailed name that describes the reaction it catalyses. Each enzyme also has a classification (EC) number.</p></div></div>
+ <details class="card" style="margin-top:12px"><summary>Quick practice: name the enzyme</summary><p>Breaks down lipids → <b>lipase</b> · maltose to glucose → <b>maltase</b> · RNA to its units → <b>RNase</b>.</p></details></section>`+modFoot(m)},
+ init:()=>{const show=i=>{const c=CLASSES[i];$$('.ctab').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  $('#cpan').innerHTML=`<div class="cpanel"><div class="ill">${classIll(i)}</div><div><div class="kick">${c.ec} · ${c.type}</div><h3 style="font-size:26px;margin:4px 0 12px">${c.name}</h3><dl><div><dt>General function</dt><dd>${c.fn}</dd></div><div><dt>General reaction</dt><dd><code class="eq">${c.eq}</code></dd></div><div><dt>Representative reaction</dt><dd><code class="eq">${c.rx}</code></dd></div><div><dt>Important examples</dt><dd>${c.ex}</dd></div><div><dt>Medical laboratory relevance</dt><dd>${c.lab}</dd></div></dl></div></div><div style="margin-top:16px">${check(c.q,i)}</div>`;bindChecks(CLASSES.map(x=>x.q))};
+  $$('.ctab').forEach(b=>{b.onclick=()=>show(+b.dataset.i);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(+b.dataset.i+(e.key==='ArrowRight'?1:5))%6;show(n);$$('.ctab')[n].focus()}}});show(0);bindFoot(MODULES[1])}};
+
+VIEWS.m3={html:()=>{const m=MODULES[2];return modHead(m)+`
+<section class="sec">${H('read','Activation energy','Enzymes lower ΔG‡.')}
+ <figure class="fig">${ENERGY}<figcaption><b>Figure 3.1</b> The enzyme lowers ΔG‡ (green) but does not change the overall ΔG, so the equilibrium is the same.</figcaption></figure></section>
+<section class="sec">${H('watch','Lock-and-key vs induced fit','')}${fitHTML()}</section>
+<section class="sec">${H('try','Temperature','Move the slider.')}${tempHTML()}<p class="note" style="margin-top:14px"><b>Remember.</b> Most human enzymes work best at about 35–40 °C and denature above 40 °C. Enzymes from heat-loving bacteria work near 70 °C; heat-stable Taq polymerase is used in PCR.</p></section>
+<section class="sec">${H('try','pH','Pick an enzyme, move the slider.')}${phHTML()}</section>`+modFoot(m)},
+ init:()=>{initFit();initTemp();initPH();bindFoot(MODULES[2])}};
+
+VIEWS.m4={html:()=>{const m=MODULES[3];return modHead(m)+`
+<section class="sec">${H('read','The Michaelis–Menten equation','')}
+ <div class="card" style="text-align:center;padding:26px"><div style="font:600 clamp(22px,3.4vw,34px) var(--serif)">v = <span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center"><span style="border-bottom:2px solid var(--ink);padding:0 6px">V<sub>max</sub> × [S]</span><span>K<sub>m</sub> + [S]</span></span></div></div>
+ <div class="grid2" style="margin-top:14px"><div class="tw"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+ <tr><td class="mono">v</td><td>Initial reaction velocity, measured before much product accumulates</td></tr><tr><td class="mono">[S]</td><td>Substrate concentration</td></tr>
+ <tr><td class="mono">V<sub>max</sub></td><td>Maximum velocity when the enzyme is saturated, for a given enzyme concentration and assay conditions</td></tr>
+ <tr><td class="mono">K<sub>m</sub></td><td>Michaelis constant: the [S] at which v = ½V<sub>max</sub></td></tr></tbody></table></div>
+ <div class="note"><b>Remember.</b> K<sub>m</sub> is a <i>concentration</i>, not a rate. Low K<sub>m</sub> often (not always) means strong binding<a class="cite" href="#/refs">[1]</a>.<br><br>V<sub>max</sub> = k<sub>cat</sub> × [E]<sub>t</sub>, so it rises with enzyme concentration. Catalytic efficiency = k<sub>cat</sub>/K<sub>m</sub>.</div></div></section>
+<section class="sec">${H('try','Explore the curve','Move the sliders.')}
+ <div class="labgrid"><figure class="fig"><svg class="chart" id="m4c" role="img" aria-label="Michaelis–Menten curve"></svg></figure>
+ <div class="ctl card"><label for="k4"><span>K<sub>m</sub> <output id="k4v"></output></span><input type="range" id="k4" min="1" max="40" value="10"></label>
+ <label for="v4"><span>V<sub>max</sub> (at [E] = 1×) <output id="v4v"></output></span><input type="range" id="v4" min="20" max="200" step="5" value="100"></label>
+ <label for="e4"><span>Enzyme concentration [E] <output id="e4v"></output></span><input type="range" id="e4" min="0.25" max="2" step="0.25" value="1"></label>
+ <label for="s4"><span>Substrate [S] <output id="s4v"></output></span><input type="range" id="s4" min="0" max="100" value="20"></label></div></div>
+ <div class="interp" id="m4i" style="margin-top:14px" aria-live="polite"></div></section>
+<section class="sec"><div class="row"><a class="btn t" href="#/lab">Open the full Kinetics Laboratory →</a></div></section>`+modFoot(m)},
+ init:()=>{const u=()=>{const p={K:+$('#k4').value,V:+$('#v4').value,E:+$('#e4').value,S:+$('#s4').value,type:'none',r:0},k=kin(p);
+  $('#k4v').textContent=p.K+' mM';$('#v4v').textContent=p.V;$('#e4v').textContent=p.E+'×';$('#s4v').textContent=p.S+' mM';
+  mmChart($('#m4c'),{K0:k.K0,V0:k.V0,Ka:k.Ka,Va:k.Va,S:p.S});$('#m4i').innerHTML=interpret(p,k)};
+  ['k4','v4','e4','s4'].forEach(i=>$('#'+i).oninput=u);u();bindFoot(MODULES[3])}};
+
+VIEWS.lab={html:()=>`<header class="mhead"><div><div class="kick">Step 7 · Interactive lab</div><h1>Enzyme Kinetics Lab</h1><p class="lead">Explore how enzyme parameters influence reaction velocity.</p></div>
+ <div class="obj"><b>How to use</b><ul><li>Pick an experiment or move the sliders</li><li>Record runs to compare them</li></ul></div></header>
+<section class="sec" style="margin-top:26px">${H('try','Step 1 · Choose an experiment','')}<div class="presets" role="group" aria-label="Preset experiments">${[['01','Normal kinetics'],['02','Increased Km'],['03','Increased Vmax'],['04','Competitive inhibition'],['05','Pure noncompetitive'],['06','Mixed inhibition']].map((x,i)=>`<button data-p="${i}" aria-pressed="false"><b>Experiment ${x[0]}</b>${sci(x[1])}</button>`).join('')}</div></section>
+<section class="sec" style="margin-top:28px">${H('check','Step 2 · Read the result','')}<div class="labgrid"><div>
+ <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="Plot type"><button data-v="mm" aria-pressed="true">Michaelis–Menten</button><button data-v="lb" aria-pressed="false">Lineweaver–Burk (extension)</button></div>
+ <div class="legend"><span><i style="border-color:#0B6B66"></i>Current</span><span><i style="border-color:#8A93A6;border-top-style:dashed"></i>Reference (no inhibitor)</span></div></div>
+ <svg class="chart" id="labc" role="img" aria-label="Kinetic plot"></svg>
+ <div class="vals" style="margin-top:10px"><div><small>v at [S]</small><b id="o1"></b></div><div><small>Apparent K<sub>m</sub></small><b id="o2"></b></div><div><small>Apparent V<sub>max</sub></small><b id="o3"></b></div><div><small>½ V<sub>max</sub></small><b id="o4"></b></div></div></div>
+ <div class="card ctl"><label for="lk"><span>K<sub>m</sub> (no inhibitor) <output id="lkv"></output></span><input type="range" id="lk" min="1" max="40" value="10"></label>
+ <label for="lv"><span>V<sub>max</sub> at [E] = 1× <output id="lvv"></output></span><input type="range" id="lv" min="20" max="200" step="5" value="100"></label>
+ <label for="le"><span>Enzyme concentration <output id="lev"></output></span><input type="range" id="le" min="0.25" max="2" step="0.25" value="1"></label>
+ <label for="ls"><span>Substrate [S] <output id="lsv"></output></span><input type="range" id="ls" min="0" max="100" value="20"></label>
+ <label for="lt">Inhibitor type<select id="lt">${Object.entries(INH).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label>
+ <label for="li"><span>Inhibitor level [I]/K<sub>i</sub> <output id="liv"></output></span><input type="range" id="li" min="0" max="10" step="0.5" value="2"></label>
+ <div class="row"><button class="btn s" id="lrec">Record result</button><button class="btn o s" id="lreset">Reset experiment</button></div></div></div>
+ <div class="interp" id="labi" style="margin-top:14px" aria-live="polite"></div></section>
+<section class="sec">${H('compare','Step 3 · Record and compare','')}<div class="tw"><table><thead><tr><th>#</th><th>Condition</th><th>K<sub>m</sub> app.</th><th>V<sub>max</sub> app.</th><th>[S]</th><th>v</th></tr></thead><tbody id="lrows"><tr><td colspan="6" style="color:var(--mut);text-align:center">No results recorded yet. Choose a condition and press “Record result”.</td></tr></tbody></table></div>
+ <details style="margin-top:12px"><summary>Equations used</summary><p class="note" style="margin-top:8px"> v = V<sub>max</sub>[S] / (α·K<sub>m</sub> + α′·[S]), with α = 1 + [I]/K<sub>i</sub> and α′ = 1 + [I]/K<sub>i</sub>′. Competitive: α′ = 1. Uncompetitive: α = 1. Pure noncompetitive: α = α′. Mixed: α ≠ α′ (here K<sub>i</sub>′ = 3·K<sub>i</sub>). Apparent V<sub>max</sub> = V<sub>max</sub>/α′; apparent K<sub>m</sub> = α·K<sub>m</sub>/α′.</p></details></section>`,
+ init:()=>{let view='mm',log=[];const PRE=[{K:10,V:100,E:1,type:'none',r:0},{K:25,V:100,E:1,type:'none',r:0},{K:10,V:160,E:1,type:'none',r:0},{K:10,V:100,E:1,type:'comp',r:2},{K:10,V:100,E:1,type:'non',r:2},{K:10,V:100,E:1,type:'mixed',r:2}];
+ const get=()=>({K:+$('#lk').value,V:+$('#lv').value,E:+$('#le').value,S:+$('#ls').value,type:$('#lt').value,r:+$('#li').value});
+ const set=p=>{$('#lk').value=p.K;$('#lv').value=p.V;$('#le').value=p.E;$('#lt').value=p.type;$('#li').value=p.r;if(p.S!=null)$('#ls').value=p.S};
+ const u=(fromPreset)=>{const p=get(),k=kin(p),v=k.Va*p.S/(k.Ka+p.S);if(!fromPreset)$$('.presets button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('#lkv').textContent=p.K+' mM';$('#lvv').textContent=p.V;$('#lev').textContent=p.E+'×';$('#lsv').textContent=p.S+' mM';$('#liv').textContent=p.type==='none'?'—':p.r;$('#li').disabled=p.type==='none';
+  mmChart($('#labc'),{K0:k.K0,V0:k.V0,Ka:k.Ka,Va:k.Va,S:view==='mm'?p.S:null,mode:view,showBase:p.type!=='none'});
+  $('#o1').textContent=v.toFixed(1);$('#o2').textContent=k.Ka.toFixed(1);$('#o3').textContent=k.Va.toFixed(1);$('#o4').textContent=(k.Va/2).toFixed(1);
+  $('#labi').innerHTML=interpret(p,k)+(view==='lb'?' <b>Lineweaver–Burk view:</b> y-intercept = 1/V<sub>max</sub>, x-intercept = −1/K<sub>m</sub>, slope = K<sub>m</sub>/V<sub>max</sub>.':'')};
+ ['lk','lv','le','ls','li'].forEach(i=>$('#'+i).oninput=()=>u());$('#lt').onchange=()=>u();
+ $$('.presets button').forEach(b=>b.onclick=()=>{set(PRE[+b.dataset.p]);$$('.presets button').forEach(x=>x.setAttribute('aria-pressed',x===b));u(true)});
+ $$('.seg button').forEach(b=>b.onclick=()=>{view=b.dataset.v;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));u(true)});
+ $('#lreset').onclick=()=>{set(Object.assign({S:20},PRE[0]));$$('.presets button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));u(true)};
+ $('#lrec').onclick=()=>{const p=get(),k=kin(p),v=k.Va*p.S/(k.Ka+p.S);log.push([INH[p.type].n+(p.type!=='none'?` ([I]/Ki = ${p.r})`:'')+(p.E!==1?`, [E] ${p.E}×`:''),k.Ka,k.Va,p.S,v]);
+  $('#lrows').innerHTML=log.map((r,i)=>`<tr><td class="mono">${i+1}</td><td>${sci(r[0])}</td><td class="mono">${r[1].toFixed(1)}</td><td class="mono">${r[2].toFixed(1)}</td><td class="mono">${r[3]}</td><td class="mono">${r[4].toFixed(1)}</td></tr>`).join('')};
+ $$('.presets button')[0].setAttribute('aria-pressed','true');u(true)}};
+
+VIEWS.m5={html:()=>{const m=MODULES[4];const T=[
+ ['Competitive','Active site of the free enzyme (E)','↑','unchanged','Same plateau, slower rise','Statins on HMG-CoA reductase'],
+ ['Uncompetitive (extension)','Only the ES complex','↓','↓','Lower plateau, reached at lower [S]','Lithium on inositol monophosphatase'],
+ ['Pure noncompetitive','Another site on E and ES (equal affinity)','unchanged','↓','Lower plateau, same half-way point','Classic textbook model'],
+ ['Mixed (extension)','Another site on E and ES (different affinity)','↑ or ↓','↓','Lower plateau, half-way point shifted','Common in real enzymes'],
+ ['Irreversible','Covalent bond, usually in the active site','—','↓ (enzyme lost)','Lower plateau; not reversed by dilution','Aspirin on COX; organophosphates on acetylcholinesterase']];
+ const fmt=x=>x==='↑'?'<span class="up">↑ Increases</span>':x==='↓'?'<span class="dn">↓ Decreases</span>':x;
+ return modHead(m)+`
+<section class="sec">${H('compare','Inhibition types','Test them in the <a href="#/lab">Kinetics Lab</a>.'.replace(/Km/,'K<sub>m</sub>').replace(/Vmax/,'V<sub>max</sub>'))}
+ <div class="tw"><table><thead><tr><th>Type</th><th>Binds to</th><th>K<sub>m</sub></th><th>V<sub>max</sub></th><th>Curve</th><th>Example</th></tr></thead><tbody>${T.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>
+</section>
+<section class="sec">${H('watch','Competitive vs allosteric','')}<div class="grid2">
+ <figure class="fig loop">${scene('comp','r1','Animation: a competitive inhibitor occupies the active site and the substrate is turned away')}<figcaption><b>A · Competitive.</b> The inhibitor resembles the substrate and occupies the active site. Excess substrate can displace it.</figcaption></figure>
+ <figure class="fig loop">${scene('non','r2','Animation: an allosteric inhibitor binds away from the active site, the enzyme changes shape and the substrate cannot bind')}<figcaption><b>B · Allosteric.</b> The inhibitor binds a separate site and changes the enzyme's shape. Allosteric enzymes give a sigmoidal v–[S] curve.</figcaption></figure></div></section>
+<section class="sec">${H('try','Feedback inhibition','Toggle the options.')}${fbHTML()}</section>
+<section class="sec">${H('try','Zymogen activation','')}${ZY}</section>`+modFoot(m)},
+ init:()=>{initFb();initZy();bindFoot(MODULES[4])}};
+
+VIEWS.m6={html:()=>{const m=MODULES[5];return modHead(m)+`<p class="note ext"><b>Extension.</b> This part goes beyond the lectures and follows the course textbook<a class="cite" href="#/refs">[1]</a>.</p>
+<section class="sec">${H('read','Key principle','')}<div class="note warn"><b>Remember.</b> Damaged cells leak enzymes into the blood. Results are interpreted with the history, other tests and reference intervals; one enzyme alone never makes a diagnosis.</div></section>
+<section class="sec">${H('read','Diagnostic enzymes','Tap an enzyme.')}<div class="chips" id="ench">${CLIN.map((c,i)=>`<button class="chip" aria-pressed="${i===0}" data-i="${i}">${c.ab}</button>`).join('')}</div><div class="card" id="enp" aria-live="polite"></div></section>
+<section class="sec">${H('check','Clinical scenarios','Choose the best answer.')}<div class="grid3">${SCEN.map((s,i)=>`<div class="chk" data-chk="${i}"><div class="kick" style="margin-bottom:6px">${s.t}</div><p style="font-size:14.5px;margin:0 0 8px">${s.s}</p><p class="q">${s.q}</p><div class="o">${shuffle(s.o.map((o,k)=>[o,k])).map(([o,k])=>`<button class="op" data-i="${k}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</div></section>
+<section class="sec">${H('read','Enzymes as drug targets','')}<div class="tw"><table><thead><tr><th>Drug</th><th>Target enzyme</th><th>Mechanism and use</th></tr></thead><tbody>${DRUGS.slice(0,4).map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join('')}</tbody></table></div></section>`+modFoot(m)},
+ init:()=>{const show=i=>{const c=CLIN[i];$$('#ench .chip').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#enp').innerHTML=`<div class="kick">${c.ab}</div><h3 style="font-size:24px;margin:4px 0 12px">${c.full}</h3><div class="grid2" style="gap:12px"><div><b style="font-size:13px;color:var(--slate)">MAIN TISSUE DISTRIBUTION</b><p style="margin:2px 0 10px">${c.tis}</p><b style="font-size:13px;color:var(--slate)">CLINICAL RELEVANCE</b><p style="margin:2px 0 0">${c.rel}</p></div><div><b style="font-size:13px;color:var(--slate)">WHY IT MAY BE MEASURED</b><p style="margin:2px 0 10px">${c.why}</p><b style="font-size:13px;color:var(--slate)">INTERPRETATION LIMITATIONS</b><p style="margin:2px 0 0">${c.lim}</p></div></div>`};
+ $$('#ench .chip').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);bindChecks(SCEN);bindFoot(MODULES[5])}};
+
+/* Flashcards */
+VIEWS.cards={html:()=>`<header class="mhead"><div><div class="kick">Step 8 · Practise</div><h1>Flashcards</h1><p class="lead">${F.length} cards, by module.</p></div><div class="obj"><b>Your progress</b><div style="font:600 28px var(--mono);margin-top:4px" id="fkn"></div><div class="meter"><i id="fkm"></i></div></div></header>
+<section class="sec fc-wrap" style="margin-top:26px"><p class="howto">Tap the card to flip · mark <b>Known</b> or <b>Need review</b>.</p><div class="chips" id="fch"></div>
+ <button class="flip" id="flip" aria-label="Flip card"><div class="in"><div class="face fr"><small id="fm"></small><div class="t" id="ft"></div><div class="h">Click or press Space to reveal</div></div><div class="face bk"><small id="fm2" style="color:var(--teal)"></small><div class="d" id="fb"></div></div></div></button>
+ <div class="fbar"><span class="cnt" id="fcnt"></span><button class="ib" id="fpv" aria-label="Previous card"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="ib" id="fsh" aria-label="Shuffle"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h3l6 8h3M2 12h3l6-8h3"/></svg></button><button class="ib" id="fnx" aria-label="Next card"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+ <div class="row" style="margin-top:10px"><button class="btn o s" id="fkw">✓ Known</button><button class="btn o s" id="frv">Need review</button></div>
+ <div class="kbd">Keyboard: <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Space</kbd> flip · <kbd>K</kbd> known · <kbd>R</kbd> need review</div></section>`,
+ init:()=>{const s=Store.s;let filt='all',deck=[],i=0;
+ const SHORT=['Fundamentals','Classification','Mechanisms','Kinetics','Regulation','Clinical'];const cats=[['all','All'],...MODULES.map((m,i)=>[m.id,m.n+' '+SHORT[i]]),['rev','Need review']];
+ const build=()=>{deck=F.map((_,k)=>k).filter(k=>filt==='all'||(filt==='rev'?s.review.includes(k):F[k][0]===filt));i=0};
+ const chips=()=>{$('#fch').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c[0]===filt}" data-c="${c[0]}">${c[1]}${c[0]==='rev'?' ('+s.review.length+')':''}</button>`).join('');$$('#fch .chip').forEach(b=>b.onclick=()=>{filt=b.dataset.c;build();chips();r()})};
+ const r=()=>{$('#fkn').textContent=s.known.length+' / '+F.length+' known';$('#fkm').style.width=(s.known.length/F.length*100)+'%';$('#flip').classList.remove('f');
+  if(!deck.length){$('#ft').textContent=filt==='rev'?'No cards marked for review':'No cards';$('#fm').textContent='';$('#fb').textContent='';$('#fcnt').textContent='0 / 0';['#fkw','#frv','#fpv','#fnx','#fsh'].forEach(x=>$(x).disabled=true);return}
+  ['#fkw','#frv','#fpv','#fnx','#fsh'].forEach(x=>$(x).disabled=false);
+  const k=deck[i],c=F[k];$('#fm').textContent=$('#fm2').textContent='Module '+MODULES.find(m=>m.id===c[0]).n+' · '+MODNAME[c[0]];$('#ft').innerHTML=sci(c[1]);$('#fb').innerHTML=sci(c[2]);$('#fcnt').textContent=(i+1)+' / '+deck.length;
+  $('#fkw').classList.toggle('known',s.known.includes(k));$('#frv').classList.toggle('review',s.review.includes(k))};
+ const flip=()=>{if(deck.length)$('#flip').classList.toggle('f')},mv=d=>{if(!deck.length)return;i=(i+d+deck.length)%deck.length;r()};
+ const mark=(list,other)=>{if(!deck.length)return;const k=deck[i];const L=s[list],O=s[other];if(L.includes(k))L.splice(L.indexOf(k),1);else{L.push(k);if(O.includes(k))O.splice(O.indexOf(k),1)}Store.save();renderShell();chips();r()};
+ $('#flip').onclick=flip;$('#fnx').onclick=()=>mv(1);$('#fpv').onclick=()=>mv(-1);$('#fsh').onclick=()=>{deck=shuffle(deck);i=0;r()};
+ $('#fkw').onclick=()=>mark('known','review');$('#frv').onclick=()=>mark('review','known');
+ let tx=null;$('#flip').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#flip').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){e.preventDefault();mv(d<0?1:-1)}});
+ const key=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')mv(1);else if(e.key==='ArrowLeft')mv(-1);else if(e.key===' '&&e.target.id!=='flip'&&e.target.tagName!=='BUTTON'){e.preventDefault();flip()}else if(e.key==='k'||e.key==='K')mark('known','review');else if(e.key==='r'||e.key==='R')mark('review','known')};
+ addEventListener('keydown',key);cleanups.push(()=>removeEventListener('keydown',key));build();chips();r()}};
+
+/* Quiz */
+VIEWS.quiz={html:()=>`<header class="mhead"><div><div class="kick">Step 9 · Test yourself</div><h1>Knowledge Assessment</h1><p class="lead">${Q.length} questions across all six modules.</p></div><div class="obj"><b>Format</b><ul><li>One question per screen, one best answer</li><li>Feedback and explanation after each answer</li><li>Report with performance by topic</li></ul></div></header><section class="sec qwrap" id="qz" style="margin-top:26px"></section>`,
+ init:(sub)=>{const s=Store.s;let order=[],qi=0,ans=[],mode='full';const box=$('#qz');
+ const start=(ids,m)=>{mode=m;order=shuffle(ids).map(id=>({id,perm:shuffle([0,1,2,3])}));qi=0;ans=[];q()};
+ const intro=()=>{box.innerHTML=`<div class="card"><h2 style="margin:0 0 6px;font-size:24px">Ready to start?</h2><p style="color:var(--mut);margin:0 0 14px">${Q.length} questions in random order, with feedback after each answer.</p>
+  <div class="tw" style="margin-bottom:16px"><table><thead><tr><th>Module</th><th>Questions</th></tr></thead><tbody>${MODULES.map(m=>`<tr><td>${m.n} ${m.title}</td><td class="mono">${Q.filter(x=>x.m===m.id).length}</td></tr>`).join('')}</tbody></table></div>
+  <div class="row"><button class="btn" id="qs">Start the assessment</button>${s.wrong.length?`<button class="btn o" id="qr">Review ${s.wrong.length} previous mistake${s.wrong.length>1?'s':''}</button>`:''}</div>${s.last?`<p style="font-size:13.5px;color:var(--mut);margin:12px 0 0">Last attempt: ${s.last.score}/${s.last.n} · Best: ${s.best}/${Q.length}</p>`:''}</div>`;
+  $('#qs').onclick=()=>start(Q.map((_,i)=>i),'full');if($('#qr'))$('#qr').onclick=()=>start(s.wrong.slice(),'review')};
+ const q=()=>{const it=order[qi],Qx=Q[it.id];box.innerHTML=`<div class="qmeta"><span>Question ${qi+1} of ${order.length}${mode==='review'?' · review':''}</span><span>Module ${MODULES.find(m=>m.id===Qx.m).n} · ${MODNAME[Qx.m]}</span></div><div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <h2 class="qq">${sci(Qx.q)}</h2><div class="opts" role="group" aria-label="Answer options">${it.perm.map((o,k)=>`<button class="opt" data-o="${o}"><span class="l">${'ABCD'[k]}</span><span>${sci(Qx.o[o])}</span></button>`).join('')}</div><div id="qf" aria-live="polite"></div>`;
+  $$('.opt',box).forEach(b=>b.onclick=()=>pick(+b.dataset.o,b))};
+ const pick=(o,b)=>{const it=order[qi],Qx=Q[it.id],ok=o===Qx.a;ans.push({id:it.id,ok,o});
+  $$('.opt',box).forEach(x=>{x.disabled=true;if(+x.dataset.o===Qx.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});b.classList.add('sel');
+  $('#qf').innerHTML=`<div class="qfb ${ok?'ok':'no'}"><b>${ok?'Correct.':'Incorrect.'}</b> ${sci(Qx.e)}<p style="color:var(--ink2)"><b>Common misconception:</b> ${sci(Qx.x)}</p></div><div class="row" style="margin-top:14px"><button class="btn" id="qn">${qi===order.length-1?'See my report':'Next question →'}</button></div>`;
+  $('#qn').focus({preventScroll:true});$('#qn').onclick=()=>{qi++;qi<order.length?q():report()}};
+ const report=()=>{const sc=ans.filter(a=>a.ok).length,n=ans.length,pct=Math.round(sc/n*100);const wrong=ans.filter(a=>!a.ok).map(a=>a.id);
+  if(mode==='full'){s.last={score:sc,n,date:new Date().toISOString().slice(0,10)};if(s.best==null||sc>s.best)s.best=sc;s.wrong=wrong}else{s.wrong=s.wrong.filter(id=>wrong.includes(id))}
+  Store.save();renderShell();
+  const by=MODULES.map(m=>{const a=ans.filter(x=>Q[x.id].m===m.id);return[m,a.filter(x=>x.ok).length,a.length]}).filter(x=>x[2]);
+  const weak=by.filter(x=>x[1]/x[2]<.67).map(x=>x[0]);
+  box.innerHTML=`<div class="card"><div class="kick">Assessment report${mode==='review'?' · review round':''}</div><div class="score" style="margin-top:10px"><div><div class="big">${sc}/${n}</div><div style="font:600 15px var(--sans);color:var(--mut);margin-top:4px">${pct}% correct</div></div>
+  <div><p style="margin:0 0 6px;font-weight:600">${pct>=85?'Excellent: you have a strong command of the topic.':pct>=65?'Good understanding with some gaps to review.':'Revisit the modules below, then try again.'}</p><p style="margin:0;color:var(--mut);font-size:14px">${weak.length?'Suggested review: '+weak.map(m=>`<a href="#/${m.id}">${m.n} ${m.title}</a>`).join(', ')+'.':'No weak topics in this attempt.'}</p></div></div>
+  <h3 style="font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin:22px 0 10px">Performance by topic</h3><div class="tbars">${by.map(([m,c,t])=>`<div class="tbar"><span>${m.n} ${m.title}</span><div class="m"><i style="width:${c/t*100}%"></i></div><b>${c}/${t}</b></div>`).join('')}</div>
+  <div class="row" style="margin-top:22px">${wrong.length?`<button class="btn" id="qre">Retry incorrect questions (${wrong.length})</button>`:''}<button class="btn o" id="qnew">New full attempt</button></div></div>
+  ${wrong.length?`<section class="sec" style="margin-top:26px"><h2 style="font-size:22px">Review of incorrect answers</h2>${ans.filter(a=>!a.ok).map(a=>{const Qx=Q[a.id];return `<div class="rev"><p><b>${sci(Qx.q)}</b></p><p style="color:var(--bad)">Your answer: ${sci(Qx.o[a.o])}</p><p style="color:var(--teal)">Correct answer: ${sci(Qx.o[Qx.a])}</p><p style="color:var(--mut)">${sci(Qx.e)}</p></div>`}).join('')}</section>`:''}`;
+  if($('#qre'))$('#qre').onclick=()=>start(wrong,'review');$('#qnew').onclick=()=>start(Q.map((_,i)=>i),'full');window.scrollTo(0,0)};
+ if(sub==='review'){if(s.wrong.length)start(s.wrong.slice(),'review');else box.innerHTML=`<div class="card empty"><b>No mistakes to review yet</b>Take the assessment first; any questions you answer incorrectly will appear here.<br><br><button class="btn" id="qs0">Start the assessment</button></div>`,$('#qs0').onclick=()=>start(Q.map((_,i)=>i),'full')}else intro()}};
+
+VIEWS.refs={html:()=>`<header class="mhead"><div><div class="kick">About</div><h1>Sources &amp; Credits</h1><p class="lead">References, AI disclosure and project information.</p></div><div class="obj"><b>Project</b><ul><li>Course assignment: MLS-201 Biochemistry</li><li>Abdollh Salem Alsaedi · ID 2639094</li><li>King Abdulaziz University, Faculty of Applied Medical Sciences</li></ul></div></header>
+<section class="sec refs"><h2>Main source</h2><p style="margin:0 0 6px">MLS-201 lecture: <i>Enzymes, Categories and Properties</i>. Dr. Amany Almars, King Abdulaziz University, 2026. Modules 01–03 follow this lecture (Lectures 11–12 in the syllabus).</p>
+ <p style="margin:0 0 6px">Modules 04–05 cover the syllabus topics of Lectures 13–14 (Michaelis–Menten equation; regulation and inhibition) and follow the course textbook. Module 06 and items marked “extension” go beyond the lectures.</p>
+ <h2 style="font-size:22px;margin-top:26px">Other references</h2><ol>
+ <li id="r1">Champe PC, Harvey RA. <i>Lippincott's Illustrated Reviews: Biochemistry</i>. 5th ed. Lippincott Williams &amp; Wilkins; 2011. Enzymes chapter.</li>
+ <li>King Abdulaziz University, Faculty of Applied Medical Sciences. <i>MLS-201 Syllabus Guide of Biochemistry</i>, 2026–2027.</li></ol>
+ <p style="font-size:14px;color:var(--mut)">In-text marker <span class="mono">[1]</span> refers to the course textbook. No page numbers are given because they were not verified against a printed copy.</p></section>
+<section class="sec"><h2>AI disclosure</h2><div class="tw"><table><thead><tr><th>Tool</th><th>Used for</th></tr></thead><tbody>
+<tr><td><b>Google Gemini</b></td><td>Generating the images: home page, six module banners and Figure 1.1.</td></tr>
+<tr><td><b>Claude</b> (Anthropic)</td><td>Help with drafting text, quiz questions and website code.</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mut);margin:10px 0 0">The animations, charts and kinetics lab are drawn in code. Please check key facts against the lecture notes and the textbook.</p></section>
+<section class="sec"><h2>About this site</h2><div class="note">Plain HTML, CSS and JavaScript, with no frameworks or tracking. Progress is stored only on your own device (browser storage) and can be cleared below.</div><div class="row" style="margin-top:12px"><button class="btn o s" id="clr">Reset my progress</button><span id="clrm" style="font-size:13.5px;color:var(--mut)"></span></div></section>`,
+ init:()=>{$('#clr').onclick=()=>{const s=Store.s;s.done={};s.visited={};s.known=[];s.review=[];s.best=null;s.last=null;s.wrong=[];Store.save();renderShell();$('#clrm').textContent='Progress has been reset.'}}};
+
+/* ===== Boot ===== */
+window.addEventListener('hashchange',route);
+addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;const l=$('#wline');if(l)l.style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
+document.addEventListener('DOMContentLoaded',()=>{$('#mb').onclick=openDrawer;$('#dbg').onclick=closeDrawer;addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+ if(!location.hash)history.replaceState(null,'','#/home');route();setTimeout(()=>$('#load').classList.add('done'),700)});
+
+</script>
+</body></html>
