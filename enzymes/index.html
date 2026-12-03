@@ -461,6 +461,21 @@ input[type=range]{accent-color:var(--mc)}
 .mhead:not(:has(.obj)){display:block}
 .note.ext{background:var(--warn-l);color:#5E3510;margin:18px 0 0}
 .mhead{display:block!important}.mhead .obj{margin-top:16px;max-width:560px}
+
+/* calm, consistent layout */
+.view{max-width:900px}
+.toc{display:none!important}
+.view{counter-reset:stp}
+.sec.tl,.sec{border-top:1px solid var(--line)!important;padding-top:26px!important;margin-top:34px!important}
+.sec.tl .sh,.sec .sh{counter-increment:stp}
+.sh .tg{background:none!important;color:var(--teal)!important;padding:0!important;font-size:12px;letter-spacing:.14em}
+.sh .tg::before{content:counter(stp) " · ";font-weight:700}
+.sh h2{margin-top:6px}
+.nav a .no{color:var(--slate)}.nav a.on .no{color:#CFE8DD}
+.mban{border:1px solid var(--line2)!important;margin-top:18px}
+.mban img{max-height:190px}
+.mhead{padding-bottom:18px!important}
+.pg{margin-top:26px}
 </style></head>
 <body>
 <div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
@@ -677,7 +692,7 @@ function route(){cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[];
  observeScenes()}
 
 /* ===== Shared components ===== */
-const MC={home:'#0B6B66',m1:'#0B8A7F',m2:'#6D4FC2',m3:'#D2603A',m4:'#2F6FD0',m5:'#C2416B',m6:'#2E8B57',lab:'#C98A12',cards:'#6D4FC2',quiz:'#2F6FD0',refs:'#4A5A7A'};
+const MC={home:'#1F7A5C',m1:'#1F7A5C',m2:'#1F7A5C',m3:'#1F7A5C',m4:'#1F7A5C',m5:'#1F7A5C',m6:'#1F7A5C',lab:'#1F7A5C',cards:'#1F7A5C',quiz:'#1F7A5C',refs:'#1F7A5C'};
 const TG={read:'Read',watch:'Watch',try:'Try it',check:'Check',compare:'Compare'};
 const H=(t,title,purpose)=>`<header class="sh"><span class="tg ${t}">${TG[t]}</span><h2>${title}</h2>${purpose?`<p class="sub">${purpose}</p>`:''}</header>`;
 let whereIO;
