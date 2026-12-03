@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 .scene{display:block;width:100%;height:auto;overflow:visible}
-.scene text{fill:var(--sc-ink,#14213D);font-family:inherit}
+.scene text{fill:var(--sc-ink,#1E3A5F);font-family:inherit}
 /* catalysis 10s */
 .sc-cat .s{animation:cS 10s ease-in-out infinite}
 .sc-cat .pl{animation:cPL 10s ease-in-out infinite}
@@ -99,11 +99,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;color:va
 .nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink2);font:500 14.5px/1.3 var(--sans)}
 .nav a:hover{background:var(--bg2)}
 .nav a.on{background:var(--ink);color:#fff}
-.nav a .no{font:600 11.5px var(--mono);color:var(--slate);width:20px}.nav a.on .no{color:#9FB4D6}
-.nav a .st{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid #C9C2AF;flex:none;display:grid;place-items:center}
+.nav a .no{font:600 11.5px var(--mono);color:var(--slate);width:20px}.nav a.on .no{color:#CFE8DD}
+.nav a .st{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid #CBDDD3;flex:none;display:grid;place-items:center}
 .nav a .st.v{border-color:var(--teal)}.nav a .st.d{background:var(--teal);border-color:var(--teal)}
 .nav a .st.d::after{content:"";width:6px;height:3.5px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-.nav a.on .st{border-color:#7E91B5}.nav a.on .st.d{background:#5FC1B8;border-color:#5FC1B8}
+.nav a.on .st{border-color:#9FC9B5}.nav a.on .st.d{background:#7FDCB4;border-color:#7FDCB4}
 .who{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px 0;font-size:12px;color:var(--mut);line-height:1.5}
 .who b{color:var(--ink2);font-weight:600}
 main{min-width:0}
@@ -168,7 +168,7 @@ svg text{font-family:var(--sans)}
 /* wayfinding */
 .sh{margin:0 0 16px}.sh h2{font-size:28px;margin:8px 0 4px}.sh .sub{margin:0;color:var(--mut);max-width:720px;font-size:15.5px}
 .tg{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:6px;vertical-align:middle}
-.tg.read{background:#E6EEF6;color:#2B3A5C}.tg.watch{background:var(--teal-l);color:var(--teal)}.tg.try{background:var(--warn-l);color:var(--warn)}.tg.check{background:var(--mint);color:#1B6B4A}.tg.compare{background:#ECE8F6;color:#4B3E7A}
+.tg.read{background:#E6EEF6;color:#34527A}.tg.watch{background:var(--teal-l);color:var(--teal)}.tg.try{background:var(--warn-l);color:var(--warn)}.tg.check{background:var(--mint);color:#1B6B4A}.tg.compare{background:#ECE8F6;color:#4B3E7A}
 .toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line2);border-radius:12px}
 .toc>b{font:600 11.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:4px}
 .toc button{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:5px 12px 5px 6px;font:600 13.5px var(--sans);cursor:pointer;min-height:36px}
@@ -183,8 +183,8 @@ svg text{font-family:var(--sans)}
 .about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:34px;background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--teal);border-radius:var(--r);padding:24px 26px}
 .about h2{font-size:26px;margin:6px 0 10px}.about p{margin:0 0 10px;color:var(--ink2)}
 .idcard{background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-self:start}
-.idcard .row1{display:grid;gap:1px;border-bottom:1px solid #2B3A5C;padding-bottom:7px}.idcard .row1:last-child{border:0;padding:0}
-.idcard span{font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8FD3CC}.idcard b{font-weight:600;font-size:14.5px}.idcard b.mono{font-size:18px}
+.idcard .row1{display:grid;gap:1px;border-bottom:1px solid #34527A;padding-bottom:7px}.idcard .row1:last-child{border:0;padding:0}
+.idcard span{font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#7FDCB4}.idcard b{font-weight:600;font-size:14.5px}.idcard b.mono{font-size:18px}
 /* home */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:8px 0 8px}
 .hero h1{font-size:clamp(48px,6.2vw,76px);line-height:.98;margin:12px 0 14px;letter-spacing:-.025em}
@@ -213,7 +213,7 @@ svg text{font-family:var(--sans)}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .qa{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;text-decoration:none;transition:background .2s}
 .qa:hover{background:var(--ink2)}
-.qa svg{flex:none;color:#8FD3CC}.qa b{display:block;font-size:15px}.qa span{font-size:12.5px;color:#B8C3D9}
+.qa svg{flex:none;color:#7FDCB4}.qa b{display:block;font-size:15px}.qa span{font-size:12.5px;color:#B8C3D9}
 
 /* module page */
 .mhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -244,13 +244,13 @@ details p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
 .chk .o{display:grid;gap:6px}
 .chk button.op{text-align:left;background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:14.5px;min-height:42px}
 .chk button.op:hover:not(:disabled){border-color:var(--slate)}
-.op.ok{background:var(--mint)!important;border-color:var(--teal)!important;color:#064A46}
+.op.ok{background:var(--mint)!important;border-color:var(--teal)!important;color:#145A43}
 .op.no{background:var(--bad-l)!important;border-color:var(--bad)!important;color:#7A1914}
 .chk .fb{font-size:14px;color:var(--ink2);margin-top:8px}
 
 /* player */
 .player{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center}
-.player .stage{background:#F5F8FB;border-radius:12px;padding:6px}
+.player .stage{background:#F4F8F6;border-radius:12px;padding:6px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:7px 8px;border-radius:9px;font-size:14px;color:var(--mut);transition:background .25s,color .25s}
 .steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 12px var(--mono)}
@@ -265,10 +265,10 @@ details p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
 .ctabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .ctab{border:1.5px solid var(--line2);background:var(--card);border-radius:10px;padding:10px 8px;cursor:pointer;text-align:left;min-height:56px}
 .ctab b{display:block;font:600 11px var(--mono);color:var(--teal)}.ctab span{font-size:13.5px;font-weight:600}
-.ctab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.ctab[aria-selected=true] b{color:#8FD3CC}
+.ctab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.ctab[aria-selected=true] b{color:#7FDCB4}
 .cpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
 .cpanel>*{min-width:0}
-.cpanel .ill{background:#F5F8FB;border-radius:12px;display:grid;place-items:center;padding:10px}
+.cpanel .ill{background:#F4F8F6;border-radius:12px;display:grid;place-items:center;padding:10px}
 .cpanel dl{margin:0;display:grid;gap:10px}
 .cpanel dt{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
 .cpanel dd{margin:2px 0 0;font-size:15px}
@@ -292,7 +292,7 @@ select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .presets button{border:1.5px solid var(--line2);background:var(--card);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;font-size:13px;min-height:52px}
 .presets button b{display:block;font:600 10.5px var(--mono);color:var(--teal)}
-.presets button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.presets button[aria-pressed=true] b{color:#8FD3CC}
+.presets button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.presets button[aria-pressed=true] b{color:#7FDCB4}
 .seg{display:inline-flex;background:var(--bg2);border-radius:10px;padding:3px}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font:600 13px var(--sans);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.1)}
@@ -412,7 +412,7 @@ select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 
 @media print{.side,.topbar,.tabbar,.drawer,#load{display:none!important}.app{display:block}.view{padding:0}}
 
 /* ===== per-module colour ===== */
-:root{--mc:#0B6B66}
+:root{--mc:#1F7A5C}
 .view .kick{color:var(--mc)}
 .mhead{border-bottom:3px solid var(--mc)}
 .mhead h1{color:var(--ink)}
@@ -434,13 +434,13 @@ select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 
 .ctab[aria-selected=true]{background:var(--mc);border-color:var(--mc)}.ctab b{color:var(--mc)}.ctab[aria-selected=true] b{color:#fff;opacity:.85}
 .chip[aria-pressed=true]{background:var(--mc);border-color:var(--mc)}
 .btn.done-btn[aria-pressed=true]{background:var(--mc)}
-.interp{background:color-mix(in srgb,var(--mc) 22%,#14213D)}
+.interp{background:color-mix(in srgb,var(--mc) 22%,#1E3A5F)}
 input[type=range]{accent-color:var(--mc)}
 .cc h3 i{color:var(--mc)}
 .cc{border-left:3px solid color-mix(in srgb,var(--mc) 55%,transparent)}
 .about{border-left-color:var(--mc)}
 .presets button[aria-pressed=true]{background:var(--mc);border-color:var(--mc)}.presets button b{color:var(--mc)}.presets button[aria-pressed=true] b{color:#fff}
-.face.fr{background:linear-gradient(150deg,var(--mc),color-mix(in srgb,var(--mc) 55%,#14213D))}
+.face.fr{background:linear-gradient(150deg,var(--mc),color-mix(in srgb,var(--mc) 55%,#1E3A5F))}
 .face.bk{border-color:var(--mc)}
 .qbar i,.meter i{background:var(--mc)}
 
@@ -485,10 +485,11 @@ input[type=range]{accent-color:var(--mc)}
 .actv b{color:var(--teal);font:600 15px var(--sans)}
 .actv div{display:grid!important;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}
 .actv span{min-width:0!important}
+.eq{white-space:normal!important;overflow-wrap:anywhere}
 </style></head>
 <body>
 <div id="load" role="status" aria-live="polite"><div class="k">MLS-201 · BIOCHEMISTRY</div><b>Enzymes</b><div class="bar"><i></i></div><span class="sr">Loading</span></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gEnz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17968F"/><stop offset=".55" stop-color="#0B6B66"/><stop offset="1" stop-color="#08514E"/></linearGradient>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gEnz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17968F"/><stop offset=".55" stop-color="#1F7A5C"/><stop offset="1" stop-color="#08514E"/></linearGradient>
 <linearGradient id="gSub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7BC83"/><stop offset="1" stop-color="#E2873B"/></linearGradient>
 <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4685E"/><stop offset="1" stop-color="#B3261E"/></linearGradient>
 <linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9478DA"/><stop offset="1" stop-color="#5B3E96"/></linearGradient>
@@ -496,21 +497,21 @@ input[type=range]{accent-color:var(--mc)}
 <path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z" fill="url(#gEnz)"/><path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z" fill="url(#gSh)"/>
 <g clip-path="url(#cEnz)"><path d="M540 206 L416 206 L381 267 L416 328 L540 328" fill="none" stroke="#063F3D" stroke-width="34" stroke-linejoin="round" opacity=".55"/>
 <circle cx="150" cy="380" r="9" fill="#fff" opacity=".18"/><circle cx="190" cy="410" r="6" fill="#fff" opacity=".18"/><circle cx="120" cy="420" r="5" fill="#fff" opacity=".18"/><circle cx="230" cy="150" r="7" fill="#fff" opacity=".14"/></g>
-<path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z" fill="none" stroke="#14213D" stroke-width="7" stroke-linejoin="round"/></symbol><symbol id="sp-substrate" viewBox="0 0 560 488"><polygon points="542,244 411,470 149,470 18,244 149,18 411,18" fill="url(#gSub)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/><polygon points="420,244 350,365 210,365 140,244 210,123 350,123" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="12" stroke-linejoin="round"/></symbol><symbol id="sp-products" viewBox="0 0 560 485"><polygon points="264,16 149.0,16 18,242 149.0,468 264,468" fill="url(#gSub)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/><polygon points="296,16 411.0,16 542,242 411.0,468 296,468" fill="url(#gSub)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/></symbol><symbol id="sp-inhib-comp" viewBox="0 0 560 454"><circle cx="74" cy="227" r="56" fill="url(#gRed)" stroke="#14213D" stroke-width="16"/><polygon points="548,227 435,423 209,423 96,227 209,31 435,31" fill="url(#gRed)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/><polygon points="442,227 382,331 262,331 202,227 262,123 382,123" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="12" stroke-linejoin="round"/></symbol><symbol id="sp-inhib-non" viewBox="0 0 560 494"><path d="M238 78 Q280 14 322 78 L512 398 Q546 458 476 458 L84 458 Q14 458 48 398 Z" fill="url(#gPur)" stroke="#14213D" stroke-width="16" stroke-linejoin="round"/></symbol><symbol id="sp-denatured" viewBox="0 0 560 535"><path d="M60 360 C 110 250, 200 450, 250 330 S 330 190, 390 330 S 470 480, 510 350 S 420 210, 330 410 S 160 500, 110 410 S 170 250, 230 260" fill="none" stroke="#14213D" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M522 206 L416 206 L381 267 L416 328 L522 328 C 548 400, 470 520, 300 526 C 150 530, 18 430, 16 268 C 14 110, 140 8, 300 8 C 440 8, 548 110, 522 206 Z" fill="none" stroke="#1E3A5F" stroke-width="7" stroke-linejoin="round"/></symbol><symbol id="sp-substrate" viewBox="0 0 560 488"><polygon points="542,244 411,470 149,470 18,244 149,18 411,18" fill="url(#gSub)" stroke="#1E3A5F" stroke-width="16" stroke-linejoin="round"/><polygon points="420,244 350,365 210,365 140,244 210,123 350,123" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="12" stroke-linejoin="round"/></symbol><symbol id="sp-products" viewBox="0 0 560 485"><polygon points="264,16 149.0,16 18,242 149.0,468 264,468" fill="url(#gSub)" stroke="#1E3A5F" stroke-width="16" stroke-linejoin="round"/><polygon points="296,16 411.0,16 542,242 411.0,468 296,468" fill="url(#gSub)" stroke="#1E3A5F" stroke-width="16" stroke-linejoin="round"/></symbol><symbol id="sp-inhib-comp" viewBox="0 0 560 454"><circle cx="74" cy="227" r="56" fill="url(#gRed)" stroke="#1E3A5F" stroke-width="16"/><polygon points="548,227 435,423 209,423 96,227 209,31 435,31" fill="url(#gRed)" stroke="#1E3A5F" stroke-width="16" stroke-linejoin="round"/><polygon points="442,227 382,331 262,331 202,227 262,123 382,123" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="12" stroke-linejoin="round"/></symbol><symbol id="sp-inhib-non" viewBox="0 0 560 494"><path d="M238 78 Q280 14 322 78 L512 398 Q546 458 476 458 L84 458 Q14 458 48 398 Z" fill="url(#gPur)" stroke="#1E3A5F" stroke-width="16" stroke-linejoin="round"/></symbol><symbol id="sp-denatured" viewBox="0 0 560 535"><path d="M60 360 C 110 250, 200 450, 250 330 S 330 190, 390 330 S 470 480, 510 350 S 420 210, 330 410 S 160 500, 110 410 S 170 250, 230 260" fill="none" stroke="#1E3A5F" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M60 360 C 110 250, 200 450, 250 330 S 330 190, 390 330 S 470 480, 510 350 S 420 210, 330 410 S 160 500, 110 410 S 170 250, 230 260" fill="none" stroke="url(#gEnz)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M60 360 C 110 250, 200 450, 250 330 S 330 190, 390 330 S 470 480, 510 350 S 420 210, 330 410 S 160 500, 110 410 S 170 250, 230 260" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="10" stroke-linecap="round" transform="translate(-6 -8)"/>
-<path d="M200 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#14213D" stroke-width="28" stroke-linecap="round"/><path d="M200 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/><path d="M280 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#14213D" stroke-width="28" stroke-linecap="round"/><path d="M280 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/><path d="M360 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#14213D" stroke-width="28" stroke-linecap="round"/><path d="M360 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/></symbol></defs></svg>
+<path d="M200 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#1E3A5F" stroke-width="28" stroke-linecap="round"/><path d="M200 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/><path d="M280 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#1E3A5F" stroke-width="28" stroke-linecap="round"/><path d="M280 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/><path d="M360 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#1E3A5F" stroke-width="28" stroke-linecap="round"/><path d="M360 170 c -22 -26, 22 -46, 0 -72 s 22 -46, 0 -72" fill="none" stroke="#F0A15E" stroke-width="14" stroke-linecap="round"/></symbol></defs></svg>
 <div class="app">
 <aside class="side" id="side" aria-label="Course navigation"></aside>
 <main>
-<div class="topbar"><a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8FD3CC" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#8FD3CC" stroke="none"/></svg></span><span><b>Enzymes</b></span></a><span class="pc" id="pc" title="Learning progress"></span><button class="mb" id="mb" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+<div class="topbar"><a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#7FDCB4" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#7FDCB4" stroke="none"/></svg></span><span><b>Enzymes</b></span></a><span class="pc" id="pc" title="Learning progress"></span><button class="mb" id="mb" aria-expanded="false" aria-controls="drawer">Menu</button></div>
 <div class="where" aria-label="You are here"><div class="win"><a href="#/home">Overview</a><span id="wpage"></span><span id="wsec"></span></div><i id="wline"></i></div>
 <div class="view" id="view"></div>
 </main></div>
 <div class="drawer" id="drawer"><div class="bg" id="dbg"></div><div class="pn" id="dpn" role="dialog" aria-label="Course navigation"></div></div>
 <nav class="tabbar" aria-label="Quick navigation"><a href="#/home" data-t="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/></svg>Learn</a><a href="#/lab" data-t="lab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4M4 20h16"/><path d="M5 18c3-8 7-10 14-11"/></svg>Lab</a><a href="#/cards" data-t="cards"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Cards</a><a href="#/quiz" data-t="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Quiz</a></nav>
 <script>
-const SCENES={"cat": "<svg class=\"scene sc-cat\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<circle class=\"glow\" cx=\"491\" cy=\"280\" r=\"84\" fill=\"none\" stroke=\"#2F6FED\" stroke-width=\"4\" stroke-dasharray=\"6 8\"/>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<clipPath id=\"__U__L\"><rect x=\"-80\" y=\"-80\" width=\"80\" height=\"160\"/></clipPath>\n<clipPath id=\"__U__R\"><rect x=\"0\" y=\"-80\" width=\"80\" height=\"160\"/></clipPath>\n<g class=\"pl\"><use href=\"#sp-products\" x=\"-70.5\" y=\"-61\" width=\"141\" height=\"122\" clip-path=\"url(#__U__L)\"/></g>\n<g class=\"pr\"><use href=\"#sp-products\" x=\"-70.5\" y=\"-61\" width=\"141\" height=\"122\" clip-path=\"url(#__U__R)\"/></g></svg>", "comp": "<svg class=\"scene sc-comp\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"ci\"><use href=\"#sp-inhib-comp\" x=\"-68\" y=\"-61\" width=\"151\" height=\"122\"/></g>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<g class=\"no\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#E5484D\"/><path d=\"M-11 -11 L11 11 M11 -11 L-11 11\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>", "non": "<svg class=\"scene sc-non\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"ni\"><use href=\"#sp-inhib-non\" x=\"-50\" y=\"-44\" width=\"100\" height=\"88\"/></g>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<g class=\"no\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#E5484D\"/><path d=\"M-11 -11 L11 11 M11 -11 L-11 11\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>", "den": "<svg class=\"scene sc-den\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"dn\"><use href=\"#sp-denatured\" x=\"40\" y=\"13\" width=\"560\" height=\"535\"/></g>\n<g class=\"thermo\"><rect x=\"760\" y=\"90\" width=\"36\" height=\"340\" rx=\"18\" fill=\"#fff\" stroke=\"#14213D\" stroke-width=\"5\"/>\n <circle cx=\"778\" cy=\"470\" r=\"38\" fill=\"#D7263D\" stroke=\"#14213D\" stroke-width=\"5\"/>\n <rect class=\"merc\" x=\"769\" y=\"100\" width=\"18\" height=\"340\" rx=\"9\" fill=\"#D7263D\"/>\n <text class=\"c37\" x=\"830\" y=\"330\" font-size=\"28\" font-weight=\"700\">37 \u00b0C</text>\n <text class=\"c70\" x=\"830\" y=\"140\" font-size=\"28\" font-weight=\"700\">70 \u00b0C</text></g></svg>"};
+const SCENES={"cat": "<svg class=\"scene sc-cat\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<circle class=\"glow\" cx=\"491\" cy=\"280\" r=\"84\" fill=\"none\" stroke=\"#2F6FED\" stroke-width=\"4\" stroke-dasharray=\"6 8\"/>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<clipPath id=\"__U__L\"><rect x=\"-80\" y=\"-80\" width=\"80\" height=\"160\"/></clipPath>\n<clipPath id=\"__U__R\"><rect x=\"0\" y=\"-80\" width=\"80\" height=\"160\"/></clipPath>\n<g class=\"pl\"><use href=\"#sp-products\" x=\"-70.5\" y=\"-61\" width=\"141\" height=\"122\" clip-path=\"url(#__U__L)\"/></g>\n<g class=\"pr\"><use href=\"#sp-products\" x=\"-70.5\" y=\"-61\" width=\"141\" height=\"122\" clip-path=\"url(#__U__R)\"/></g></svg>", "comp": "<svg class=\"scene sc-comp\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"ci\"><use href=\"#sp-inhib-comp\" x=\"-68\" y=\"-61\" width=\"151\" height=\"122\"/></g>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<g class=\"no\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#E5484D\"/><path d=\"M-11 -11 L11 11 M11 -11 L-11 11\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>", "non": "<svg class=\"scene sc-non\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"ni\"><use href=\"#sp-inhib-non\" x=\"-50\" y=\"-44\" width=\"100\" height=\"88\"/></g>\n<g class=\"s\"><use href=\"#sp-substrate\" x=\"-70.0\" y=\"-61.0\" width=\"140\" height=\"122\"/></g>\n<g class=\"no\"><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"#E5484D\"/><path d=\"M-11 -11 L11 11 M11 -11 L-11 11\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>", "den": "<svg class=\"scene sc-den\" viewBox=\"0 0 900 560\" role=\"img\" aria-label=\"__L__\"><g class=\"enz\"><use href=\"#sp-enzyme\" x=\"40\" y=\"13\" width=\"560\" height=\"534\"/></g>\n<g class=\"dn\"><use href=\"#sp-denatured\" x=\"40\" y=\"13\" width=\"560\" height=\"535\"/></g>\n<g class=\"thermo\"><rect x=\"760\" y=\"90\" width=\"36\" height=\"340\" rx=\"18\" fill=\"#fff\" stroke=\"#1E3A5F\" stroke-width=\"5\"/>\n <circle cx=\"778\" cy=\"470\" r=\"38\" fill=\"#D7263D\" stroke=\"#1E3A5F\" stroke-width=\"5\"/>\n <rect class=\"merc\" x=\"769\" y=\"100\" width=\"18\" height=\"340\" rx=\"9\" fill=\"#D7263D\"/>\n <text class=\"c37\" x=\"830\" y=\"330\" font-size=\"28\" font-weight=\"700\">37 \u00b0C</text>\n <text class=\"c70\" x=\"830\" y=\"140\" font-size=\"28\" font-weight=\"700\">70 \u00b0C</text></g></svg>"};
 function scene(k,u,l){return SCENES[k].split("__U__").join(u).replace("__L__",l)}
 
 /* ===== Learning content (data only) ===== */
@@ -677,8 +678,8 @@ function navHTML(){const s=Store.s;let h='<a href="#/home" data-r="home"><span c
  MODULES.forEach(m=>{const st=s.done[m.id]?'d':s.visited[m.id]?'v':'';h+=`<a href="#/${m.id}" data-r="${m.id}" style="--mc:${MC[m.id]}"><span class="no">${m.n}</span>${m.title}<span class="st ${st}" aria-label="${st==='d'?'Completed':st==='v'?'Started':'Not started'}"></span></a>`});
  h+='<div class="g">Practise and test</div><a href="#/lab" data-r="lab"><span class="no">07</span>Kinetics Lab</a><a href="#/cards" data-r="cards"><span class="no">08</span>Flashcards</a><a href="#/quiz" data-r="quiz"><span class="no">09</span>Quiz</a><div class="g">About</div><a href="#/refs" data-r="refs"><span class="no">i</span>Sources &amp; Credits</a>';
  return h}
-function ring(p,size=44){const r=size/2-4,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#E9E4D6" stroke-width="4"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#0B6B66" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" font-size="11" font-weight="700" fill="#14213D" font-family="JetBrains Mono,monospace">${p}%</text></svg>`}
-function sideHTML(){const o=overall();return `<a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8FD3CC" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#8FD3CC" stroke="none"/></svg></span><span><span>MLS-201 · KAU</span><b>Enzymes</b></span></a>
+function ring(p,size=44){const r=size/2-4,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#E9E4D6" stroke-width="4"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#1F7A5C" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A5F" font-family="JetBrains Mono,monospace">${p}%</text></svg>`}
+function sideHTML(){const o=overall();return `<a class="brand" href="#/home"><span class="lg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7FDCB4" stroke-width="2"><circle cx="11" cy="12" r="7"/><path d="M15 9.5 18 12l-3 2.5" fill="#7FDCB4" stroke="none"/></svg></span><span><span>MLS-201 · KAU</span><b>Enzymes</b></span></a>
  <div class="prog">${ring(o.pct)}<div><b>Learning progress</b><span>${o.m} of 6 modules complete</span></div></div>
  <nav class="nav" aria-label="Learning navigation">${navHTML()}</nav>
  <div class="who">Prepared by <b>Abdollh Salem Alsaedi</b><br>Course assignment · MLS-201 Biochemistry<br><b>ID 2639094</b> · <b>King Abdulaziz University</b></div>`}
@@ -747,28 +748,28 @@ function mmChart(svg,o){/* o:{K0,V0,Ka,Va,S,mode,smax,showBase} */
   const xmin=-1.15*Math.max(1/o.Ka,1/o.K0),xmax=1/(sx/20);const f=(k,v,x)=>k/v*x+1/v;
   const ymax=nice(Math.max(f(o.Ka,o.Va,xmax),f(o.K0,o.V0,xmax))*1.1);
   const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-R),Y=y=>H-B-y/ymax*(H-B-T);
-  g+=`<line x1="${X(0)}" y1="${T}" x2="${X(0)}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/>`;
-  for(let i=0;i<=4;i++){const y=ymax*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#ECE7DA"/><text x="${X(0)-6}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#646F84">${+y.toPrecision(3)}</text>`}
+  g+=`<line x1="${X(0)}" y1="${T}" x2="${X(0)}" y2="${H-B}" stroke="#1E3A5F" stroke-width="1.6"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#1E3A5F" stroke-width="1.6"/>`;
+  for(let i=0;i<=4;i++){const y=ymax*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#E3EEE8"/><text x="${X(0)-6}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#5B6E88">${+y.toPrecision(3)}</text>`}
   const line=(k,v,c,d)=>{const x1=-1/k,x2=xmax;return `<line x1="${X(x1)}" y1="${Y(0)}" x2="${X(x2)}" y2="${Y(f(k,v,x2))}" stroke="${c}" stroke-width="${d?2.5:3.5}" ${d?'stroke-dasharray="7 6"':''}/>`};
   if(o.showBase)g+=line(o.K0,o.V0,'#8A93A6',1);
-  g+=line(o.Ka,o.Va,'#0B6B66',0);
+  g+=line(o.Ka,o.Va,'#1F7A5C',0);
   g+=`<circle cx="${X(-1/o.Ka)}" cy="${Y(0)}" r="5" fill="#B4560C"/><text x="${X(-1/o.Ka)}" y="${Y(0)+20}" font-size="12" font-weight="600" text-anchor="middle" fill="#B4560C">−1/K<tspan font-size="9" dy="3">m</tspan></text>`;
-  g+=`<circle cx="${X(0)}" cy="${Y(1/o.Va)}" r="5" fill="#0B6B66"/><text x="${X(0)+8}" y="${Y(1/o.Va)-8}" font-size="12" font-weight="600" fill="#0B6B66">1/V<tspan font-size="9" dy="3">max</tspan></text>`;
-  g+=`<text x="${(W+L)/2}" y="${H-12}" font-size="13" text-anchor="middle" fill="#14213D">1/[S]</text><text x="16" y="${(H-B+T)/2}" font-size="13" text-anchor="middle" fill="#14213D" transform="rotate(-90 16 ${(H-B+T)/2})">1/v</text>`;
+  g+=`<circle cx="${X(0)}" cy="${Y(1/o.Va)}" r="5" fill="#1F7A5C"/><text x="${X(0)+8}" y="${Y(1/o.Va)-8}" font-size="12" font-weight="600" fill="#1F7A5C">1/V<tspan font-size="9" dy="3">max</tspan></text>`;
+  g+=`<text x="${(W+L)/2}" y="${H-12}" font-size="13" text-anchor="middle" fill="#1E3A5F">1/[S]</text><text x="16" y="${(H-B+T)/2}" font-size="13" text-anchor="middle" fill="#1E3A5F" transform="rotate(-90 16 ${(H-B+T)/2})">1/v</text>`;
   svg.innerHTML=g;return}
  const ymax=nice(Math.max(o.V0,o.Va)*1.12);const X=s=>L+s/sx*(W-L-R),Y=v=>H-B-v/ymax*(H-B-T);
- for(let i=0;i<=5;i++){const y=ymax*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#ECE7DA"/><text x="${L-8}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#646F84">${+y.toPrecision(3)}</text>`}
- for(let i=0;i<=5;i++){const s=sx*i/5;g+=`<text x="${X(s)}" y="${H-B+18}" font-size="11" text-anchor="middle" fill="#646F84">${s}</text>`}
- g+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#14213D" stroke-width="1.6"/>`;
+ for(let i=0;i<=5;i++){const y=ymax*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#E3EEE8"/><text x="${L-8}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#5B6E88">${+y.toPrecision(3)}</text>`}
+ for(let i=0;i<=5;i++){const s=sx*i/5;g+=`<text x="${X(s)}" y="${H-B+18}" font-size="11" text-anchor="middle" fill="#5B6E88">${s}</text>`}
+ g+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#1E3A5F" stroke-width="1.6"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#1E3A5F" stroke-width="1.6"/>`;
  const pts=(V,K)=>{let a=[];for(let i=0;i<=120;i++){const s=sx*i/120;a.push(X(s).toFixed(1)+','+Y(V*s/(K+s)).toFixed(1))}return a.join(' ')};
- g+=`<line x1="${L}" x2="${W-R}" y1="${Y(o.Va)}" y2="${Y(o.Va)}" stroke="#0B6B66" stroke-width="1.4" stroke-dasharray="5 5"/><text x="${W-R-4}" y="${Y(o.Va)-7}" font-size="12" font-weight="600" text-anchor="end" fill="#0B6B66">V<tspan font-size="9" dy="3">max</tspan><tspan dy="-3"> = ${+o.Va.toFixed(1)}</tspan></text>`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${Y(o.Va)}" y2="${Y(o.Va)}" stroke="#1F7A5C" stroke-width="1.4" stroke-dasharray="5 5"/><text x="${W-R-4}" y="${Y(o.Va)-7}" font-size="12" font-weight="600" text-anchor="end" fill="#1F7A5C">V<tspan font-size="9" dy="3">max</tspan><tspan dy="-3"> = ${+o.Va.toFixed(1)}</tspan></text>`;
  g+=`<line x1="${L}" x2="${X(Math.min(o.Ka,sx))}" y1="${Y(o.Va/2)}" y2="${Y(o.Va/2)}" stroke="#B4560C" stroke-width="1.4" stroke-dasharray="4 4"/><text x="${L+6}" y="${Y(o.Va/2)-6}" font-size="11.5" font-weight="600" fill="#B4560C">½V<tspan font-size="8.5" dy="3">max</tspan></text>`;
  if(o.Ka<=sx)g+=`<line x1="${X(o.Ka)}" x2="${X(o.Ka)}" y1="${Y(o.Va/2)}" y2="${H-B}" stroke="#B4560C" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="${X(o.Ka)}" cy="${Y(o.Va/2)}" r="5.5" fill="#B4560C"/><text x="${X(o.Ka)}" y="${H-B+34}" font-size="12" font-weight="700" text-anchor="middle" fill="#B4560C">K<tspan font-size="9" dy="3">m</tspan><tspan dy="-3"> = ${+o.Ka.toFixed(1)}</tspan></text>`;
  else g+=`<text x="${W-R-4}" y="${H-B-8}" font-size="11.5" text-anchor="end" fill="#B4560C">K<tspan font-size="8.5" dy="3">m</tspan><tspan dy="-3"> = ${+o.Ka.toFixed(1)} (off scale →)</tspan></text>`;
  if(o.showBase)g+=`<polyline points="${pts(o.V0,o.K0)}" fill="none" stroke="#8A93A6" stroke-width="2.2" stroke-dasharray="7 6"/>`;
- g+=`<polyline points="${pts(o.Va,o.Ka)}" fill="none" stroke="#0B6B66" stroke-width="3.5" stroke-linecap="round"/>`;
- if(o.S!=null){const v=o.Va*o.S/(o.Ka+o.S);g+=`<line x1="${X(o.S)}" x2="${X(o.S)}" y1="${Y(v)}" y2="${H-B}" stroke="#14213D" stroke-width="1" stroke-dasharray="2 4"/><circle cx="${X(o.S)}" cy="${Y(v)}" r="7" fill="#fff" stroke="#14213D" stroke-width="2.5"/>`}
- g+=`<text x="${(W+L)/2}" y="${H-8}" font-size="13" text-anchor="middle" fill="#14213D">Substrate concentration [S] (mM)</text><text x="16" y="${(H-B+T)/2}" font-size="13" text-anchor="middle" fill="#14213D" transform="rotate(-90 16 ${(H-B+T)/2})">Initial velocity v (µmol/min)</text>`;
+ g+=`<polyline points="${pts(o.Va,o.Ka)}" fill="none" stroke="#1F7A5C" stroke-width="3.5" stroke-linecap="round"/>`;
+ if(o.S!=null){const v=o.Va*o.S/(o.Ka+o.S);g+=`<line x1="${X(o.S)}" x2="${X(o.S)}" y1="${Y(v)}" y2="${H-B}" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="2 4"/><circle cx="${X(o.S)}" cy="${Y(v)}" r="7" fill="#fff" stroke="#1E3A5F" stroke-width="2.5"/>`}
+ g+=`<text x="${(W+L)/2}" y="${H-8}" font-size="13" text-anchor="middle" fill="#1E3A5F">Substrate concentration [S] (mM)</text><text x="16" y="${(H-B+T)/2}" font-size="13" text-anchor="middle" fill="#1E3A5F" transform="rotate(-90 16 ${(H-B+T)/2})">Initial velocity v (µmol/min)</text>`;
  svg.innerHTML=g}
 function interpret(p,k){const t=p.type,parts=[];
  if(t==='none')parts.push(`<b>No inhibitor.</b> The curve is a rectangular hyperbola: v rises steeply at low [S] and levels off toward V<sub>max</sub> as the active sites become saturated.`);
@@ -809,7 +810,7 @@ function pocketPath(t,rigid){const cx=130,cy=120,R=86;const k=rigid?1:t,L=(a,b)=
  const i1=[L(178,191),L(80,94)],ap=[L(164,176),120],i3=[L(178,191),L(160,146)];const f=p=>p.map(v=>v.toFixed(1)).join(' ');
  return `M${f(top)} L${f(i1)} L${f(ap)} L${f(i3)} L${f(bot)} A${R} ${R} 0 1 1 ${f(top)} Z`}
 const hexPts=(x,y,r)=>[0,60,120,180,240,300].map(a=>[x+r*Math.cos(a*Math.PI/180),y+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1)).join(',')).join(' ');
-function fitHTML(){const panel=(id,title,cap)=>`<figure class="fig"><svg viewBox="0 0 300 240" id="${id}" role="img" aria-label="${title} animation"><path class="enz" fill="#0B6B66" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><polygon class="sub" fill="#F0A15E" stroke="#14213D" stroke-width="3"/><text x="150" y="228" text-anchor="middle" font-size="14" font-weight="600" fill="#14213D">${title}</text></svg><figcaption>${cap}</figcaption></figure>`;
+function fitHTML(){const panel=(id,title,cap)=>`<figure class="fig"><svg viewBox="0 0 300 240" id="${id}" role="img" aria-label="${title} animation"><path class="enz" fill="#1F7A5C" stroke="#1E3A5F" stroke-width="3" stroke-linejoin="round"/><polygon class="sub" fill="#F0A15E" stroke="#1E3A5F" stroke-width="3"/><text x="150" y="228" text-anchor="middle" font-size="14" font-weight="600" fill="#1E3A5F">${title}</text></svg><figcaption>${cap}</figcaption></figure>`;
  return `<div class="grid2">${panel('lk','Lock-and-key','<b>Rigid model.</b> The active site already has the exact shape of the substrate.')}${panel('if','Induced fit','<b>Flexible model.</b> The open site closes around the substrate as it binds, positioning the catalytic groups.')}</div><div class="row" style="margin-top:10px"><button class="btn o s" id="fitbtn">Pause</button></div>`}
 function initFit(){let run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),raf,off=0;
  const draw=(now)=>{const T=((now-t0)/4200)%1;const ph=T<.45?T/.45:T<.75?1:1-(T-.75)/.25;/* substrate approach 0..1 */
@@ -825,7 +826,7 @@ const actT=T=>T<=38?Math.exp((T-38)/12):Math.max(0,1-Math.pow((T-38)/18,2));
 const PH={pepsin:{n:'Pepsin (stomach)',o:2,w:1.3},amylase:{n:'Salivary amylase (mouth)',o:6.8,w:1.4},trypsin:{n:'Trypsin (small intestine)',o:8,w:1.4}};
 function curveSVG(fn,xmin,xmax,xl,ticks,cur,col){const W=420,H=200,L=40,R=12,T=14,B=38;const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-R),Y=y=>H-B-y*(H-B-T);
  let p=[];for(let i=0;i<=100;i++){const x=xmin+(xmax-xmin)*i/100;p.push(X(x).toFixed(1)+','+Y(fn(x)).toFixed(1))}
- return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Activity versus ${xl}"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#14213D" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#14213D" stroke-width="1.5"/>${ticks.map(t=>`<text x="${X(t)}" y="${H-B+15}" font-size="11" text-anchor="middle" fill="#646F84">${t}</text>`).join('')}<text x="${(W+L)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="#14213D">${xl}</text><text x="14" y="${(H-B+T)/2}" font-size="12" text-anchor="middle" fill="#14213D" transform="rotate(-90 14 ${(H-B+T)/2})">Activity</text><polyline points="${p.join(' ')}" fill="none" stroke="${col||'#0B6B66'}" stroke-width="3"/><line x1="${X(cur)}" x2="${X(cur)}" y1="${T}" y2="${H-B}" stroke="#B4560C" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${X(cur)}" cy="${Y(fn(cur))}" r="6.5" fill="#B4560C" stroke="#fff" stroke-width="2"/></svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Activity versus ${xl}"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#1E3A5F" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#1E3A5F" stroke-width="1.5"/>${ticks.map(t=>`<text x="${X(t)}" y="${H-B+15}" font-size="11" text-anchor="middle" fill="#5B6E88">${t}</text>`).join('')}<text x="${(W+L)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="#1E3A5F">${xl}</text><text x="14" y="${(H-B+T)/2}" font-size="12" text-anchor="middle" fill="#1E3A5F" transform="rotate(-90 14 ${(H-B+T)/2})">Activity</text><polyline points="${p.join(' ')}" fill="none" stroke="${col||'#1F7A5C'}" stroke-width="3"/><line x1="${X(cur)}" x2="${X(cur)}" y1="${T}" y2="${H-B}" stroke="#B4560C" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${X(cur)}" cy="${Y(fn(cur))}" r="6.5" fill="#B4560C" stroke="#fff" stroke-width="2"/></svg>`}
 function tempHTML(){return `<div class="card sim"><div><svg viewBox="0 0 560 540" id="tsv" role="img" aria-label="Enzyme structure at the selected temperature" style="width:100%;max-height:300px;display:block"><g id="tenz"><use href="#sp-enzyme" x="0" y="0" width="560" height="534"/></g><g id="tden" opacity="0"><use href="#sp-denatured" x="0" y="0" width="560" height="535"/></g></svg></div>
  <div class="ctl"><label for="temp"><span>Temperature <output id="tv">37 °C</output></span><input type="range" id="temp" min="0" max="80" value="37"></label><div id="tcurve"></div><div><span class="status" id="tst"></span></div><p id="ttx" style="margin:0;font-size:14.5px"></p></div></div>`}
 function initTemp(){const u=()=>{const T=+$('#temp').value,a=actT(T),den=clamp((T-44)/14,0,1);$('#tv').textContent=T+' °C';
@@ -833,38 +834,38 @@ function initTemp(){const u=()=>{const T=+$('#temp').value,a=actT(T),den=clamp((
  const [cls,t,x]=T<30?['w','Below optimum','Molecules move more slowly, so fewer collisions reach the activation energy. Activity is low but the enzyme is not damaged.']:T<=41?['','Near optimum (≈ 35–40 °C)','Maximal activity for most human enzymes: frequent collisions and an intact active site.']:T<56?['w','Denaturation starting','Heat breaks the weak bonds that hold the 3-D structure. The active site distorts and activity falls quickly.']:['b','Denatured','The enzyme has unfolded. Without its active site it has lost its activity, and for most enzymes this is irreversible.'];
  const s=$('#tst');s.className='status '+cls;s.textContent=t+' · activity '+Math.round(a*100)+'%';$('#ttx').textContent=x};
  $('#temp').oninput=u;u()}
-function phHTML(){return `<div class="card sim"><div><svg viewBox="0 0 360 230" id="phsv" role="img" aria-label="Ionisable groups in the active site at the selected pH" style="width:100%;display:block;background:#F5F8FB;border-radius:12px"></svg><p style="font-size:12.5px;color:var(--mut);margin:8px 2px 0">Simplified: two groups in the active site gain or lose protons as the pH changes. Very acidic or alkaline pH can denature the enzyme.</p></div>
+function phHTML(){return `<div class="card sim"><div><svg viewBox="0 0 360 230" id="phsv" role="img" aria-label="Ionisable groups in the active site at the selected pH" style="width:100%;display:block;background:#F4F8F6;border-radius:12px"></svg><p style="font-size:12.5px;color:var(--mut);margin:8px 2px 0">Simplified: two groups in the active site gain or lose protons as the pH changes. Very acidic or alkaline pH can denature the enzyme.</p></div>
  <div class="ctl"><label for="phe">Enzyme<select id="phe">${Object.entries(PH).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label><label for="ph"><span>pH <output id="phv">2.0</output></span><input type="range" id="ph" min="0" max="14" step="0.1" value="2"></label><div id="phc"></div><div><span class="status" id="phst"></span></div></div></div>`}
 function initPH(){const u=()=>{const e=PH[$('#phe').value],ph=+$('#ph').value,fn=x=>Math.exp(-Math.pow((x-e.o)/e.w,2)),a=fn(ph);$('#phv').textContent=ph.toFixed(1);
  $('#phc').innerHTML=curveSVG(fn,0,14,'pH',[0,2,4,6,8,10,12,14],ph);
  const cooh=ph<4?'–COOH':'–COO⁻',nh=ph<9?'–NH₃⁺':'–NH₂',dist=clamp(Math.abs(ph-e.o)/6,0,1);
  $('#phsv').innerHTML=`<g transform="translate(150 118) rotate(${(dist*14).toFixed(1)}) skewX(${(dist*-10).toFixed(1)}) translate(-150 -118)"><use href="#sp-enzyme" x="40" y="20" width="200" height="191"/></g>
-  <g font-family="JetBrains Mono,monospace" font-size="15" font-weight="600"><rect x="232" y="58" width="112" height="34" rx="8" fill="#fff" stroke="${ph<4?'#8A93A6':'#B3261E'}" stroke-width="2"/><text x="288" y="81" text-anchor="middle" fill="${ph<4?'#4A5A7A':'#B3261E'}">${cooh}</text>
-  <rect x="232" y="140" width="112" height="34" rx="8" fill="#fff" stroke="${ph<9?'#0B6B66':'#8A93A6'}" stroke-width="2"/><text x="288" y="163" text-anchor="middle" fill="${ph<9?'#0B6B66':'#4A5A7A'}">${nh}</text></g>
-  <path d="M232 75 L196 104 M232 157 L196 132" stroke="#14213D" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  <g font-family="JetBrains Mono,monospace" font-size="15" font-weight="600"><rect x="232" y="58" width="112" height="34" rx="8" fill="#fff" stroke="${ph<4?'#8A93A6':'#B3261E'}" stroke-width="2"/><text x="288" y="81" text-anchor="middle" fill="${ph<4?'#566D8F':'#B3261E'}">${cooh}</text>
+  <rect x="232" y="140" width="112" height="34" rx="8" fill="#fff" stroke="${ph<9?'#1F7A5C':'#8A93A6'}" stroke-width="2"/><text x="288" y="163" text-anchor="middle" fill="${ph<9?'#1F7A5C':'#566D8F'}">${nh}</text></g>
+  <path d="M232 75 L196 104 M232 157 L196 132" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="3 3"/>`;
  const s=$('#phst');const st=a>.7?['','Near the optimum (pH '+e.o+')']:a>.2?['w','Charges in the active site are changing']:['b','Wrong pH · little activity'+((ph<1.2||ph>12.8)?' · risk of denaturation':'')];s.className='status '+st[0];s.textContent=st[1]+' · activity '+Math.round(a*100)+'%'};
  $('#ph').oninput=u;$('#phe').onchange=()=>{$('#ph').value=PH[$('#phe').value].o;u()};u()}
 
 /* ===== Energy diagram ===== */
 const ENERGY=`<svg viewBox="0 0 640 360" class="chart" role="img" aria-label="Reaction coordinate diagram with and without enzyme, showing transition states and activation energies">
-<line x1="60" y1="320" x2="620" y2="320" stroke="#14213D" stroke-width="1.6"/><line x1="60" y1="20" x2="60" y2="320" stroke="#14213D" stroke-width="1.6"/>
+<line x1="60" y1="320" x2="620" y2="320" stroke="#1E3A5F" stroke-width="1.6"/><line x1="60" y1="20" x2="60" y2="320" stroke="#1E3A5F" stroke-width="1.6"/>
 <path d="M60 230 C150 230 200 50 320 50 C440 50 470 270 610 270" fill="none" stroke="#B4560C" stroke-width="3.5"/>
-<path d="M60 230 C150 230 200 150 320 150 C440 150 470 270 610 270" fill="none" stroke="#0B6B66" stroke-width="3.5"/>
+<path d="M60 230 C150 230 200 150 320 150 C440 150 470 270 610 270" fill="none" stroke="#1F7A5C" stroke-width="3.5"/>
 <line x1="110" y1="230" x2="320" y2="230" stroke="#8A93A6" stroke-dasharray="4 4"/>
 <line x1="290" y1="230" x2="290" y2="56" stroke="#B4560C" stroke-width="1.6"/><path d="M285 64 290 54 295 64" fill="#B4560C"/><text x="248" y="120" font-size="13" font-weight="600" fill="#B4560C" text-anchor="end">ΔG‡ uncatalysed</text>
-<line x1="350" y1="230" x2="350" y2="156" stroke="#0B6B66" stroke-width="1.6"/><path d="M345 164 350 154 355 164" fill="#0B6B66"/><text x="358" y="200" font-size="13" font-weight="600" fill="#0B6B66">ΔG‡ catalysed</text>
-<line x1="560" y1="230" x2="620" y2="230" stroke="#8A93A6" stroke-dasharray="4 4"/><line x1="595" y1="232" x2="595" y2="266" stroke="#14213D" stroke-width="1.4"/><path d="M590 258 595 268 600 258" fill="#14213D"/><text x="586" y="252" font-size="13" font-weight="600" fill="#14213D" text-anchor="end">ΔG (unchanged)</text>
-<text x="320" y="40" font-size="13" text-anchor="middle" fill="#B4560C">Transition state ‡</text><text x="320" y="140" font-size="13" text-anchor="middle" fill="#0B6B66">Transition state ‡ (held tightly)</text>
-<text x="72" y="222" font-size="13" fill="#14213D">S</text><text x="600" y="290" font-size="13" fill="#14213D">P</text>
-<text x="340" y="345" font-size="13" text-anchor="middle" fill="#14213D">Reaction progress →</text><text x="22" y="170" font-size="13" text-anchor="middle" fill="#14213D" transform="rotate(-90 22 170)">Free energy (G)</text></svg>`;
+<line x1="350" y1="230" x2="350" y2="156" stroke="#1F7A5C" stroke-width="1.6"/><path d="M345 164 350 154 355 164" fill="#1F7A5C"/><text x="358" y="200" font-size="13" font-weight="600" fill="#1F7A5C">ΔG‡ catalysed</text>
+<line x1="560" y1="230" x2="620" y2="230" stroke="#8A93A6" stroke-dasharray="4 4"/><line x1="595" y1="232" x2="595" y2="266" stroke="#1E3A5F" stroke-width="1.4"/><path d="M590 258 595 268 600 258" fill="#1E3A5F"/><text x="586" y="252" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="end">ΔG (unchanged)</text>
+<text x="320" y="40" font-size="13" text-anchor="middle" fill="#B4560C">Transition state ‡</text><text x="320" y="140" font-size="13" text-anchor="middle" fill="#1F7A5C">Transition state ‡ (held tightly)</text>
+<text x="72" y="222" font-size="13" fill="#1E3A5F">S</text><text x="600" y="290" font-size="13" fill="#1E3A5F">P</text>
+<text x="340" y="345" font-size="13" text-anchor="middle" fill="#1E3A5F">Reaction progress →</text><text x="22" y="170" font-size="13" text-anchor="middle" fill="#1E3A5F" transform="rotate(-90 22 170)">Free energy (G)</text></svg>`;
 
 /* ===== Class illustrations ===== */
 function classIll(i){
- const N='#14213D',T='#0B6B66',S='#4A5A7A',O='#E2873B',Y='#E8C27E';
+ const N='#1E3A5F',T='#1F7A5C',S='#566D8F',O='#E2873B',Y='#E8C27E';
  const mol=(x,y,c,l,r=26)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${N}" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${l}</text>`;
  const box=(x,y,c,l,w=44)=>`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="44" rx="8" fill="${c}" stroke="${N}" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${N}">${l}</text>`;
  const tag=(x,y,l,c=O)=>`<g><rect x="${x-17}" y="${y-13}" width="34" height="26" rx="13" fill="${c}" stroke="${N}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${N}">${l}</text></g>`;
- const arr=(e)=>`<line x1="168" y1="95" x2="212" y2="95" stroke="${N}" stroke-width="2.5"/><path d="M208 88 220 95 208 102" fill="${N}"/><text x="194" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="${T}">${e}</text><text x="194" y="122" text-anchor="middle" font-size="10.5" fill="#646F84">enzyme</text>`;
+ const arr=(e)=>`<line x1="168" y1="95" x2="212" y2="95" stroke="${N}" stroke-width="2.5"/><path d="M208 88 220 95 208 102" fill="${N}"/><text x="194" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="${T}">${e}</text><text x="194" y="122" text-anchor="middle" font-size="10.5" fill="#5B6E88">enzyme</text>`;
  const cap=(s)=>`<text x="195" y="178" text-anchor="middle" font-size="14" font-weight="600" fill="${N}">${s}</text>`;
  const d=[
   mol(52,95,T,'A')+tag(52,58,'2H')+mol(118,95,S,'B')+arr('LDH')+mol(262,95,T,'A')+mol(328,95,S,'B')+tag(328,58,'2H')+cap('Electrons (as H) move from A to B'),
@@ -872,34 +873,34 @@ function classIll(i){
   box(58,95,O,'A',48)+box(108,95,Y,'B',48)+`<path d="M83 40 c-7 10-7 16 0 18 c7-2 7-8 0-18z" fill="#9CC9E8" stroke="${N}" stroke-width="2"/><text x="83" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#2B6A9A">H₂O</text>`+arr('Lipase')+box(262,95,O,'A–OH',62)+box(336,95,Y,'H–B',56)+cap('Water breaks the bond'),
   box(58,95,O,'A',48)+box(108,95,Y,'B',48)+arr('Aldolase')+box(262,95,O,'A',48)+box(330,95,Y,'B',48)+`<text x="296" y="62" text-anchor="middle" font-size="12" fill="#B3261E" font-weight="700">no H₂O</text>`+cap('Bond broken without water'),
   `<path d="M38 70h66v52h-26v-26h-40z" fill="${O}" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`+arr('Isomerase')+`<path d="M250 70h66v26h-40v26h-26z" fill="${O}" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`+`<text x="72" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="${N}">A</text><text x="282" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="${N}">A′</text>`+cap('Same atoms, new arrangement'),
-  box(52,95,O,'A',44)+box(118,95,Y,'B',44)+tag(85,52,'ATP','#8FD3CC')+arr('Carboxylase')+box(268,95,O,'A',44)+box(312,95,Y,'B',44)+`<text x="290" y="56" text-anchor="middle" font-size="12" fill="#646F84">ADP + Pᵢ</text>`+cap('Two molecules joined, using ATP'),
+  box(52,95,O,'A',44)+box(118,95,Y,'B',44)+tag(85,52,'ATP','#7FDCB4')+arr('Carboxylase')+box(268,95,O,'A',44)+box(312,95,Y,'B',44)+`<text x="290" y="56" text-anchor="middle" font-size="12" fill="#5B6E88">ADP + Pᵢ</text>`+cap('Two molecules joined, using ATP'),
  ];return `<svg viewBox="0 0 390 190" width="100%" role="img" aria-label="Schematic of the ${CLASSES[i].name} reaction type">${d[i]}</svg>`}
 
 /* ===== Feedback pathway sim ===== */
 function fbHTML(){const nodes=[['A',60],['B',220],['C',380],['D',540]];return `<div class="card"><svg viewBox="0 0 620 230" role="img" aria-label="Metabolic pathway A to D with feedback inhibition of enzyme E1" style="width:100%;display:block">
  <path d="M540 150 C 520 215, 160 215, 140 140" fill="none" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="6 5" id="fbl"/><path d="M128 142h24" stroke="#B3261E" stroke-width="4" id="fbt"/>
  <text x="340" y="222" font-size="12.5" text-anchor="middle" fill="#B3261E" font-weight="600" id="fbx">D inhibits E1 (feedback)</text>
- ${[0,1,2].map(i=>`<line x1="${nodes[i][1]+30}" y1="80" x2="${nodes[i+1][1]-30}" y2="80" stroke="#C9C2AF" stroke-width="4"/><line class="flow" id="fl${i}" x1="${nodes[i][1]+30}" y1="80" x2="${nodes[i+1][1]-30}" y2="80" stroke="#0B6B66" stroke-width="4"/><path d="M${nodes[i+1][1]-36} 72 ${nodes[i+1][1]-26} 80 ${nodes[i+1][1]-36} 88" fill="#0B6B66"/><g id="en${i}"><rect x="${(nodes[i][1]+nodes[i+1][1])/2-24}" y="100" width="48" height="30" rx="8" fill="#14213D"/><text x="${(nodes[i][1]+nodes[i+1][1])/2}" y="120" font-size="13" text-anchor="middle" fill="#fff" font-weight="600">E${i+1}</text></g>`).join('')}
- ${nodes.map(([n,x])=>`<circle cx="${x}" cy="80" r="28" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="${x}" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#14213D">${n}</text>`).join('')}
- <rect x="574" y="20" width="16" height="100" rx="4" fill="#EFEBDF"/><rect id="dbar" x="574" y="120" width="16" height="0" rx="4" fill="#0B6B66"/><text x="582" y="14" font-size="11" text-anchor="middle" fill="#646F84">[D]</text></svg>
+ ${[0,1,2].map(i=>`<line x1="${nodes[i][1]+30}" y1="80" x2="${nodes[i+1][1]-30}" y2="80" stroke="#CBDDD3" stroke-width="4"/><line class="flow" id="fl${i}" x1="${nodes[i][1]+30}" y1="80" x2="${nodes[i+1][1]-30}" y2="80" stroke="#1F7A5C" stroke-width="4"/><path d="M${nodes[i+1][1]-36} 72 ${nodes[i+1][1]-26} 80 ${nodes[i+1][1]-36} 88" fill="#1F7A5C"/><g id="en${i}"><rect x="${(nodes[i][1]+nodes[i+1][1])/2-24}" y="100" width="48" height="30" rx="8" fill="#1E3A5F"/><text x="${(nodes[i][1]+nodes[i+1][1])/2}" y="120" font-size="13" text-anchor="middle" fill="#fff" font-weight="600">E${i+1}</text></g>`).join('')}
+ ${nodes.map(([n,x])=>`<circle cx="${x}" cy="80" r="28" fill="#fff" stroke="#1E3A5F" stroke-width="2.5"/><text x="${x}" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A5F">${n}</text>`).join('')}
+ <rect x="574" y="20" width="16" height="100" rx="4" fill="#EFEBDF"/><rect id="dbar" x="574" y="120" width="16" height="0" rx="4" fill="#1F7A5C"/><text x="582" y="14" font-size="11" text-anchor="middle" fill="#5B6E88">[D]</text></svg>
  <div class="row" style="margin-top:8px"><label class="chip" style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="fbon" checked> Feedback inhibition</label><label class="chip" style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="fbp"> E1 phosphorylated (inactive form in this model)</label><label style="display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600">Cell demand for D <select id="fbd" style="width:auto;min-height:36px"><option value="0.01">Low</option><option value="0.05" selected>Medium</option><option value="0.12">High</option></select></label></div>
  <p id="fbs" style="margin:10px 0 0;font-size:14.5px"></p></div>`}
 function initFb(){let D=.2,id;const step=()=>{const on=$('#fbon').checked,ph=$('#fbp').checked,dem=+$('#fbd').value;
  const e1=ph?0:(on?1/(1+Math.pow(D/.5,4)):1);const flux=.06*e1;D=clamp(D+flux-dem*D,0,1);
  [0,1,2].forEach(i=>{const l=$('#fl'+i);if(!l)return;l.style.opacity=(.15+.85*e1).toFixed(2);l.style.animationDuration=(e1>.05?(0.6/Math.max(e1,.15)).toFixed(2):'0')+'s';if(e1<.05)l.style.animationPlayState='paused';else l.style.animationPlayState='running'});
- $('#en0 rect').setAttribute('fill',e1<.3?'#8A93A6':'#14213D');$('#dbar').setAttribute('y',120-D*100);$('#dbar').setAttribute('height',D*100);
+ $('#en0 rect').setAttribute('fill',e1<.3?'#8A93A6':'#1E3A5F');$('#dbar').setAttribute('y',120-D*100);$('#dbar').setAttribute('height',D*100);
  ['#fbl','#fbt','#fbx'].forEach(s=>$(s).style.opacity=on?1:.15);
  $('#fbs').innerHTML=ph?'<b>E1 is switched off by covalent modification.</b> No flux through the pathway; D is used up by the cell.':on?(e1<.4?`<b>[D] is high, so D inhibits E1.</b> Flux slows and D is not over-produced (E1 activity ${Math.round(e1*100)}%).`:`<b>[D] is low.</b> E1 is active (${Math.round(e1*100)}%) and the pathway supplies D.`):`<b>Feedback is off.</b> E1 runs regardless of need, so D accumulates ([D] = ${Math.round(D*100)}%).`};
  step();id=setInterval(step,120);cleanups.push(()=>clearInterval(id))}
 
 /* ===== Zymogen ===== */
 const ZY=`<div class="card"><svg viewBox="95 8 380 204" class="zy" id="zy" role="img" aria-label="Trypsinogen activation: enteropeptidase cuts off a short peptide, exposing the active site" style="width:100%;display:block">
- <rect x="120" y="70" width="330" height="96" rx="44" fill="#0B6B66" stroke="#14213D" stroke-width="3"/>
- <path d="M300 70 l18 26 h36 l18 -26" fill="#F5F8FB" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/>
+ <rect x="120" y="70" width="330" height="96" rx="44" fill="#1F7A5C" stroke="#1E3A5F" stroke-width="3"/>
+ <path d="M300 70 l18 26 h36 l18 -26" fill="#F4F8F6" stroke="#1E3A5F" stroke-width="3" stroke-linejoin="round"/>
  <ellipse class="glow" cx="336" cy="82" rx="34" ry="14" fill="none" stroke="#F0A15E" stroke-width="4"/>
- <g class="pep">${[0,1,2,3,4,5].map(i=>`<circle cx="${304+i*12+(i>2?6:0)}" cy="${60-(i%2)*6}" r="9" fill="#B4560C" stroke="#14213D" stroke-width="2"/>`).join('')}<path d="M300 66 C 250 70, 200 60, 150 72" fill="none" stroke="#14213D" stroke-width="3"/></g>
- <g class="scis" transform="translate(292 18)"><circle cx="8" cy="8" r="6" fill="none" stroke="#14213D" stroke-width="2.5"/><circle cx="8" cy="26" r="6" fill="none" stroke="#14213D" stroke-width="2.5"/><path d="M13 11 30 26 M13 23 30 8" stroke="#14213D" stroke-width="2.5"/></g>
- <text id="zyl" x="285" y="200" text-anchor="middle" font-size="19" font-weight="700" fill="#14213D">Trypsinogen (inactive zymogen)</text></svg>
+ <g class="pep">${[0,1,2,3,4,5].map(i=>`<circle cx="${304+i*12+(i>2?6:0)}" cy="${60-(i%2)*6}" r="9" fill="#B4560C" stroke="#1E3A5F" stroke-width="2"/>`).join('')}<path d="M300 66 C 250 70, 200 60, 150 72" fill="none" stroke="#1E3A5F" stroke-width="3"/></g>
+ <g class="scis" transform="translate(292 18)"><circle cx="8" cy="8" r="6" fill="none" stroke="#1E3A5F" stroke-width="2.5"/><circle cx="8" cy="26" r="6" fill="none" stroke="#1E3A5F" stroke-width="2.5"/><path d="M13 11 30 26 M13 23 30 8" stroke="#1E3A5F" stroke-width="2.5"/></g>
+ <text id="zyl" x="285" y="200" text-anchor="middle" font-size="19" font-weight="700" fill="#1E3A5F">Trypsinogen (inactive zymogen)</text></svg>
  <div class="row"><button class="btn t s" id="zyb">Add enteropeptidase</button><button class="btn o s" id="zyr">Reset</button></div>
  <p style="margin:10px 0 0;font-size:14.5px" id="zyt">Trypsinogen stays in an inactive shape until a short N-terminal peptide is removed, so it cannot digest the pancreas that makes it.</p></div>`;
 function initZy(){let t1;const z=$('#zy');$('#zyb').onclick=()=>{if(z.classList.contains('cut'))return;z.classList.add('cutting');t1=setTimeout(()=>{z.classList.remove('cutting');z.classList.add('cut');$('#zyl').textContent='Trypsin (active enzyme)';$('#zyt').innerHTML='<b>Activated.</b> Enteropeptidase removed a hexapeptide; the change in shape exposes the active site. Trypsin then activates more trypsinogen and other pancreatic zymogens.'},600)};
@@ -978,7 +979,7 @@ VIEWS.lab={html:()=>`<header class="mhead"><div><div class="kick">Step 7 · Inte
 <section class="sec" style="margin-top:26px">${H('try','Step 1 · Choose an experiment','')}<div class="presets" role="group" aria-label="Preset experiments">${[['01','Normal kinetics'],['02','Increased Km'],['03','Increased Vmax'],['04','Competitive inhibition'],['05','Pure noncompetitive'],['06','Mixed inhibition']].map((x,i)=>`<button data-p="${i}" aria-pressed="false"><b>Experiment ${x[0]}</b>${sci(x[1])}</button>`).join('')}</div></section>
 <section class="sec" style="margin-top:28px">${H('check','Step 2 · Read the result','')}<div class="labgrid"><div>
  <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="Plot type"><button data-v="mm" aria-pressed="true">Michaelis–Menten</button><button data-v="lb" aria-pressed="false">Lineweaver–Burk (extension)</button></div>
- <div class="legend"><span><i style="border-color:#0B6B66"></i>Current</span><span><i style="border-color:#8A93A6;border-top-style:dashed"></i>Reference (no inhibitor)</span></div></div>
+ <div class="legend"><span><i style="border-color:#1F7A5C"></i>Current</span><span><i style="border-color:#8A93A6;border-top-style:dashed"></i>Reference (no inhibitor)</span></div></div>
  <svg class="chart" id="labc" role="img" aria-label="Kinetic plot"></svg>
  <div class="vals" style="margin-top:10px"><div><small>v at [S]</small><b id="o1"></b></div><div><small>Apparent K<sub>m</sub></small><b id="o2"></b></div><div><small>Apparent V<sub>max</sub></small><b id="o3"></b></div><div><small>½ V<sub>max</sub></small><b id="o4"></b></div></div></div>
  <div class="card ctl"><label for="lk"><span>K<sub>m</sub> (no inhibitor) <output id="lkv"></output></span><input type="range" id="lk" min="1" max="40" value="10"></label>
