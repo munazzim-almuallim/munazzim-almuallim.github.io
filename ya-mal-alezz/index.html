@@ -202,12 +202,12 @@ textarea{min-height:120px;resize:vertical}
 </style>
 <section id="thanks"><div class="w">
 <h2>رسالة شكر لجنودنا</h2><div class="u"></div>
-<p class="lead">اكتب رسالة قصيرة لجنودنا البواسل، وستظهر في لوحة الرسائل أدناه.</p>
+<p class="lead">اكتب رسالة قصيرة لجنودنا البواسل، وستصل رسالتك إلى معلمتك.</p>
 <form class="form card" id="msgForm">
 <label class="f">الاسم<input type="text" id="mName" maxlength="40" required></label>
 <label class="f">أنا<select id="mWho"><option value="طالب">طالب</option><option value="طالبة">طالبة</option></select></label>
 <label class="f">رسالتك<textarea id="mText" maxlength="500" required></textarea></label>
-<label class="chk"><input type="checkbox" id="mOk" required>أوافق على ظهور اسمي الأول ورسالتي، ولا أكتب أي بيانات تواصل.</label>
+<label class="chk"><input type="checkbox" id="mOk" required>أوافق على إرسال اسمي ورسالتي للمعلمة، ولا أكتب أي بيانات تواصل.</label>
 <button class="btn" type="submit">إرسال الرسالة</button>
 <p class="note" id="mState" style="margin:0"></p>
 </form>
@@ -306,7 +306,7 @@ const Q=[
 ['ماذا نفعل لنحافظ على نعمة الأمن؟',['نخالف الأنظمة','نحترم الأنظمة ونتعاون','نرمي النفايات في الشارع'],1]];
 let qi=0,score=0,locked=false;
 function drawQ(){
-  if(qi>=Q.length){$('#q').innerHTML=`<h3 style="text-align:center">أحسنت! نتيجتك ${score} من ${Q.length}</h3><p style="text-align:center;color:var(--mute)">${score>=6?'بطل/بطلة في حبّ الوطن!':'حاول مرة أخرى لتصل إلى العلامة الكاملة.'}</p><div class="row"><button class="btn" id="qAgain" type="button">أعد الاختبار</button><a class="btn g" href="#cert" style="text-decoration:none;display:inline-flex;align-items:center">خذ شهادتك</a></div>`;return}
+  if(qi>=Q.length){$('#q').innerHTML=`<h3 style="text-align:center">أحسنت! نتيجتك ${score} من ${Q.length}</h3><p style="text-align:center;color:var(--mute)">${score>=6?'بطل/بطلة في حبّ الوطن!':'حاول مرة أخرى لتصل إلى العلامة الكاملة.'}</p><form id="qSend" class="form" style="margin:0 0 16px"><label class="f">اكتب اسمك لترسل نتيجتك للمعلمة<input type="text" id="qName" maxlength="40" required></label><label class="f">أنا<select id="qWho"><option value="طالب">طالب</option><option value="طالبة">طالبة</option></select></label><button class="btn" type="submit">إرسال النتيجة</button><p class="note" id="qState" style="margin:0"></p></form><div class="row"><button class="btn g" id="qAgain" type="button">أعد الاختبار</button><a class="btn" href="#cert" style="text-decoration:none;display:inline-flex;align-items:center">خذ شهادتك</a></div>`;return}
   const [t,o]=Q[qi];locked=false;
   $('#q').innerHTML=`<div class="meta"><span>السؤال ${qi+1} من ${Q.length}</span><span>النقاط: ${score}</span></div><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><h3>${t}</h3><div class="opts">${o.map((x,i)=>`<button type="button" class="opt" data-i="${i}">${x}</button>`).join('')}</div><p class="fb" id="qfb"></p>`;
 }
@@ -359,33 +359,32 @@ $('#sentReset').onclick=newSent;
 $('#sentNext').onclick=()=>{si=(si+1)%S.length;newSent()};
 newSent();
 
-/* messages */
-const local=[];let db=null;
-function drawMsgs(list){
-  $('#msgs').innerHTML=list.length?list.map(m=>`<div class="card msg"><b>${esc(m.name)}</b><span class="tag">${esc(m.who)}</span><p>${esc(m.text)}</p></div>`).join(''):'<p class="note">لا توجد رسائل بعد. كن أول من يكتب رسالة شكر!</p>';
+/* messages + results -> teacher */
+const SB='https://wiwavartumqkouagjzhq.supabase.co',KEY='sb_publishable_5ma1glwoHN-yywSZ7TDqfA_a53VuIE7';
+async function send(row){
+  const r=await fetch(SB+'/rest/v1/yamal_responses',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+  if(!r.ok)throw new Error(r.status);
 }
-drawMsgs(local);
-(async()=>{
-  try{
-    db=await window.claude?.use?.('db');
-    if(!db)return;
-    db.collection('messages').orderBy('t','desc').limit(150).onSnapshot(s=>{
-      const rows=s.docs.map(d=>d.data()).filter(m=>m&&m.name&&m.text);
-      drawMsgs(rows.length?rows:local);
-    },()=>{});
-  }catch(e){db=null}
-})();
+const mine=[];
+function drawMsgs(){
+  $('#msgs').innerHTML=mine.length?'<p class="note">رسائلك المرسلة:</p>'+mine.map(m=>`<div class="card msg"><b>${esc(m.name)}</b><span class="tag">${esc(m.who)}</span><p>${esc(m.text)}</p></div>`).join(''):'';
+}
 $('#msgForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const m={name:$('#mName').value.trim().slice(0,40),who:$('#mWho').value,text:$('#mText').value.trim().slice(0,500),t:Date.now()};
+  const m={name:$('#mName').value.trim().slice(0,40),who:$('#mWho').value,kind:'message',text:$('#mText').value.trim().slice(0,500)};
   if(!m.name||!m.text)return;
-  const st=$('#mState');
-  if(db){
-    try{await db.doc('messages/m'+m.t+Math.random().toString(36).slice(2,7)).set(m);st.textContent='وصلت رسالتك، شكرًا لك!';e.target.reset();return}
-    catch(err){}
-  }
-  local.unshift(m);drawMsgs(local);e.target.reset();
-  st.textContent='ظهرت رسالتك هنا على جهازك فقط، لأن حفظ الرسائل المشتركة غير متاح في هذا العرض.';
+  const st=$('#mState'),btn=e.target.querySelector('button[type=submit]');
+  btn.disabled=true;st.textContent='جارٍ الإرسال...';
+  try{await send(m);mine.unshift(m);drawMsgs();e.target.reset();st.textContent='وصلت رسالتك للمعلمة، شكرًا لك!'}
+  catch(err){st.textContent='تعذّر الإرسال. تأكد من الإنترنت وحاول مرة أخرى.'}
+  btn.disabled=false;
+});
+$('#q').addEventListener('submit',async e=>{
+  if(e.target.id!='qSend')return;e.preventDefault();
+  const name=$('#qName').value.trim().slice(0,40);if(!name)return;
+  const st=$('#qState'),btn=e.target.querySelector('button');btn.disabled=true;st.textContent='جارٍ الإرسال...';
+  try{await send({name,who:$('#qWho').value,kind:'quiz',score:score,total:Q.length});st.textContent='وصلت نتيجتك للمعلمة!';e.target.querySelectorAll('input,select,button').forEach(x=>x.disabled=true)}
+  catch(err){st.textContent='تعذّر الإرسال. حاول مرة أخرى.';btn.disabled=false}
 });
 
 /* certificate */

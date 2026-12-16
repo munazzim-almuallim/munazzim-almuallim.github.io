@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة المعلمة · يا مال العز</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a15;--bg2:#0d2a22;--card:#113a2f;--line:#1f5a49;--ink:#eaf6f0;--mute:#a8c9bc;--acc:#3fdc6e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif}
+h1,h2{font-family:Alexandria,sans-serif;margin:0;line-height:1.2}
+.w{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--acc);color:#052012;border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+input,select{background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px;width:100%}
+:focus-visible{outline:3px solid #f3a53b;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.login{max-width:380px;margin:12vh auto;display:grid;gap:12px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:18px 0}
+.stats b{display:block;font-family:Alexandria;font-size:34px;color:var(--acc)}
+.stats span{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--line);background:var(--bg2);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#052012;border-color:var(--acc);font-weight:700}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1 1 220px}
+.list{display:grid;gap:10px}
+.item{display:grid;gap:4px}
+.item .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.item b{font-size:18px}
+.tag{font-size:13px;background:var(--acc);color:#052012;border-radius:999px;padding:1px 10px;font-weight:700;margin-inline-start:6px}
+.when{color:var(--mute);font-size:13px}
+.item p{margin:4px 0 0;white-space:pre-wrap}
+.score{font-family:Alexandria;font-size:22px;color:var(--acc)}
+.del{background:none;border:0;color:#f08b80;cursor:pointer;font-size:14px;min-height:36px}
+.note{color:var(--mute);font-size:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="w">
+<form class="card login" id="login">
+<h1>لوحة المعلمة</h1>
+<p class="note" style="margin:0">مبادرة «يا مال العز» · ردود الطلاب والطالبات</p>
+<input type="password" id="pin" inputmode="numeric" autocomplete="current-password" placeholder="الرقم السري" required>
+<button class="btn" type="submit">دخول</button>
+<p class="note" id="err" style="margin:0"></p>
+</form>
+
+<main id="dash" hidden>
+<header><h1>ردود الطلاب والطالبات</h1><div style="display:flex;gap:8px"><button class="btn g" id="refresh" type="button">تحديث</button><button class="btn g" id="copy" type="button">نسخ الكل</button></div></header>
+<div class="stats" id="stats"></div>
+<div class="tabs" id="tabs"><button class="on" data-k="message" type="button">رسائل الشكر</button><button data-k="quiz" type="button">نتائج الاختبار</button></div>
+<div class="tools"><input type="search" id="q" placeholder="ابحثي باسم الطالب أو الطالبة"><select id="who" style="flex:0 1 160px"><option value="">الكل</option><option>طالب</option><option>طالبة</option></select></div>
+<p class="note" id="state"></p>
+<div class="list" id="list"></div>
+</main>
+</div>
+<script>
+{
+const SB='https://wiwavartumqkouagjzhq.supabase.co',KEY='sb_publishable_5ma1glwoHN-yywSZ7TDqfA_a53VuIE7';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pin='',rows=[],kind='message';
+async function rpc(fn,body){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);return r.json();
+}
+const fmt=t=>new Date(t).toLocaleString('ar-SA',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+async function load(){
+  $('#state').textContent='جارٍ التحميل...';
+  try{rows=await rpc('yamal_list',{p_pin:pin});$('#state').textContent='';draw();return true}
+  catch(e){$('#state').textContent='تعذّر التحميل. حاولي مرة أخرى.';return false}
+}
+function draw(){
+  const msgs=rows.filter(r=>r.kind=='message'),qz=rows.filter(r=>r.kind=='quiz');
+  const avg=qz.length?(qz.reduce((a,r)=>a+r.score/r.total,0)/qz.length*100).toFixed(0)+'%':'—';
+  const names=new Set(rows.map(r=>r.name.trim()));
+  $('#stats').innerHTML=[[msgs.length,'رسالة شكر'],[qz.length,'نتيجة اختبار'],[avg,'متوسط الدرجات'],[names.size,'طالب وطالبة شاركوا']].map(s=>`<div class="card"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  const q=$('#q').value.trim(),w=$('#who').value;
+  const list=rows.filter(r=>r.kind==kind&&(!w||r.who==w)&&(!q||r.name.includes(q)));
+  $('#list').innerHTML=list.length?list.map(r=>`<div class="card item"><div class="top"><div><b>${esc(r.name)}</b><span class="tag">${esc(r.who)}</span></div>${r.kind=='quiz'?`<span class="score">${r.score} / ${r.total}</span>`:''}</div><div class="top"><span class="when">${fmt(r.created_at)}</span><button class="del" data-id="${r.id}" type="button">حذف</button></div>${r.kind=='message'?`<p>${esc(r.text)}</p>`:''}</div>`).join(''):'<p class="note">لا توجد ردود هنا بعد.</p>';
+}
+$('#login').addEventListener('submit',async e=>{
+  e.preventDefault();pin=$('#pin').value.trim();$('#err').textContent='جارٍ الدخول...';
+  try{rows=await rpc('yamal_list',{p_pin:pin})}catch(err){$('#err').textContent='الرقم السري غير صحيح.';return}
+  try{sessionStorage.setItem('yamal_pin',pin)}catch(x){}
+  $('#login').hidden=true;$('#dash').hidden=false;draw();
+});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));draw()});
+$('#q').addEventListener('input',draw);$('#who').addEventListener('change',draw);
+$('#refresh').addEventListener('click',load);
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('.del');if(!b)return;
+  if(b.dataset.c!='1'){b.dataset.c='1';b.textContent='اضغطي مرة ثانية للتأكيد';setTimeout(()=>{b.dataset.c='';b.textContent='حذف'},3000);return}
+  try{await rpc('yamal_delete',{p_pin:pin,p_id:+b.dataset.id});rows=rows.filter(r=>r.id!=+b.dataset.id);draw()}catch(err){$('#state').textContent='تعذّر الحذف.'}
+});
+$('#copy').addEventListener('click',async()=>{
+  const t=rows.map(r=>[r.name,r.who,r.kind=='quiz'?'اختبار '+r.score+'/'+r.total:'رسالة: '+r.text,fmt(r.created_at)].join(' | ')).join('\n');
+  try{await navigator.clipboard.writeText(t);$('#state').textContent='تم النسخ.'}catch(e){$('#state').textContent='تعذّر النسخ.'}
+});
+try{const p=sessionStorage.getItem('yamal_pin');if(p){$('#pin').value=p}}catch(x){}
+setInterval(()=>{if(pin&&!$('#dash').hidden)load()},60000);
+}
+</script>
+</body>
+</html>
