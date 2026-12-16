@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>يا مال العز</title>
-<meta name="claude:search" content="موقع مبادرة مدرسية تفاعلية بعنوان «يا مال العز» لتقدير الجنود، للصف الثالث الابتدائي. فيه أهداف المبادرة، ورحلة من خمس محطات، وقصة مسموعة، ومعرض صور، واختبار، وألعاب، ولوحة رسائل شكر، وصانع شهادات. التصميم أخضر داكن مع لوحة غروب في الصحراء.">
+<meta name="claude:search" content="موقع مبادرة مدرسية تفاعلية بعنوان «يا مال العز» لتقدير الجنود، للصف الثالث الابتدائي. فيه أهداف المبادرة، ورحلة من خمس محطات، وقصة، ومعرض صور، واختبار، وألعاب، ولوحة رسائل شكر، وصانع شهادات. التصميم أخضر داكن مع لوحة غروب في الصحراء.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Tajawal:wght@400;500;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 14px;border-r
 nav a.on{background:var(--acc);color:#052012;font-weight:700}
 </style>
 <nav><div class="scroll" id="nav">
-<a href="#home" class="on">الرئيسية</a><a href="#goals">الأهداف</a><a href="#journey">رحلتك</a><a href="#story">القصة الصوتية</a><a href="#gallery">المعرض</a><a href="#quiz">اختبر معلوماتك</a><a href="#games">الألعاب</a><a href="#thanks">رسالة شكر</a><a href="#cert">الشهادة</a>
+<a href="#home" class="on">الرئيسية</a><a href="#goals">الأهداف</a><a href="#journey">رحلتك</a><a href="#story">القصة</a><a href="#gallery">المعرض</a><a href="#quiz">اختبر معلوماتك</a><a href="#games">الألعاب</a><a href="#thanks">رسالة شكر</a><a href="#cert">الشهادة</a>
 </div></nav>
 
 <style>
@@ -55,7 +55,7 @@ nav a.on{background:var(--acc);color:#052012;font-weight:700}
 <div class="sch">مدرسة ابن هشام للطفولة المبكرة · مكة المكرمة</div>
 <h1>يا مال <span>العز</span></h1>
 <p>مبادرة لطلابنا وطالباتنا في الصف الثالث، نتعرّف فيها على جنودنا البواسل الذين يسهرون لنعيش بأمان، ونقول لهم: شكرًا.</p>
-<ul class="pts"><li>رحلة من خمس محطات</li><li>قصة مسموعة واختبار وألعاب</li><li>رسالة شكر وشهادة باسمك</li></ul>
+<ul class="pts"><li>رحلة من خمس محطات</li><li>قصة واختبار وألعاب</li><li>رسالة شكر وشهادة باسمك</li></ul>
 <a class="btn" href="#journey" style="text-decoration:none;display:inline-flex;align-items:center">ابدأ الرحلة</a>
 </div>
 <div class="art"><svg viewBox="0 0 600 460" role="img" aria-label="ثلاثة جنود على كثيب رملي وقت الغروب يرفعون علم المملكة">
@@ -117,7 +117,7 @@ nav a.on{background:var(--acc);color:#052012;font-weight:700}
 </style>
 <section id="journey"><div class="w">
 <h2>على خُطى العزّ</h2><div class="u"></div>
-<p class="lead">رحلة قصيرة من خمس محطات. اقرأ كل محطة أو استمع إليها، ثم انتقل للتالية.</p>
+<p class="lead">رحلة قصيرة من خمس محطات. اقرأ كل محطة، ثم انتقل للتالية.</p>
 <div class="steps" id="steps"></div>
 <div class="card station" id="station"></div>
 </div></section>
@@ -131,11 +131,9 @@ nav a.on{background:var(--acc);color:#052012;font-weight:700}
 .note{font-size:14px;color:var(--mute);text-align:center}
 </style>
 <section id="story"><div class="w">
-<h2>القصة الصوتية: حارس الحدّ</h2><div class="u"></div>
-<p class="lead">اضغط «استمع» لتسمع القصة، وتابع الجملة الملوّنة وهي تُقرأ.</p>
-<div class="player"><button class="btn" id="play">استمع للقصة</button><button class="btn g" id="stop">إيقاف</button></div>
+<h2>القصة: حارس الحدّ</h2><div class="u"></div>
+<p class="lead">اقرأ القصة مع معلمتك وزملائك.</p>
 <div class="card story" id="storyText"></div>
-<p class="note" id="ttsNote"></p>
 </div></section>
 
 <style>
@@ -250,17 +248,6 @@ const links=[...document.querySelectorAll('#nav a')];
 const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));on&&on.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section').forEach(s=>navObs.observe(s));
 
-/* speech */
-const synth=window.speechSynthesis;
-let voice=null;
-const pickVoice=()=>{try{voice=synth.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
-if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
-function say(text,onEnd){
-  if(!synth){onEnd&&onEnd(false);return}
-  synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=.9;
-  u.onend=()=>onEnd&&onEnd(true);u.onerror=()=>onEnd&&onEnd(false);synth.speak(u);
-}
-
 /* goals */
 const goals=[
 ['تعزيز الانتماء','نغرس في قلوب الطلاب والطالبات حبّ الوطن والفخر به.'],
@@ -282,11 +269,10 @@ let st=0;const seen=new Set([0]);
 function drawStation(){
   $('#steps').innerHTML=stations.map((s,i)=>`<button type="button" data-i="${i}" class="${i==st?'on':seen.has(i)?'done':''}" aria-label="المحطة ${i+1}">${i+1}</button>`).join('');
   const s=stations[st];
-  $('#station').innerHTML=`<h3>${st+1}. ${s[0]}</h3><p>${s[1]}</p><div class="row"><button class="btn g" id="stSay" type="button">استمع للمحطة</button>${st<4?'<button class="btn" id="stNext" type="button">المحطة التالية</button>':'<a class="btn" href="#story" style="text-decoration:none;display:inline-flex;align-items:center">إلى القصة</a>'}</div>`;
+  $('#station').innerHTML=`<h3>${st+1}. ${s[0]}</h3><p>${s[1]}</p><div class="row">${st<4?'<button class="btn" id="stNext" type="button">المحطة التالية</button>':'<a class="btn" href="#story" style="text-decoration:none;display:inline-flex;align-items:center">إلى القصة</a>'}</div>`;
 }
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st=+b.dataset.i;seen.add(st);drawStation()});
 $('#station').addEventListener('click',e=>{
-  if(e.target.id=='stSay')say(stations[st][0]+'. '+stations[st][1]);
   if(e.target.id=='stNext'){st++;seen.add(st);drawStation()}
 });
 drawStation();
@@ -299,16 +285,6 @@ const story=['في قرية صغيرة على حدود الوطن، كان سا�
 'قال لزملائه: هذه الكلمات أدفأ من أي غطاء. نحن نحمي الوطن، وهم يملؤون قلوبنا بالأمل.',
 'ومنذ ذلك اليوم، صار سالم يقرأ الرسالة كل ليلة قبل أن يبدأ حراسته. فالكلمة الطيبة تصل، وتبقى.'];
 $('#storyText').innerHTML=story.map(p=>`<p>${p}</p>`).join('');
-const ps=[...document.querySelectorAll('#storyText p')];
-let playing=false;
-function playFrom(i){
-  ps.forEach((p,j)=>p.classList.toggle('cur',j==i));
-  if(i>=story.length||!playing){playing=false;ps.forEach(p=>p.classList.remove('cur'));return}
-  say(story[i],ok=>{if(ok)playFrom(i+1);else{playing=false;$('#ttsNote').textContent='لم يعمل الصوت على هذا الجهاز. يمكن للمعلمة قراءة القصة بصوتها.'}});
-}
-$('#play').onclick=()=>{if(!synth){$('#ttsNote').textContent='هذا المتصفح لا يدعم قراءة النص بصوت. يمكن للمعلمة قراءة القصة بصوتها.';return}playing=true;playFrom(0)};
-$('#stop').onclick=()=>{playing=false;synth&&synth.cancel();ps.forEach(p=>p.classList.remove('cur'))};
-
 /* gallery */
 const artA=$('.art svg').outerHTML;
 const artB=`<svg viewBox="0 0 400 300" role="img" aria-label="طائرات فوق البحر وقت النهار"><rect width="400" height="300" fill="#5fa8d8"/><rect y="200" width="400" height="100" fill="#1d5f8a"/><path d="M0 205 q50 -8 100 0 t100 0 t100 0 t100 0" stroke="#bfe3f5" fill="none" stroke-width="3"/>${[[90,80],[190,60],[290,90]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 10 L50 6 L58 0 L60 10 L58 20 L50 14 Z M22 8 L36 -12 L42 -12 L36 8 Z M22 12 L36 32 L42 32 L36 12Z" fill="#e9eef2"/>`).join('')}<circle cx="340" cy="40" r="22" fill="#fff3b8"/></svg>`;
