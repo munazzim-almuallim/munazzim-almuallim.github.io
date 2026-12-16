@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يا مال العز</title>
+<meta name="claude:search" content="موقع مبادرة مدرسية تفاعلية بعنوان «يا مال العز» لتقدير الجنود، للصف الثالث الابتدائي. فيه أهداف المبادرة، ورحلة من خمس محطات، وقصة مسموعة، ومعرض صور، واختبار، وألعاب، ولوحة رسائل شكر، وصانع شهادات. التصميم أخضر داكن مع لوحة غروب في الصحراء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Tajawal:wght@400;500;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a15;--bg2:#0d2a22;--card:#113a2f;--line:#1f5a49;--ink:#eaf6f0;--mute:#a8c9bc;--acc:#3fdc6e;--sun:#f3a53b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Tajawal,sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,5vw,42px);text-align:center}
+h2+.u{width:56px;height:4px;border-radius:4px;background:var(--acc);margin:12px auto 10px}
+.lead{color:var(--mute);text-align:center;max-width:620px;margin:0 auto 28px}
+section{padding:64px 16px}.w{max-width:1100px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--acc);color:#052012;border:0;border-radius:14px;padding:12px 22px;min-height:48px;font-weight:700;cursor:pointer;font-family:Alexandria,sans-serif}
+.btn.g{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible,.tile:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(7,26,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px}
+nav a.on{background:var(--acc);color:#052012;font-weight:700}
+</style>
+<nav><div class="scroll" id="nav">
+<a href="#home" class="on">الرئيسية</a><a href="#goals">الأهداف</a><a href="#journey">رحلتك</a><a href="#story">القصة الصوتية</a><a href="#gallery">المعرض</a><a href="#quiz">اختبر معلوماتك</a><a href="#games">الألعاب</a><a href="#thanks">رسالة شكر</a><a href="#cert">الشهادة</a>
+</div></nav>
+
+<style>
+#home{padding:0;background:radial-gradient(120% 80% at 50% 100%,#123b2f,var(--bg))}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;max-width:1100px;margin:0 auto;padding:48px 16px 64px}
+.hero h1{font-size:clamp(46px,9vw,84px);font-weight:800}
+.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mute);font-size:19px;max-width:480px}
+.hero .sch{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--ink);margin-bottom:16px}
+.art{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid var(--line)}
+.art svg{display:block;width:100%;height:auto}
+.pts{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:6px}
+.pts li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-inline-end:10px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.art{order:-1}}
+</style>
+<section id="home"><div class="hero">
+<div>
+<div class="sch">مدرسة ابن هشام للطفولة المبكرة · مكة المكرمة</div>
+<h1>يا مال <span>العز</span></h1>
+<p>مبادرة لطلابنا وطالباتنا في الصف الثالث، نتعرّف فيها على جنودنا البواسل الذين يسهرون لنعيش بأمان، ونقول لهم: شكرًا.</p>
+<ul class="pts"><li>رحلة من خمس محطات</li><li>قصة مسموعة واختبار وألعاب</li><li>رسالة شكر وشهادة باسمك</li></ul>
+<a class="btn" href="#journey" style="text-decoration:none;display:inline-flex;align-items:center">ابدأ الرحلة</a>
+</div>
+<div class="art"><svg viewBox="0 0 600 460" role="img" aria-label="ثلاثة جنود على كثيب رملي وقت الغروب يرفعون علم المملكة">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f4a"/><stop offset=".45" stop-color="#d9622b"/><stop offset=".75" stop-color="#f6b24a"/><stop offset="1" stop-color="#f9d27a"/></linearGradient>
+<radialGradient id="sunG"><stop offset="0" stop-color="#fff4c9"/><stop offset=".5" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+<linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8662a"/><stop offset="1" stop-color="#5a2a12"/></linearGradient></defs>
+<rect width="600" height="460" fill="url(#sky)"/>
+<circle cx="300" cy="300" r="150" fill="url(#sunG)"/><circle cx="300" cy="300" r="56" fill="#fff1c2"/>
+<path d="M0 330 Q150 290 300 320 T600 305 V460 H0Z" fill="#c97a37" opacity=".7"/>
+<path d="M0 370 Q180 330 330 352 T600 345 V460 H0Z" fill="url(#dune)"/>
+<g fill="#1b0f0a">
+<!-- flag pole + flag -->
+<rect x="318" y="150" width="5" height="190"/>
+<path d="M323 154 Q380 146 430 158 Q470 166 500 156 V236 Q470 246 430 238 Q380 226 323 234Z" fill="#0b6b3a"/>
+<text x="412" y="196" text-anchor="middle" font-family="Amiri,serif" font-size="17" fill="#fff">لا إله إلا الله</text>
+<text x="412" y="216" text-anchor="middle" font-family="Amiri,serif" font-size="13" fill="#fff">محمد رسول الله</text>
+<path d="M370 226 H452 l6 -3 v6 z" fill="#fff"/>
+<!-- soldier center -->
+<circle cx="300" cy="226" r="13"/><path d="M285 222 q15 -20 30 0 z"/>
+<path d="M286 240 h28 l6 58 h-10 l-4 52 h-10 l-2 -44 -2 44 h-10 l-4 -52 h-10z"/>
+<path d="M312 246 l14 -60 6 2 -12 62z"/>
+<!-- soldier left -->
+<circle cx="222" cy="246" r="12"/><path d="M208 243 q14 -18 28 0 z"/>
+<path d="M209 259 h26 l5 52 h-9 l-4 44 h-9 l-2 -38 -2 38 h-9 l-4 -44 h-9z"/>
+<path d="M198 280 l52 -10 1 5 -52 10z"/>
+<!-- soldier right -->
+<circle cx="378" cy="250" r="12"/><path d="M364 247 q14 -18 28 0 z"/>
+<path d="M365 263 h26 l5 50 h-9 l-4 42 h-9 l-2 -36 -2 36 h-9 l-4 -42 h-9z"/>
+<path d="M390 266 l10 48 -5 1 -10 -48z"/>
+</g>
+<g fill="#fff" opacity=".8"><path d="M90 90 l20 4 -20 4 4 -4z"/><path d="M130 70 l16 3 -16 3 3 -3z"/></g>
+</svg></div>
+</div></section>
+
+<style>
+#goals{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.goal b{display:block;font-family:Alexandria,sans-serif;font-size:19px;margin:10px 0 4px}
+.goal p{margin:0;color:var(--mute);font-size:16px}
+.num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--acc);color:#052012;font-weight:800;font-family:Alexandria}
+.band{margin-top:22px;background:var(--acc);color:#052012;border-radius:18px;padding:18px 22px;font-weight:700;font-size:19px;text-align:center;font-family:Alexandria}
+</style>
+<section id="goals"><div class="w">
+<h2>إعلان المبادرة وأهدافها</h2><div class="u"></div>
+<p class="lead">مبادرة مدرسية تزرع في قلوب طلابنا وطالباتنا حبّ الوطن، وتعرّفهم بجهود الجنود الذين يحمونه.</p>
+<div class="grid" id="goalList"></div>
+<div class="band">في كل ركن من الوطن جندي يسهر… فلنعبّر لهم عن امتناننا</div>
+</div></section>
+
+<style>
+.steps{display:flex;gap:10px;justify-content:center;margin:8px 0 22px}
+.steps button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg2);font-weight:800;cursor:pointer;font-family:Alexandria}
+.steps button.on{background:var(--acc);color:#052012;border-color:var(--acc)}
+.steps button.done{border-color:var(--acc);color:var(--acc)}
+.station{max-width:720px;margin:0 auto;text-align:center}
+.station h3{font-size:26px;margin-bottom:10px}
+.station p{color:var(--mute);margin:0 0 18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style>
+<section id="journey"><div class="w">
+<h2>على خُطى العزّ</h2><div class="u"></div>
+<p class="lead">رحلة قصيرة من خمس محطات. اقرأ كل محطة أو استمع إليها، ثم انتقل للتالية.</p>
+<div class="steps" id="steps"></div>
+<div class="card station" id="station"></div>
+</div></section>
+
+<style>
+#story{background:var(--bg2)}
+.story{max-width:760px;margin:0 auto}
+.story p{margin:0 0 14px;font-size:18px}
+.story p.cur{color:var(--acc)}
+.player{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.note{font-size:14px;color:var(--mute);text-align:center}
+</style>
+<section id="story"><div class="w">
+<h2>القصة الصوتية: حارس الحدّ</h2><div class="u"></div>
+<p class="lead">اضغط «استمع» لتسمع القصة، وتابع الجملة الملوّنة وهي تُقرأ.</p>
+<div class="player"><button class="btn" id="play">استمع للقصة</button><button class="btn g" id="stop">إيقاف</button></div>
+<div class="card story" id="storyText"></div>
+<p class="note" id="ttsNote"></p>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);aspect-ratio:4/3}
+.gal img,.gal svg{width:100%;height:100%;object-fit:cover;display:block}
+.drop{display:block;border:2px dashed var(--acc);border-radius:18px;padding:18px;text-align:center;color:var(--acc);font-weight:700;cursor:pointer}
+.drop input{display:none}
+</style>
+<section id="gallery"><div class="w">
+<h2>المعرض</h2><div class="u"></div>
+<p class="lead">أضيفي صور أنشطة الفصل. تظهر هنا في هذه الجلسة فقط ولا تُرفع إلى أي مكان.</p>
+<label class="drop">+ إضافة صور<input type="file" id="pics" accept="image/*" multiple></label>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<style>
+#quiz{background:var(--bg2)}
+.q{max-width:680px;margin:0 auto}
+.q h3{font-size:22px;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;cursor:pointer;font-size:17px}
+.opt.ok{border-color:var(--acc);background:#0f3b26}.opt.no{border-color:#e0574a;background:#3a1714}
+.bar{height:8px;background:var(--bg);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;margin-bottom:6px}
+.fb{min-height:28px;margin:12px 0 0;font-weight:700}
+</style>
+<section id="quiz"><div class="w">
+<h2>اختبر معلوماتك</h2><div class="u"></div>
+<p class="lead">ثمانية أسئلة قصيرة. اختر الإجابة الصحيحة.</p>
+<div class="card q" id="q"></div>
+</div></section>
+
+<style>
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.games h3{font-size:22px;margin-bottom:6px}.games .sub{color:var(--mute);margin:0 0 14px;font-size:16px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;min-height:52px;cursor:pointer;font-size:16px}
+.tile.sel{border-color:var(--sun)}.tile.done{border-color:var(--acc);color:var(--acc);opacity:.6;cursor:default}
+.tile.bad{border-color:#e0574a}
+.line{min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.bank .tile,.line .tile{min-height:46px;padding:8px 14px}
+</style>
+<section id="games"><div class="w">
+<h2>الألعاب</h2><div class="u"></div>
+<p class="lead">لعبتان من مهارات لغتي حول المبادرة.</p>
+<div class="games">
+<div class="card"><h3>صِل الكلمة بمعناها</h3><p class="sub">اضغط كلمة من اليمين، ثم معناها من اليسار.</p><div class="pairs" id="pairs"></div><p class="fb" id="pairFb"></p><button class="btn g" id="pairNew">العب من جديد</button></div>
+<div class="card"><h3>رتّب الجملة</h3><p class="sub">اضغط الكلمات بالترتيب الصحيح لتكوين جملة مفيدة.</p><div class="line" id="line"></div><div class="bank" id="bank"></div><p class="fb" id="sentFb"></p><div class="row" style="justify-content:flex-start"><button class="btn g" id="sentReset">إعادة</button><button class="btn" id="sentNext">الجملة التالية</button></div></div>
+</div>
+</div></section>
+
+<style>
+#thanks{background:var(--bg2)}
+.form{max-width:680px;margin:0 auto;display:grid;gap:12px}
+label.f{display:grid;gap:6px;font-weight:500}
+input[type=text],select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.msgs{max-width:760px;margin:28px auto 0;display:grid;gap:12px}
+.msg b{font-family:Alexandria,sans-serif;font-size:17px}
+.msg .tag{display:inline-block;font-size:13px;background:var(--acc);color:#052012;border-radius:999px;padding:1px 10px;margin-inline-start:8px;font-weight:700}
+.msg p{margin:8px 0 0;white-space:pre-wrap}
+</style>
+<section id="thanks"><div class="w">
+<h2>رسالة شكر لجنودنا</h2><div class="u"></div>
+<p class="lead">اكتب رسالة قصيرة لجنودنا البواسل، وستظهر في لوحة الرسائل أدناه.</p>
+<form class="form card" id="msgForm">
+<label class="f">الاسم<input type="text" id="mName" maxlength="40" required></label>
+<label class="f">أنا<select id="mWho"><option value="طالب">طالب</option><option value="طالبة">طالبة</option></select></label>
+<label class="f">رسالتك<textarea id="mText" maxlength="500" required></textarea></label>
+<label class="chk"><input type="checkbox" id="mOk" required>أوافق على ظهور اسمي الأول ورسالتي، ولا أكتب أي بيانات تواصل.</label>
+<button class="btn" type="submit">إرسال الرسالة</button>
+<p class="note" id="mState" style="margin:0"></p>
+</form>
+<div class="msgs" id="msgs"></div>
+</div></section>
+
+<style>
+.certw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.certw img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+@media(max-width:760px){.certw{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 40px;border-top:1px solid var(--line)}
+</style>
+<section id="cert"><div class="w">
+<h2>الشهادة</h2><div class="u"></div>
+<p class="lead">اكتب اسمك واختر نوع الشهادة، ثم احفظها.</p>
+<div class="certw">
+<form class="form card" id="certForm" style="margin:0">
+<label class="f">الاسم<input type="text" id="cName" maxlength="40" required></label>
+<label class="f">الجنس<select id="cG"><option value="b">طالب</option><option value="g">طالبة</option></select></label>
+<label class="f">نوع الشهادة<select id="cT"><option value="thanks">شهادة شكر</option><option value="part">شهادة مشاركة</option></select></label>
+<button class="btn" type="submit">إنشاء الشهادة</button>
+<button class="btn g" type="button" id="cSave" hidden>حفظ الشهادة</button>
+<p class="note" id="cNote" style="margin:0"></p>
+</form>
+<div><img id="cImg" alt="معاينة الشهادة"></div>
+</div>
+</div></section>
+
+<footer>مبادرة «يا مال العز» · مدرسة ابن هشام للطفولة المبكرة، مكة المكرمة<br>مبادرة مدرسية تعليمية، ولا تمثّل موقعًا حكوميًا رسميًا.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* nav highlight */
+const links=[...document.querySelectorAll('#nav a')];
+const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));on&&on.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>navObs.observe(s));
+
+/* speech */
+const synth=window.speechSynthesis;
+let voice=null;
+const pickVoice=()=>{try{voice=synth.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function say(text,onEnd){
+  if(!synth){onEnd&&onEnd(false);return}
+  synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=.9;
+  u.onend=()=>onEnd&&onEnd(true);u.onerror=()=>onEnd&&onEnd(false);synth.speak(u);
+}
+
+/* goals */
+const goals=[
+['تعزيز الانتماء','نغرس في قلوب الطلاب والطالبات حبّ الوطن والفخر به.'],
+['التعريف بالجنود','نتعرّف على الجنود وأدوارهم في حماية حدودنا وأمننا.'],
+['التعبير بالكلمة','نكتب رسائل شكر بلغة سليمة وجميلة.'],
+['التعلّم بالمرح','نتعلّم القيم بالقصص والألعاب والأسئلة.'],
+['القيم الإيجابية','الشجاعة والوفاء والإخلاص والتعاون.'],
+['المشاركة والتقدير','نحتفي بمشاركة كل طالب وطالبة بشهادة باسمه.']];
+$('#goalList').innerHTML=goals.map((g,i)=>`<div class="card goal"><span class="num">${i+1}</span><b>${g[0]}</b><p>${g[1]}</p></div>`).join('');
+
+/* journey */
+const stations=[
+['البداية','في صباح هادئ نمشي إلى مدرستنا مطمئنين. وهذا الهدوء له أبطال: رجال ساهرون يحرسون الوطن ليلًا ونهارًا.'],
+['عيون لا تنام','على الحدود يقف الجندي في الحرّ والبرد، يراقب ويحمي، لننام نحن بأمان في بيوتنا.'],
+['حماة السماء والبحر','في السماء طيّارون، وفي البحر بحّارة، وعلى الأرض جنود. كلهم يدٌ واحدة لحماية الوطن.'],
+['قيم الجندي','الشجاعة، والصبر، والطاعة، والوفاء. نتعلّمها منهم ونعيشها في مدرستنا وبيوتنا.'],
+['عهد نجدّده','نعاهد وطننا أن نجتهد في دراستنا، ونحافظ على نعمة الأمن، وأن ندعو لجنودنا: اللهم احفظهم.']];
+let st=0;const seen=new Set([0]);
+function drawStation(){
+  $('#steps').innerHTML=stations.map((s,i)=>`<button type="button" data-i="${i}" class="${i==st?'on':seen.has(i)?'done':''}" aria-label="المحطة ${i+1}">${i+1}</button>`).join('');
+  const s=stations[st];
+  $('#station').innerHTML=`<h3>${st+1}. ${s[0]}</h3><p>${s[1]}</p><div class="row"><button class="btn g" id="stSay" type="button">استمع للمحطة</button>${st<4?'<button class="btn" id="stNext" type="button">المحطة التالية</button>':'<a class="btn" href="#story" style="text-decoration:none;display:inline-flex;align-items:center">إلى القصة</a>'}</div>`;
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st=+b.dataset.i;seen.add(st);drawStation()});
+$('#station').addEventListener('click',e=>{
+  if(e.target.id=='stSay')say(stations[st][0]+'. '+stations[st][1]);
+  if(e.target.id=='stNext'){st++;seen.add(st);drawStation()}
+});
+drawStation();
+
+/* story */
+const story=['في قرية صغيرة على حدود الوطن، كان سالم يقف كل ليلة في موقعه، ينظر إلى الأفق البعيد.',
+'كانت الرياح باردة، والنجوم تلمع فوقه، لكنه كان يبتسم وهو يتذكّر أطفال الوطن نائمين بأمان.',
+'في الصباح وصلت إليه رسالة صغيرة من طالبة في الصف الثالث، كتبت فيها: شكرًا لأنك تحرسنا.',
+'قرأ سالم الرسالة مرة ومرتين، ثم وضعها في جيبه قريبًا من قلبه.',
+'قال لزملائه: هذه الكلمات أدفأ من أي غطاء. نحن نحمي الوطن، وهم يملؤون قلوبنا بالأمل.',
+'ومنذ ذلك اليوم، صار سالم يقرأ الرسالة كل ليلة قبل أن يبدأ حراسته. فالكلمة الطيبة تصل، وتبقى.'];
+$('#storyText').innerHTML=story.map(p=>`<p>${p}</p>`).join('');
+const ps=[...document.querySelectorAll('#storyText p')];
+let playing=false;
+function playFrom(i){
+  ps.forEach((p,j)=>p.classList.toggle('cur',j==i));
+  if(i>=story.length||!playing){playing=false;ps.forEach(p=>p.classList.remove('cur'));return}
+  say(story[i],ok=>{if(ok)playFrom(i+1);else{playing=false;$('#ttsNote').textContent='لم يعمل الصوت على هذا الجهاز. يمكن للمعلمة قراءة القصة بصوتها.'}});
+}
+$('#play').onclick=()=>{if(!synth){$('#ttsNote').textContent='هذا المتصفح لا يدعم قراءة النص بصوت. يمكن للمعلمة قراءة القصة بصوتها.';return}playing=true;playFrom(0)};
+$('#stop').onclick=()=>{playing=false;synth&&synth.cancel();ps.forEach(p=>p.classList.remove('cur'))};
+
+/* gallery */
+const artA=$('.art svg').outerHTML;
+const artB=`<svg viewBox="0 0 400 300" role="img" aria-label="طائرات فوق البحر وقت النهار"><rect width="400" height="300" fill="#5fa8d8"/><rect y="200" width="400" height="100" fill="#1d5f8a"/><path d="M0 205 q50 -8 100 0 t100 0 t100 0 t100 0" stroke="#bfe3f5" fill="none" stroke-width="3"/>${[[90,80],[190,60],[290,90]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 10 L50 6 L58 0 L60 10 L58 20 L50 14 Z M22 8 L36 -12 L42 -12 L36 8 Z M22 12 L36 32 L42 32 L36 12Z" fill="#e9eef2"/>`).join('')}<circle cx="340" cy="40" r="22" fill="#fff3b8"/></svg>`;
+$('#gal').innerHTML=`<figure>${artA}</figure><figure>${artB}</figure>`;
+$('#pics').addEventListener('change',e=>{
+  for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;const fig=document.createElement('figure');const img=document.createElement('img');img.alt='صورة من نشاط الفصل';img.src=URL.createObjectURL(f);fig.append(img);$('#gal').prepend(fig)}
+  e.target.value='';
+});
+
+/* quiz */
+const Q=[
+['من يحمي حدود وطننا؟',['الجنود البواسل','السائحون','الباعة'],0],
+['ما القيمة التي تعني ألا نخاف ونحن نفعل الصواب؟',['الكسل','الشجاعة','الغضب'],1],
+['كيف نشكر الجنود؟',['نتجاهلهم','نكتب لهم رسالة وندعو لهم','نسخر منهم'],1],
+['ما ضدّ كلمة «الأمن»؟',['الخوف','الفرح','السلام'],0],
+['ما لون علم المملكة العربية السعودية؟',['أحمر','أزرق','أخضر'],2],
+['ما جمع كلمة «جندي»؟',['جنديات','جنود','جندان'],1],
+['أيّ جملة صحيحة؟',['الجنودُ يحرسونَ الوطنَ','الجنودُ يحرسُ الوطنَ','الجنودُ تحرسونَ الوطنَ'],0],
+['ماذا نفعل لنحافظ على نعمة الأمن؟',['نخالف الأنظمة','نحترم الأنظمة ونتعاون','نرمي النفايات في الشارع'],1]];
+let qi=0,score=0,locked=false;
+function drawQ(){
+  if(qi>=Q.length){$('#q').innerHTML=`<h3 style="text-align:center">أحسنت! نتيجتك ${score} من ${Q.length}</h3><p style="text-align:center;color:var(--mute)">${score>=6?'بطل/بطلة في حبّ الوطن!':'حاول مرة أخرى لتصل إلى العلامة الكاملة.'}</p><div class="row"><button class="btn" id="qAgain" type="button">أعد الاختبار</button><a class="btn g" href="#cert" style="text-decoration:none;display:inline-flex;align-items:center">خذ شهادتك</a></div>`;return}
+  const [t,o]=Q[qi];locked=false;
+  $('#q').innerHTML=`<div class="meta"><span>السؤال ${qi+1} من ${Q.length}</span><span>النقاط: ${score}</span></div><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><h3>${t}</h3><div class="opts">${o.map((x,i)=>`<button type="button" class="opt" data-i="${i}">${x}</button>`).join('')}</div><p class="fb" id="qfb"></p>`;
+}
+$('#q').addEventListener('click',e=>{
+  if(e.target.id=='qAgain'){qi=0;score=0;drawQ();return}
+  const b=e.target.closest('.opt');if(!b||locked)return;locked=true;
+  const c=Q[qi][2],i=+b.dataset.i;
+  document.querySelectorAll('#q .opt')[c].classList.add('ok');
+  if(i==c){score++;$('#qfb').textContent='إجابة صحيحة، أحسنت!';$('#qfb').style.color='var(--acc)'}
+  else{b.classList.add('no');$('#qfb').textContent='الإجابة الصحيحة ملوّنة بالأخضر.';$('#qfb').style.color='#f08b80'}
+  setTimeout(()=>{qi++;drawQ()},1300);
+});
+drawQ();
+
+/* game 1: matching */
+const P=[['البواسل','الشجعان'],['يسهر','لا ينام ليلًا'],['الوطن','البلد الذي نعيش فيه'],['الوفاء','حفظ العهد'],['الأمان','عدم الخوف']];
+let selW=null,doneN=0;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function drawPairs(){
+  selW=null;doneN=0;$('#pairFb').textContent='';
+  const w=shuf(P.map((p,i)=>[p[0],i])),m=shuf(P.map((p,i)=>[p[1],i]));
+  $('#pairs').innerHTML=w.map((x,k)=>`<button type="button" class="tile" data-s="w" data-i="${x[1]}">${x[0]}</button><button type="button" class="tile" data-s="m" data-i="${m[k][1]}">${m[k][0]}</button>`).join('');
+}
+$('#pairs').addEventListener('click',e=>{
+  const b=e.target.closest('.tile');if(!b||b.classList.contains('done'))return;
+  if(b.dataset.s=='w'){document.querySelectorAll('#pairs .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selW=b;return}
+  if(!selW){$('#pairFb').textContent='ابدأ بالكلمة من اليمين.';$('#pairFb').style.color='var(--sun)';return}
+  if(selW.dataset.i==b.dataset.i){[selW,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});selW=null;doneN++;
+    $('#pairFb').textContent=doneN==P.length?'رائع! وصلت كل الكلمات بمعانيها.':'صحيح!';$('#pairFb').style.color='var(--acc)'}
+  else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);$('#pairFb').textContent='حاول مرة أخرى.';$('#pairFb').style.color='#f08b80'}
+});
+$('#pairNew').onclick=drawPairs;drawPairs();
+
+/* game 2: sentence order */
+const S=['جنودنا يحرسون الوطن بشجاعة','نحن نشكر الجنود البواسل','نحافظ على نعمة الأمن','اللهم احفظ جنودنا وبلادنا'];
+let si=0,built=[];
+function drawSent(){
+  const words=S[si].split(' ');
+  $('#line').innerHTML=built.map(i=>`<span class="tile done" style="opacity:1">${words[i]}</span>`).join('');
+  $('#bank').innerHTML=(window._order||[]).filter(i=>!built.includes(i)).map(i=>`<button type="button" class="tile" data-i="${i}">${words[i]}</button>`).join('');
+}
+function newSent(){built=[];$('#sentFb').textContent='';let o;const n=S[si].split(' ').length;do{o=shuf([...Array(n).keys()])}while(o.every((v,i)=>v==i));window._order=o;drawSent()}
+$('#bank').addEventListener('click',e=>{
+  const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i,n=S[si].split(' ').length;
+  if(i!=built.length){b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);$('#sentFb').textContent='ليست هذه الكلمة التالية، جرّب غيرها.';$('#sentFb').style.color='#f08b80';return}
+  built.push(i);drawSent();
+  $('#sentFb').textContent=built.length==n?'أحسنت! جملة صحيحة ومفيدة.':'';$('#sentFb').style.color='var(--acc)';
+});
+$('#sentReset').onclick=newSent;
+$('#sentNext').onclick=()=>{si=(si+1)%S.length;newSent()};
+newSent();
+
+/* messages */
+const local=[];let db=null;
+function drawMsgs(list){
+  $('#msgs').innerHTML=list.length?list.map(m=>`<div class="card msg"><b>${esc(m.name)}</b><span class="tag">${esc(m.who)}</span><p>${esc(m.text)}</p></div>`).join(''):'<p class="note">لا توجد رسائل بعد. كن أول من يكتب رسالة شكر!</p>';
+}
+drawMsgs(local);
+(async()=>{
+  try{
+    db=await window.claude?.use?.('db');
+    if(!db)return;
+    db.collection('messages').orderBy('t','desc').limit(150).onSnapshot(s=>{
+      const rows=s.docs.map(d=>d.data()).filter(m=>m&&m.name&&m.text);
+      drawMsgs(rows.length?rows:local);
+    },()=>{});
+  }catch(e){db=null}
+})();
+$('#msgForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const m={name:$('#mName').value.trim().slice(0,40),who:$('#mWho').value,text:$('#mText').value.trim().slice(0,500),t:Date.now()};
+  if(!m.name||!m.text)return;
+  const st=$('#mState');
+  if(db){
+    try{await db.doc('messages/m'+m.t+Math.random().toString(36).slice(2,7)).set(m);st.textContent='وصلت رسالتك، شكرًا لك!';e.target.reset();return}
+    catch(err){}
+  }
+  local.unshift(m);drawMsgs(local);e.target.reset();
+  st.textContent='ظهرت رسالتك هنا على جهازك فقط، لأن حفظ الرسائل المشتركة غير متاح في هذا العرض.';
+});
+
+/* certificate */
+let certURL=null,dl=null;
+(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+async function makeCert(name,g,type){
+  try{await Promise.all(['800 40px Alexandria','700 30px Tajawal','700 40px Amiri'].map(f=>document.fonts.load(f)))}catch(e){}
+  const c=document.createElement('canvas');c.width=1400;c.height=990;const x=c.getContext('2d');
+  x.fillStyle='#fbf8ef';x.fillRect(0,0,1400,990);
+  x.strokeStyle='#0b6b3a';x.lineWidth=18;x.strokeRect(30,30,1340,930);
+  x.strokeStyle='#c9a24a';x.lineWidth=4;x.strokeRect(62,62,1276,866);
+  x.fillStyle='#0b6b3a';x.fillRect(62,62,1276,120);
+  x.direction='rtl';x.textAlign='center';
+  x.fillStyle='#fff';x.font='800 54px Alexandria';x.fillText('مبادرة يا مال العز',700,142);
+  x.fillStyle='#0b6b3a';x.font='800 70px Alexandria';x.fillText(type=='thanks'?'شهادة شكر وتقدير':'شهادة مشاركة',700,300);
+  x.fillStyle='#333';x.font='500 34px Tajawal';
+  x.fillText('تتقدّم مدرسة ابن هشام للطفولة المبكرة بمكة المكرمة '+(g=='g'?'للطالبة':'للطالب'),700,390);
+  x.fillStyle='#0b3d27';x.font='700 76px Amiri';x.fillText(name,700,500);
+  x.strokeStyle='#c9a24a';x.lineWidth=3;x.beginPath();x.moveTo(420,530);x.lineTo(980,530);x.stroke();
+  x.fillStyle='#333';x.font='500 34px Tajawal';
+  const a=g=='g';
+  const l1=type=='thanks'?(a?'شكرًا لكِ على مشاركتكِ المميزة وتعبيركِ الجميل عن حبّ الوطن':'شكرًا لك على مشاركتك المميزة وتعبيرك الجميل عن حبّ الوطن'):(a?'تقديرًا لمشاركتها الفاعلة في أنشطة مبادرة يا مال العز':'تقديرًا لمشاركته الفاعلة في أنشطة مبادرة يا مال العز');
+  x.fillText(l1,700,610);
+  x.fillText(a?'وتقديرها لجنودنا البواسل، متمنّين لها دوام التميّز':'وتقديره لجنودنا البواسل، متمنّين له دوام التميّز',700,665);
+  const d=new Date();x.font='500 28px Tajawal';x.fillStyle='#666';
+  x.fillText('التاريخ: '+d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}),1080,850);
+  x.fillText('المعلمة: ...................',320,850);
+  x.fillStyle='#0b6b3a';x.beginPath();x.arc(700,830,58,0,7);x.fill();
+  x.fillStyle='#fff';x.font='800 24px Alexandria';x.fillText('يا مال',700,822);x.fillText('العز',700,852);
+  return c;
+}
+$('#certForm').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('#cName').value.trim();if(!n)return;
+  const c=await makeCert(n,$('#cG').value,$('#cT').value);
+  certURL=c.toDataURL('image/png');$('#cImg').src=certURL;
+  $('#cSave').hidden=!dl;
+  $('#cNote').textContent=dl?'':'لحفظ الشهادة: اضغط مطوّلًا على الصورة واختر «حفظ الصورة».';
+});
+$('#cSave').addEventListener('click',async()=>{
+  if(!certURL||!dl)return;
+  try{const b=await (await fetch(certURL)).blob();await dl.save({filename:'shahada-'+Date.now()+'.png',data:b});$('#cNote').textContent='تم الحفظ.'}
+  catch(err){$('#cNote').textContent='لم يتم الحفظ. اضغط مطوّلًا على الصورة واختر «حفظ الصورة».'}
+});
+(async()=>{const c=await makeCert('اسم الطالب / الطالبة','b','thanks');$('#cImg').src=c.toDataURL('image/png')})();
+}
+</script>
+</body>
+</html>
