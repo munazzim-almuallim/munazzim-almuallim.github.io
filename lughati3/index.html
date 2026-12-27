@@ -294,14 +294,23 @@ const rpc=async(f,b,keepalive=false)=>{const r=await fetch(API+f,{method:'POST',
 let Q=[],qt=null,busy=false;
 const note=()=>{const e=$('sv');if(e)e.textContent=!CLOUD?'':Q.includes(me)?'لم تصل آخر نتيجة إلى المعلمة بعد. ستُرسل تلقائيًا عند توفر الإنترنت.':'وصلت نتيجتك إلى المعلمة.'};
 const queue=i=>{if(!CLOUD)return;if(!Q.includes(i))Q.push(i);put('mhr-q',Q);clearTimeout(qt);qt=setTimeout(flush,1200)};
-async function flush(last){if(!CLOUD||busy)return;busy=true;clearTimeout(qt);for(const i of [...Q]){if(!P[i]){Q=Q.filter(x=>x!==i);continue}const b=JSON.stringify(P[i]);try{await rpc('mhr_save',{p_id:i,p_data:pack(i)},last===true);if(JSON.stringify(P[i])===b)Q=Q.filter(x=>x!==i)}catch(e){break}}put('mhr-q',Q);busy=false;note();if(Q.length)qt=setTimeout(flush,15000)}
+/* نسخة الحفظ الكاملة: الدرجات للمعلمة، وf لاستكمال الطالب من أي جهاز */
+const full=i=>{const p=P[i],d=Object.fromEntries(Object.entries(p.d||{}).sort((a,b)=>b[1].t-a[1].t).slice(0,14));return{...pack(i),f:{s:p.s,d,t:p.t||0,l:p.l||''}}};
+const BEST=['ws','sort','bal','mem','race'],synced={};
+const okDraft=d=>d&&typeof d==='object'&&(Array.isArray(d.q)?d.q.every(x=>fromRef(x))&&Array.isArray(d.r):Array.isArray(d.m)&&Array.isArray(d.w)&&Array.isArray(d.o));
+function absorb(i,D){if(!D||!P[i])return false;const p=P[i],f=D.f&&typeof D.f==='object'?D.f:{},base={};try{const c=clean({...D,i});Object.assign(base,c.s);if(p.x==null&&c.x!=null)p.x=c.x;p.u=[0,1,2,3].map(k=>Math.max(p.u?.[k]??-1,c.u[k]))}catch(e){return false}
+ const before=JSON.stringify([p.s,p.d]),newer=(+f.t||0)>(p.t||0);for(const k of SKILLS){const a=p.s[k.id]||{},b={...base[k.id]},g=f.s?.[k.id];if(g&&typeof g==='object')for(const z of [...KEYS,'at','tip'])if(z in g&&(g[z]===null||Number.isFinite(g[z])))b[z]=g[z];if(!Object.keys(a).length&&!Object.keys(b).length)continue;const m=newer?{...a,...b}:{...b,...a};
+  for(const z of BEST)if(a[z]!=null||b[z]!=null)m[z]=Math.max(a[z]??0,b[z]??0);if(m.pre!=null&&m.post!=null)m.tip=1;p.s[k.id]=m}
+ if(newer||!p.d){p.d={};for(const [k,v] of Object.entries(f.d||{}))if(okDraft(v))p.d[k]=v;if(by(f.l))p.l=f.l}return before!==JSON.stringify([p.s,p.d])}
+async function sync(i){if(!CLOUD||synced[i]||!P[i])return;const D=await rpc('mhr_state',{p_id:i});if(synced[i])return;synced[i]=1;if(absorb(i,D)){put('mhr-p',P);if(i===me&&view==='home')home()}}
+async function flush(last){if(!CLOUD||busy)return;busy=true;clearTimeout(qt);for(const i of [...Q]){if(!P[i]){Q=Q.filter(x=>x!==i);continue}let b;try{if(last!==true)await sync(i);if(!P[i])continue;b=JSON.stringify(P[i]);await rpc('mhr_save',{p_id:i,p_data:full(i)},last===true);if(JSON.stringify(P[i])===b)Q=Q.filter(x=>x!==i)}catch(e){break}}put('mhr-q',Q);busy=false;note();if(Q.length)qt=setTimeout(flush,15000)}
 /* ملفات الطلاب على هذا الجهاز */
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let P=get('mhr-p',{}),me=get('mhr-me',null),tick=null,view='home',demo=false;
 for(const p of Object.values(P))p.c=cls(p.c);
 if(!P[me])me=null;
 Q=get('mhr-q',[]);
-const R=id=>{const s=P[me].s;return s[id]||(s[id]={})},save=()=>{put('mhr-p',P);put('mhr-me',me);if(me)queue(me)};
+const R=id=>{const s=P[me].s;return s[id]||(s[id]={})},save=()=>{if(P[me])P[me].t=Date.now();put('mhr-p',P);put('mhr-me',me);if(me)queue(me)};
 const best=(id,k,v)=>{const r=R(id);if(r[k]==null||v>r[k])r[k]=v;save()};
 const html=h=>{clearInterval(tick);V.innerHTML=h;scrollTo(0,view==='home'?0:Math.max(0,V.offsetTop-20))};
 const on=(sel,f)=>V.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b));
@@ -309,41 +318,54 @@ function go(v){view=v;$('hero').hidden=v!=='home';document.querySelectorAll('[da
  if(v==='teacher')return teacher();if(!me)return login();({home,exam,me:mine,parent})[v]()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const WHY={pin:'هذا الاسم مسجّل من قبل، والرقم السري غير صحيح. إن كنت طالبًا آخر بالاسم نفسه فاكتب اسمك الثلاثي.',lock:'محاولات كثيرة. انتظر ١٠ دقائق ثم حاول مرة أخرى.'};
+const PINF='<label style="max-width:320px">الرقم السري (٤ أرقام)<input id="sp" inputmode="numeric" maxlength="4" autocomplete="off" dir="ltr"></label>';
 function login(){const L=Object.entries(P);
- html(`<div class="card stk"><h2>${view==='parent'?'اختر اسم الطالب أو الطالبة':'من سيصعد السلّم اليوم؟'}</h2>${L.length?`<div class="btns">${L.map(([i,p])=>`<button class="sun" data-p="${esc(i)}">${esc(p.n)} (${esc(p.c)})</button>`).join('')}</div><p>أو سجّل اسمًا جديدًا:</p>`:''}
- <div class="two"><label>الاسم الثنائي<input id="nm" maxlength="40" autocomplete="off"></label><label>الفصل<select id="cl">${CLS.map(c=>`<option>${c}</option>`).join('')}</select></label></div><p id="ms" role="status"></p><div><button id="en">ابدأ</button></div></div>`);
- on('[data-p]',b=>{me=b.dataset.p;save();go(view)});
- $('en').onclick=()=>{const n=$('nm').value.trim();if(n.length<2){$('ms').textContent='اكتب اسمك أولًا';$('nm').focus();return}
-  me=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');P[me]={n,c:$('cl').value,s:{}};save();go(view)}}
+ html(`<div class="card stk"><h2>${view==='parent'?'اختر اسم الطالب أو الطالبة':'من سيصعد السلّم اليوم؟'}</h2>${L.length?`<div class="btns">${L.map(([i,p])=>`<button class="sun" data-p="${esc(i)}">${esc(p.n)} (${esc(p.c)})</button>`).join('')}</div><p>أو سجّل الدخول باسم آخر:</p>`:''}
+ <div class="two"><label>الاسم الثنائي<input id="nm" maxlength="40" autocomplete="off"></label><label>الفصل<select id="cl">${CLS.map(c=>`<option>${c}</option>`).join('')}</select></label></div>${CLOUD?PINF+'<p class="sm">أول مرة؟ اختر رقمًا سريًا تتذكره. دخلت من قبل؟ اكتب الاسم والفصل والرقم نفسه لتكمل من حيث توقفت، من أي جهاز.</p>':''}<p id="ms" role="status"></p><div><button id="en">ابدأ</button></div></div>`);
+ on('[data-p]',b=>{me=b.dataset.p;put('mhr-me',me);sync(me).catch(()=>{});go(view)});
+ $('en').onclick=async()=>{const n=$('nm').value.trim().replace(/\s+/g,' '),c=$('cl').value,m=t=>{if($('ms'))$('ms').textContent=t};if(n.length<2){m('اكتب اسمك أولًا');$('nm').focus();return}
+  let id=newId(),k=0,D=null;if(CLOUD){const x=pinN($('sp').value);if(!/^\d{4}$/.test(x)){m('اكتب رقمًا سريًا من ٤ أرقام');$('sp').focus();return}$('en').disabled=true;m('جارٍ الدخول…');
+   try{const r=await rpc('mhr_join',{p_name:n,p_class:c,p_pin:x,p_id:id});if(!r?.ok){$('en').disabled=false;return m(WHY[r?.why]||'تعذّر الدخول. حاول مرة أخرى.')}id=r.id;D=r.data;k=1}catch(e){$('en').disabled=false;return m('تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.')}}
+  me=id;if(!P[id])P[id]={n,c,s:{}};P[id].k=k;if(D)absorb(id,D);synced[id]=1;save();go(view)}}
+/* من سجّل قبل إضافة الرقم السري */
+const guard=()=>CLOUD&&!P[me].k?`<div class="card stk new"><h3>احفظ تقدّمك برقم سري</h3><p>بهذا الرقم تكمل من حيث توقفت، حتى من جهاز آخر.</p>${PINF}<p id="gm" role="status"></p><div><button id="gs">حفظ الرقم</button></div></div>`:'';
+function guardWire(){if(!$('gs'))return;$('gs').onclick=async()=>{const x=pinN($('sp').value),m=t=>{if($('gm'))$('gm').textContent=t};if(!/^\d{4}$/.test(x))return m('اكتب ٤ أرقام');$('gs').disabled=true;const i=me;try{const r=await rpc('mhr_join',{p_name:P[i].n,p_class:P[i].c,p_pin:x,p_id:i});if(r?.ok){if(r.id!==i){const old=P[i];delete P[i];P[r.id]=P[r.id]||{n:old.n,c:old.c,s:old.s,d:old.d,t:old.t,x:old.x,u:old.u};absorb(r.id,r.data);me=r.id;synced[me]=1}P[me].k=1;save();if(view==='home')home();return}m(WHY[r?.why]||'لم يُحفظ الرقم.')}catch(e){m('تعذّر الاتصال. حاول مرة أخرى.')}if($('gs'))$('gs').disabled=false}}
 
-const state=r=>r.post!=null?`قبلي ${N(r.pre)} ، بعدي ${N(r.post)} من ٥`:r.pre!=null?'بقي الاختبار البعدي':'لم تبدأ بعد';
+/* مسودات الاختبارات وأوراق العمل */
+const toRef=o=>{for(const b of ['pre','post']){const n=by(o.id)[b].indexOf(o.q);if(n>=0)return o.id+'.'+b+'.'+n}},fromRef=x=>{const [i,b,n]=String(x).split('.'),k=by(i),z=(b==='pre'||b==='post')&&k?.[b]?.[+n];return z?{q:z,txt:b==='pre'?k.pt:k.qt,id:i}:null};
+const draft=k=>{const d=P[me].d?.[k];return okDraft(d)?d:null},setDraft=(k,v)=>{const p=P[me];p.d=p.d||{};if(v)p.d[k]={...v,t:Date.now()};else delete p.d[k];save()};
+const left=k=>{const d=draft(k);return d?.q?`أكمل من السؤال ${N(d.r.length+1)} من ${N(d.q.length)}`:d?'أكمل الورقة من حيث توقفت':''};
+
+const state=(r,i)=>['post','pre','ret','ws'].some(k=>draft(k+':'+i))?'بدأت ولم تكمل':r.post!=null?`قبلي ${N(r.pre)} ، بعدي ${N(r.post)} من ٥`:r.pre!=null?'بقي الاختبار البعدي':'لم تبدأ بعد';
 function home(){const d=SKILLS.filter(s=>R(s.id).post!=null).length;
- html(`<div class="stk"><h2>أهلًا ${esc(P[me].n)}</h2><p>أنهيت ${N(d)} من ${N(SKILLS.length)} مهارة</p><div class="pb"><i style="width:${d/SKILLS.length*100}%"></i></div></div>`+
- Object.entries(GROUPS).map(([g,t])=>`<section style="margin-top:8px"><h2>${t}</h2><div class="grp g-${g}">${SKILLS.filter(s=>s.g===g).map(s=>`<button class="sk" data-s="${s.id}"><i class="nk">${s.l}</i><span>${s.t}</span><small>${state(R(s.id))}</small></button>`).join('')}</div></section>`).join(''));
- on('[data-s]',b=>{view='skill';$('hero').hidden=true;skill(b.dataset.s)})}
+ html(`<div class="stk"><h2>أهلًا ${esc(P[me].n)}</h2><p>أنهيت ${N(d)} من ${N(SKILLS.length)} مهارة</p><div class="pb"><i style="width:${d/SKILLS.length*100}%"></i></div>${by(P[me].l)?`<div><button id="ct">تابع: ${by(P[me].l).t}</button></div>`:''}</div>${guard()}`+
+ Object.entries(GROUPS).map(([g,t])=>`<section style="margin-top:8px"><h2>${t}</h2><div class="grp g-${g}">${SKILLS.filter(s=>s.g===g).map(s=>`<button class="sk" data-s="${s.id}"><i class="nk">${s.l}</i><span>${s.t}</span><small>${state(R(s.id),s.id)}</small></button>`).join('')}</div></section>`).join(''));
+ on('[data-s]',b=>{view='skill';$('hero').hidden=true;skill(b.dataset.s)});guardWire();if($('ct'))$('ct').onclick=()=>{$('hero').hidden=true;skill(P[me].l)}}
 
-function skill(id){view='skill';const s=by(id),r=R(id),nx=r.pre==null?'pre':!r.tip?'tip':r.ws==null?'ws':r.post==null?'post':'';
+function skill(id){view='skill';if(P[me].l!==id){P[me].l=id;save()}const s=by(id),r=R(id),nx=r.pre==null?'pre':!r.tip?'tip':r.ws==null?'ws':r.post==null?'post':'';
  const wait=r.at?Math.ceil((r.at+WEEK-Date.now())/864e5):0;
  const S=[['pre','١. الاختبار القبلي',r.pre!=null?`درجتك ${N(r.pre)} من ٥`:'٥ أسئلة لنعرف ما لديك',r.pre!=null],['tip','٢. بطاقة الشرح','القاعدة والأمثلة',r.pre==null],['ws','٣. ورقة العمل التفاعلية',r.ws!=null?`أفضل درجة ${N(r.ws)} من ١٠`:'توصيل وكتابة وترتيب',r.pre==null],['post','٤. الاختبار البعدي',r.post!=null?`درجتك ${N(r.post)} من ٥. يمكنك الإعادة`:'٥ أسئلة جديدة تقيس تقدّمك',!r.tip],['ret','٥. اختبار بقاء الأثر',r.ret!=null?`درجتك ${N(r.ret)} من ٥`:!r.at?'يُفتح بعد أسبوع من الاختبار البعدي':wait>0?`يُفتح بعد ${N(wait)} يوم`:'هل ما زلت تتذكر؟',!r.at||wait>0]];
  const Gm=[['sort','لعبة السلال',10],['bal','فرقع البالونات',5],['mem','بطاقات الذاكرة',4],['race','سباق الدقيقة',0]];
- html(`<div><button class="lt" id="bk">كل المهارات</button></div><div><h2>${s.t}</h2>${s.bk||s.p?`<p>في كتابك: صفحة ${s.bk||s.p}</p>`:''}</div><div class="st">${S.map(x=>`<button data-x="${x[0]}" class="${x[0]===nx?'next':''}" ${x[3]?'disabled':''}><span>${x[1]}</span><small>${x[2]}</small></button>`).join('')}</div>
+ html(`<div><button class="lt" id="bk">كل المهارات</button></div><div><h2>${s.t}</h2>${s.bk||s.p?`<p>في كتابك: صفحة ${s.bk||s.p}</p>`:''}</div><div class="st">${S.map(x=>`<button data-x="${x[0]}" class="${x[0]===nx?'next':''}" ${x[3]?'disabled':''}><span>${x[1]}</span><small>${left(x[0]+':'+id)||x[2]}</small></button>`).join('')}</div>
  <h2>الألعاب</h2><div class="st">${Gm.map(x=>`<button data-x="${x[0]}"><span>${x[1]}</span><small>${r[x[0]]!=null?'أفضل نتيجة: '+N(r[x[0]])+(x[2]?' من '+N(x[2]):''):'لم تُلعب بعد'}</small></button>`).join('')}</div>`);
  $('bk').onclick=()=>go('home');
  on('[data-x]',b=>({pre:()=>test(id,'pre'),post:()=>test(id,'post'),ret:()=>test(id,'ret'),tip:()=>card(id),ws:()=>sheet(id),sort:()=>baskets(id),bal:()=>balloons(id),mem:()=>memory(id),race:()=>race(id)})[b.dataset.x]())}
 const back=(id,again)=>{const d=document.createElement('div');d.className='btns';d.innerHTML=(again?'<button id="ag">مرة ثانية</button>':'')+'<button class="sun" id="bk2">رجوع إلى المهارة</button>';V.append(d);if(again)$('ag').onclick=again;$('bk2').onclick=()=>skill(id);d.scrollIntoView({block:'nearest'})};
 
 /* محرّك الأسئلة: يعرض الخيارات مخلوطة، وshow يحدد إظهار الصواب */
-function ask(title,Q,show,done){let i=0;const res=[];const step=()=>{if(i>=Q.length)return done(res);const {q,txt,id}=Q[i];
+function ask(title,Q,show,done,key){const D=draft(key);if(D)Q=D.q.map(fromRef);const res=D?D.r.slice(0,Q.length).map((v,j)=>({id:Q[j].id,ok:!!v})):[],refs=Q.map(toRef);let i=res.length;const step=()=>{if(i>=Q.length){setDraft(key);return done(res)}const {q,txt,id}=Q[i];
  html(`<div class="card stk"><p>${title}: سؤال ${N(i+1)} من ${N(Q.length)}</p><div class="pb"><i style="width:${i/Q.length*100}%"></i></div>${txt?`<p class="txt nk">${txt}</p>`:''}${by(id).bk?`<p class="txt sm">من ${by(id).t}. يمكنك قراءة النص في كتابك، صفحة ${by(id).bk}.</p>`:''}<p class="q nk">${q[0]}</p><div class="op">${mix(q.slice(1)).map(o=>`<button>${o}</button>`).join('')}</div><div><button id="nx" hidden>التالي</button></div></div>`);
- on('.op button',b=>{const ok=b.textContent===q[1];res.push({id,ok});V.querySelectorAll('.op button').forEach(x=>{x.disabled=true;if(show&&x.textContent===q[1])x.classList.add('good')});
+ on('.op button',b=>{const ok=b.textContent===q[1];res.push({id,ok});setDraft(key,{q:refs,r:res.map(x=>+x.ok)});V.querySelectorAll('.op button').forEach(x=>{x.disabled=true;if(show&&x.textContent===q[1])x.classList.add('good')});
   b.classList.add(show?(ok?'good':'bad'):'sel');i++;$('nx').hidden=false;$('nx').textContent=i<Q.length?'التالي':'النتيجة';$('nx').onclick=step;$('nx').focus({preventScroll:true})})};step()}
 function bars(r){return `<div class="cmp"><span>قبلي</span><i style="width:${r.pre*20}%"></i><b>${N(r.pre)}</b>${r.post!=null?`<span>بعدي</span><i class="p" style="width:${r.post*20}%"></i><b>${N(r.post)}</b>`:''}${r.ret!=null?`<span>بقاء الأثر</span><i class="r" style="width:${r.ret*20}%"></i><b>${N(r.ret)}</b>`:''}</div>`}
 function test(id,k){const s=by(id),r=R(id),mk=(a,txt)=>a.map(q=>({q,txt,id}));
  const Q=k==='pre'?mk(s.pre,s.pt):k==='post'?mix(mk(s.post,s.qt)):mix([...mix(mk(s.pre,s.pt)).slice(0,2),...mix(mk(s.post,s.qt)).slice(0,3)]);
  ask({pre:'الاختبار القبلي',post:'الاختبار البعدي',ret:'اختبار بقاء الأثر'}[k],Q,k!=='pre',res=>{const n=res.filter(x=>x.ok).length;
-  if(k==='pre'){if(r.pre==null)r.pre=n}else if(k==='post'){if(r.p1==null)r.p1=n;r.post=n;r.at=Date.now();delete r.ret}else r.ret=n;save();
+  if(k==='pre'){if(r.pre==null)r.pre=n}else if(k==='post'){if(r.p1==null)r.p1=n;r.post=n;r.at=Date.now();r.ret=null}else r.ret=n;save();
   const g=r.post-r.pre;
-  html(`<div class="card stk"><h2>${k==='pre'?`درجتك ${N(n)} من ٥، والآن حان وقت التعلّم`:k==='ret'?`تذكّرت ${N(n)} من ٥`:g>0?`أحسنت! ارتفعت من ${N(r.pre)} إلى ${N(n)}`:n>=4?'مستواك ثابت وممتاز':'راجع بطاقة الشرح ثم أعد المحاولة'}</h2>${bars(r)}</div>${k==='post'&&n>=4?`<div class="cert"><span>مدرسة ابن هشام للطفولة المبكرة</span><span>شهادة إتقان</span><b>${esc(P[me].n)}</b><span>لإتقان مهارة: ${s.t}</span><span>منصة لغتي، الصف الثالث الابتدائي</span><span style="font-weight:700">المعلمة: حنان الصاعدي</span></div>`:''}`);back(id)})}
+  html(`<div class="card stk"><h2>${k==='pre'?`درجتك ${N(n)} من ٥، والآن حان وقت التعلّم`:k==='ret'?`تذكّرت ${N(n)} من ٥`:g>0?`أحسنت! ارتفعت من ${N(r.pre)} إلى ${N(n)}`:n>=4?'مستواك ثابت وممتاز':'راجع بطاقة الشرح ثم أعد المحاولة'}</h2>${bars(r)}</div>${k==='post'&&n>=4?`<div class="cert"><span>مدرسة ابن هشام للطفولة المبكرة</span><span>شهادة إتقان</span><b>${esc(P[me].n)}</b><span>لإتقان مهارة: ${s.t}</span><span>منصة لغتي، الصف الثالث الابتدائي</span><span style="font-weight:700">المعلمة: حنان الصاعدي</span></div>`:''}`);back(id)},k+':'+id)}
 function card(id){const s=by(id);R(id).tip=1;save();
  html(`<div class="card stk"><h2>${s.t}</h2>${s.tip.map(t=>`<p class="txt nk">${t}</p>`).join('')}${s.tt?`<h3>نص التدريب</h3><p class="nk" style="font-size:20px">${s.tt}</p>`:''}</div>`);back(id)}
 
@@ -356,10 +378,13 @@ function sheet(id){const s=by(id),W=s.o.split(' '),rest=mix(W.slice(1).map((w,i)
  <h3>ثالثًا: رتّب الكلمات لتكوّن جملة (درجتان)</h3><div class="chips txt nk" id="ln"></div><div class="chips" id="ch"></div>
  <div class="btns"><button id="ck">صحّح الورقة</button></div><h2 id="rs" role="status"></h2></div>`);
  V.querySelectorAll('[id^=w]').forEach(e=>e.onfocus=()=>last=e);
- on('#kb button',b=>{if(!last)last=$('w0');const p=last.selectionStart??last.value.length;last.setRangeText(b.dataset.k,p,p,'end');last.focus()});
+ on('#kb button',b=>{if(!last)last=$('w0');const p=last.selectionStart??last.value.length;last.setRangeText(b.dataset.k,p,p,'end');last.focus();keep()});
+ const D=draft('ws:'+id);let ready=false;const keep=()=>{if(ready)setDraft('ws:'+id,{m:s.m.map((_,i)=>$('m'+i).value),w:s.w.map((_,i)=>$('w'+i).value.slice(0,60)),o:seq.map(x=>x.i)})};
+ if(D){s.m.forEach((_,i)=>{const e=$('m'+i);e.value=String(D.m[i]??'');if(e.selectedIndex<0)e.value=''});s.w.forEach((_,i)=>$('w'+i).value=String(D.w[i]??''));D.o.forEach(i=>{const x=rest.find(y=>y.i===i);if(x&&!seq.includes(x))seq.push(x)})}
+ V.querySelectorAll('select,input').forEach(e=>e.oninput=keep);
  const draw=()=>{$('ln').innerHTML=`<b>${W[0]}</b>`+seq.map((x,i)=>`<button class="chip" data-u="${i}">${x.w}</button>`).join('');$('ch').innerHTML=rest.filter(x=>!seq.includes(x)).map(x=>`<button class="chip" data-a="${x.i}">${x.w}</button>`).join('');
-  on('[data-u]',b=>{seq.splice(+b.dataset.u,1);draw()});on('[data-a]',b=>{seq.push(rest.find(x=>x.i==b.dataset.a));draw()})};draw();
- $('ck').onclick=()=>{let n=0;s.m.forEach((p,i)=>{const e=$('m'+i),ok=e.value===p[1];n+=ok;e.disabled=true;e.className=ok?'good':'bad';if(!ok)e.closest('label').insertAdjacentHTML('beforeend',`<span></span><b class="nk">الصواب: ${p[1]}</b>`)});
+  on('[data-u]',b=>{seq.splice(+b.dataset.u,1);draw()});on('[data-a]',b=>{seq.push(rest.find(x=>x.i==b.dataset.a));draw()});keep()};draw();ready=true;
+ $('ck').onclick=()=>{ready=false;setDraft('ws:'+id);let n=0;s.m.forEach((p,i)=>{const e=$('m'+i),ok=e.value===p[1];n+=ok;e.disabled=true;e.className=ok?'good':'bad';if(!ok)e.closest('label').insertAdjacentHTML('beforeend',`<span></span><b class="nk">الصواب: ${p[1]}</b>`)});
   s.w.forEach((q,i)=>{const e=$('w'+i),v=norm(e.value,s),ok=!!v&&q.slice(1).some(a=>norm(a,s)===v);n+=ok;e.disabled=true;e.className=ok?'good':'bad';if(!ok){$('a'+i).hidden=false;$('a'+i).textContent='الصواب: '+q[1]}});
   const ok=[W[0],...seq.map(x=>x.w)].join(' ')===s.o;n+=ok*2;$('ln').classList.add(ok?'good':'bad');V.querySelectorAll('.chip').forEach(b=>b.disabled=true);if(!ok)$('ch').innerHTML=`<b class="nk">الصواب: ${s.o}</b>`;
   $('ck').remove();$('kb')?.remove();best(id,'ws',n);$('rs').textContent=`درجتك ${N(n)} من ١٠`;back(id,()=>sheet(id))}}
@@ -385,11 +410,11 @@ function memory(id){const s=by(id),C=mix(s.m.flatMap((p,i)=>[[p[0],i],[p[1],i]])
   else{lock=true;show();setTimeout(()=>{f(x);f(y);o=[];lock=false},1100)}})}
 
 const XU=['الأولى','الثانية','الثالثة','الرابعة'];
-function exam(){const p=P[me],x=p.x,u=p.u||[];html(`<h2>الاختبارات</h2><p>في نهاية كل اختبار تعرف المهارات التي تحتاج إلى مراجعة.</p><div class="st">${XU.map((n,i)=>`<button data-e="${i+1}"><span>اختبار الوحدة ${n}</span><small>${u[i]>=0?`آخر نتيجة: ${N(u[i])}٪`:GROUPS[i+1].split(': ')[1]}</small></button>`).join('')}<button class="next" data-e="0"><span>الاختبار الشامل</span><small>${x!=null?`آخر درجة: ${N(x)} من ٢٠`:'٢٠ سؤالًا من كل الوحدات'}</small></button></div>${CLOUD?'<h2>اختبارات ورقية للإثراء</h2><div id="sh" class="stk"><p>جارٍ التحميل…</p></div>':''}`);if(CLOUD)sheets($('sh'));
+function exam(){const p=P[me],x=p.x,u=p.u||[];html(`<h2>الاختبارات</h2><p>في نهاية كل اختبار تعرف المهارات التي تحتاج إلى مراجعة.</p><div class="st">${XU.map((n,i)=>`<button data-e="${i+1}"><span>اختبار الوحدة ${n}</span><small>${left('x'+(i+1))?left('x'+(i+1)):u[i]>=0?`آخر نتيجة: ${N(u[i])}٪`:GROUPS[i+1].split(': ')[1]}</small></button>`).join('')}<button class="next" data-e="0"><span>الاختبار الشامل</span><small>${left('x0')?left('x0'):x!=null?`آخر درجة: ${N(x)} من ٢٠`:'٢٠ سؤالًا من كل الوحدات'}</small></button></div>${CLOUD?'<h2>اختبارات ورقية للإثراء</h2><div id="sh" class="stk"><p>جارٍ التحميل…</p></div>':''}`);if(CLOUD)sheets($('sh'));
  on('[data-e]',b=>{const e=+b.dataset.e,S=e?SKILLS.filter(s=>s.g==e):mix(SKILLS).slice(0,20),k=e?Math.max(2,Math.ceil(10/S.length)):1;
   ask(e?`اختبار الوحدة ${XU[e-1]}`:'الاختبار الشامل',S.flatMap(s=>mix(s.pre).slice(0,k).map(q=>({q,txt:s.pt,id:s.id}))),false,res=>{const n=res.filter(r=>r.ok).length,w=[...new Set(res.filter(r=>!r.ok).map(r=>r.id))];
    if(e){p.u=[0,1,2,3].map(i=>p.u?.[i]??-1);p.u[e-1]=Math.round(n/res.length*100)}else p.x=n;save();
-   html(`<div class="card stk"><h2>درجتك ${N(n)} من ${N(res.length)}</h2>${w.length?`<p>راجع هذه المهارات:</p><div class="btns">${w.map(i=>`<button class="lt" data-s="${i}">${by(i).t}</button>`).join('')}</div>`:'<p>أجبت عن كل الأسئلة إجابة صحيحة!</p>'}<div><button id="xb">كل الاختبارات</button></div></div>`);on('[data-s]',y=>skill(y.dataset.s));$('xb').onclick=exam})})}
+   html(`<div class="card stk"><h2>درجتك ${N(n)} من ${N(res.length)}</h2>${w.length?`<p>راجع هذه المهارات:</p><div class="btns">${w.map(i=>`<button class="lt" data-s="${i}">${by(i).t}</button>`).join('')}</div>`:'<p>أجبت عن كل الأسئلة إجابة صحيحة!</p>'}<div><button id="xb">كل الاختبارات</button></div></div>`);on('[data-s]',y=>skill(y.dataset.s));$('xb').onclick=exam},'x'+e)})}
 
 /* الاختبارات الورقية: PDF أو صور أو رابط تضيفها المعلمة */
 const SU=['عام','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة','مهارات عامة'],SK={pdf:'ملف PDF',img:'صور',link:'رابط'};
@@ -434,7 +459,7 @@ const when=t=>N(new Date(t).toLocaleString('en-GB',{day:'numeric',month:'numeric
 const bub=m=>`<div class="msg"><b>${esc(m.who||'ولي الأمر')}</b> <span class="sm">${when(m.created_at)}</span>\n${esc(m.body)}</div>${m.reply?`<div class="msg rep"><b>رد المعلمة حنان الصاعدي</b> <span class="sm">${when(m.replied_at)}</span>\n${esc(m.reply)}</div>`:''}`;
 let pt=null;
 function parent(){if(!CLOUD)return go('home');const p=P[me],id=me;
- html(`<div class="card stk"><h2>استفسار ولي أمر ${esc(p.n)}</h2><p>اكتب استفسارك وستجد رد المعلمة هنا. افتح هذه الصفحة من الجهاز نفسه لقراءة الرد.</p><label>اسم ولي الأمر<input id="pw" maxlength="40" value="${esc(get('mhr-w',''))}"></label><label>الاستفسار<textarea id="pq" rows="4" maxlength="600"></textarea></label><p id="ms" role="status"></p><div class="btns"><button id="ps">إرسال</button><button class="lt" id="sw">طالب آخر</button></div></div><h2>الاستفسارات السابقة</h2><div id="th" class="stk"><p>جارٍ التحميل…</p></div>
+ html(`<div class="card stk"><h2>استفسار ولي أمر ${esc(p.n)}</h2><p>اكتب استفسارك وستجد رد المعلمة هنا. لقراءة الرد لاحقًا ادخل باسم الطالب ورقمه السري.</p><label>اسم ولي الأمر<input id="pw" maxlength="40" value="${esc(get('mhr-w',''))}"></label><label>الاستفسار<textarea id="pq" rows="4" maxlength="600"></textarea></label><p id="ms" role="status"></p><div class="btns"><button id="ps">إرسال</button><button class="lt" id="sw">طالب آخر</button></div></div><h2>الاستفسارات السابقة</h2><div id="th" class="stk"><p>جارٍ التحميل…</p></div>
  <div class="card stk"><h2>ما مدى رضاك عن المنصة؟</h2>${RATE.map((t,i)=>`<fieldset class="rt"><legend>${t}</legend>${LV.map((l,j)=>`<label><input type="radio" name="q${i}" value="${j+1}">${l}</label>`).join('')}</fieldset>`).join('')}<label>اقتراحاتك للتطوير (اختياري)<textarea id="sg" rows="3" maxlength="600"></textarea></label><p id="rm" role="status"></p><div><button id="rs">إرسال التقييم</button></div></div>`);
  const mark=()=>V.querySelectorAll('.rt label').forEach(l=>l.classList.toggle('on',l.firstChild.checked)),old=get('mhr-r-'+id,null);if(old){old.q.forEach((v,i)=>{const e=V.querySelector(`[name=q${i}][value="${+v}"]`);if(e)e.checked=true});$('sg').value=old.t;$('rm').textContent='أرسلت تقييمك سابقًا. يمكنك تعديله.'}mark();V.querySelectorAll('.rt input').forEach(e=>e.onchange=mark);
  $('rs').onclick=async()=>{const a=RATE.map((_,i)=>+(V.querySelector(`[name=q${i}]:checked`)?.value||0)),t=$('sg').value.trim();if(a.includes(0)){$('rm').textContent='اختر تقييمًا لكل عبارة.';V.querySelector(`[name=q${a.indexOf(0)}]`).focus();return}
@@ -461,7 +486,7 @@ function change(){html(`<div class="card stk"><h2>تغيير رمز المعلم
  $('pb').onclick=()=>teacher();$('p3').onchange=e=>['p0','p1','p2'].forEach(i=>$(i).type=e.target.checked?'text':'password');
  $('pk').onclick=async()=>{const a=$('p0').value.trim(),b=pinN($('p1').value),c=pinN($('p2').value),m=t=>{if($('ms'))$('ms').textContent=t};if(b.length<6)return m('الرمز الجديد قصير. اكتبي ٦ أحرف أو أرقام على الأقل.');if(b!==c)return m('الرمز الجديد وتأكيده غير متطابقين.');if(pinN(a)===b)return m('الرمز الجديد مثل الحالي. اختاري رمزًا آخر.');
   $('pk').disabled=true;m('جارٍ الحفظ…');try{await tryPin(a,x=>rpc('mhr_set_pin',{p_pin:x,p_new:b}));pin=b;try{sessionStorage.setItem('mhr-pin',b)}catch(e){}if($('pk')){teacher();const l=$('lv');if(l)l.insertAdjacentHTML('beforebegin','<p class="msg rep" role="status">تغيّر الرمز. استخدمي الرمز الجديد من الآن.</p>')}}catch(e){m(e.code==='28000'?'الرمز الحالي غير صحيح.':'لم يتغير الرمز. تأكدي من الإنترنت ثم حاولي مرة أخرى.');if($('pk'))$('pk').disabled=false}}}
-function wire(){$('cg').onclick=change;$('mg').onclick=()=>manage();on('[data-r]',async b=>{const e=$('r'+b.dataset.r),t=e.value.trim();if(!t){e.focus();return}b.disabled=true;try{await rpc('mhr_reply',{p_pin:pin,p_id:+b.dataset.r,p_reply:t});e.value='';await pull();redo()}catch(x){b.disabled=false;b.textContent='لم يُرسل، أعيدي المحاولة'}});
+function wire(){on('[data-n]',async b=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='تأكيد مسح الرقم';return}try{await rpc('mhr_student_reset',{p_pin:pin,p_id:b.dataset.n});delete b.dataset.y;b.disabled=true;b.textContent='يختار رقمًا جديدًا عند الدخول'}catch(e){b.textContent='تعذّر، أعيدي المحاولة'}});$('cg').onclick=change;$('mg').onclick=()=>manage();on('[data-r]',async b=>{const e=$('r'+b.dataset.r),t=e.value.trim();if(!t){e.focus();return}b.disabled=true;try{await rpc('mhr_reply',{p_pin:pin,p_id:+b.dataset.r,p_reply:t});e.value='';await pull();redo()}catch(x){b.disabled=false;b.textContent='لم يُرسل، أعيدي المحاولة'}});
  on('[data-x]',async b=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='تأكيد الحذف';return}try{await rpc('mhr_msg_delete',{p_pin:pin,p_id:+b.dataset.x});await pull();redo()}catch(x){b.textContent='تعذّر الحذف'}})}
 /* الأرقام العربية والإنجليزية سواء، وتُحذف المسافات والرموز الخفية */
 const pinN=t=>t.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,'');
@@ -484,7 +509,7 @@ function teacher(){if(CLOUD&&!pin)return gate();if(CLOUD&&!lastOk){html('<div cl
  <div class="kp"><div><b>${N(A.length)}</b>طالب وطالبة</div><div><b>${pc(a0)}</b>متوسط القبلي</div><div><b>${pc(a1)}</b>متوسط البعدي</div><div><b>${a0==null?'–':sg(a0,a1)}</b>نقطة مئوية: الأثر</div><div><b>${F.length?N(Math.round(F.filter(x=>x.post>=4).length/F.length*100))+'٪':'–'}</b>نسبة الإتقان</div></div>
  <p class="sm">الأثر = متوسط البعدي ناقص متوسط القبلي، للمهارات التي اكتمل فيها الاختباران. الإتقان = ٤ من ٥ فأكثر في البعدي.</p>
  ${K.length?`<h2>المهارات من الأضعف إلى الأقوى</h2><div class="imp">${K.map(k=>`<div class="card stk"><h3>${k.s.t}</h3><p class="sm">${k.s.g<5?`الوحدة ${XU[k.s.g-1]}، `:''}الأثر ${sg(k.a,k.b)} نقطة، والعدد ${N(k.n)}${k.w!=null?`، وورقة العمل ${N(k.w.toFixed(1))} من ١٠`:''}</p>${bars({pre:+k.a.toFixed(1),post:+k.b.toFixed(1),ret:k.r==null?null:+k.r.toFixed(1)})}<p class="sm">${k.low.length?'يحتاجون إلى خطة علاجية: '+k.low.map(esc).join('، '):'أتقنها الجميع'}</p></div>`).join('')}</div>`:''}
- <h2>الطلاب والطالبات</h2><div class="card stk"><div class="scroll"><table><tr><th class="name">الاسم</th><th>الفصل</th><th>مهارات مكتملة</th><th>قبلي</th><th>بعدي</th><th>الأثر</th><th>الشامل</th><th>اختبارات الوحدات ١ إلى ٤</th><th>آخر نشاط</th><th></th></tr>${A.map(r=>{const f=full(r),x=avg(f.map(y=>y.pre)),y=avg(f.map(z=>z.post));return `<tr><td class="name">${esc(r.n)}</td><td>${esc(r.c)}</td><td>${N(f.length)}</td><td>${pc(x)}</td><td>${pc(y)}</td><td>${x==null?'–':sg(x,y)}</td><td>${r.x==null?'–':N(+r.x)+' من ٢٠'}</td><td>${(r.u||[-1,-1,-1,-1]).map(v=>v>=0?N(+v)+'٪':'–').join(' ، ')}</td><td>${(r.at||r.t)?N(new Date(r.at||r.t).toLocaleString('en-GB',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})):'–'}</td><td>${demo?'':`<button class="lt" data-d="${esc(r.i)}">حذف</button>`}</td></tr>`}).join('')}</table></div><div class="btns"><button id="rp">نسخ تقرير الأثر</button></div></div>`:''}`);
+ <h2>الطلاب والطالبات</h2><div class="card stk"><div class="scroll"><table><tr><th class="name">الاسم</th><th>الفصل</th><th>مهارات مكتملة</th><th>قبلي</th><th>بعدي</th><th>الأثر</th><th>الشامل</th><th>اختبارات الوحدات ١ إلى ٤</th><th>آخر نشاط</th><th></th></tr>${A.map(r=>{const f=full(r),x=avg(f.map(y=>y.pre)),y=avg(f.map(z=>z.post));return `<tr><td class="name">${esc(r.n)}</td><td>${esc(r.c)}</td><td>${N(f.length)}</td><td>${pc(x)}</td><td>${pc(y)}</td><td>${x==null?'–':sg(x,y)}</td><td>${r.x==null?'–':N(+r.x)+' من ٢٠'}</td><td>${(r.u||[-1,-1,-1,-1]).map(v=>v>=0?N(+v)+'٪':'–').join(' ، ')}</td><td>${(r.at||r.t)?N(new Date(r.at||r.t).toLocaleString('en-GB',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})):'–'}</td><td>${demo?'':`<div class="btns" style="flex-wrap:nowrap">${CLOUD?`<button class="lt" data-n="${esc(r.i)}">نسي رقمه</button>`:''}<button class="lt" data-d="${esc(r.i)}">حذف</button></div>`}</td></tr>`}).join('')}</table></div><div class="btns"><button id="rp">نسخ تقرير الأثر</button></div></div>`:''}`);
  if(CLOUD){live();wire();$('lo').onclick=()=>{out();demo=false;lastOk=0;teacher()}}
  $('dm').onclick=()=>{demo=!demo;teacher()};
  $('ad').onclick=async()=>{const {out,bad}=parse($('im').value);if(!out.length){$('ms').textContent='لم أجد رمزًا صحيحًا. تأكدي من لصق الرسالة كاملة.';return}
@@ -493,7 +518,7 @@ function teacher(){if(CLOUD&&!pin)return gate();if(CLOUD&&!lastOk){html('<div cl
  if(!all.length)return;$('fc').onchange=e=>{fc=e.target.value;teacher()};
  on('[data-d]',async b=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='تأكيد الحذف';return}try{if(col)await col.doc(b.dataset.d).delete();delete rows[b.dataset.d];if(!col)put('mhr-t',rows);teacher()}catch(e){b.textContent='تعذّر الحذف'}});
  $('rp').onclick=()=>copy(['تقرير قياس أثر التعلم: منصة لغتي، الصف الثالث الابتدائي\nمدرسة ابن هشام للطفولة المبكرة\nالمعلمة: حنان الصاعدي'+(fc?' ، الفصل '+fc:'')+(demo?' (بيانات تجريبية)':''),`العدد: ${N(A.length)} ، القبلي: ${pc(a0)} ، البعدي: ${pc(a1)}`+(a0==null?'':` ، الأثر: ${sg(a0,a1)} نقطة مئوية`),...K.map(k=>`${k.s.t}: قبلي ${pc(k.a)} ، بعدي ${pc(k.b)}${k.low.length?' ، علاجي: '+k.low.join('، '):''}`)].join('\n'),$('rp'))}
-$('np').hidden=!CLOUD;go('home');if(Q.length)flush();addEventListener('online',()=>flush());addEventListener('pagehide',()=>{if(Q.length)flush(true)});
+$('np').hidden=!CLOUD;go('home');if(Q.length)flush();if(me)sync(me).catch(()=>{});addEventListener('online',()=>flush());addEventListener('pagehide',()=>{if(Q.length)flush(true)});
 (async()=>{if(CLOUD)return;try{const db=await window.claude?.use?.('db');if(!db)return;const c=db.collection('results'),s=await c.get();const L={};s.docs.forEach(d=>{const x=d.data();L[d.id]={...x,i:d.id}});
  for(const [i,o] of Object.entries(rows))if(!L[i]){await c.doc(i).set(o);L[i]=o}
  col=c;rows=L;try{localStorage.removeItem('mhr-t')}catch(e){}if(view==='teacher'&&!$('im')?.value)teacher()}catch(e){/* ليست مالكة الصفحة: يبقى الحفظ على الجهاز */}})();
