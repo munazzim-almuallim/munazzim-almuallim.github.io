@@ -286,7 +286,7 @@ const $=i=>document.getElementById(i),V=$('v');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const N=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const by=id=>SKILLS.find(s=>s.id===id),WEEK=7*864e5,CLS=['٣/١','٣/٢','٣/٣','٣/٤','٣/٥','٣/٦'];
+const by=id=>SKILLS.find(s=>s.id===id),WEEK=7*864e5,CLS=['٣-١','٣-٢','٣-٣','٣-٤','٣-٥','٣-٦'],cls=c=>String(c??'').replace('/','-');
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 /* الحفظ المباشر في قاعدة البيانات. المفتاح عام بطبيعته، والقراءة لا تتم إلا برمز المعلمة. داخل Claude لا يُسمح بالاتصال الخارجي */
 const API='https://wiwavartumqkouagjzhq.supabase.co/rest/v1/rpc/',KEY='sb_publishable_5ma1glwoHN-yywSZ7TDqfA_a53VuIE7',CLOUD=!window.claude;
@@ -298,6 +298,7 @@ async function flush(last){if(!CLOUD||busy)return;busy=true;clearTimeout(qt);for
 /* ملفات الطلاب على هذا الجهاز */
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let P=get('mhr-p',{}),me=get('mhr-me',null),tick=null,view='home',demo=false;
+for(const p of Object.values(P))p.c=cls(p.c);
 if(!P[me])me=null;
 Q=get('mhr-q',[]);
 const R=id=>{const s=P[me].s;return s[id]||(s[id]={})},save=()=>{put('mhr-p',P);put('mhr-me',me);if(me)queue(me)};
@@ -399,7 +400,7 @@ function pack(me){const p=P[me],s={};for(const [i,r] of Object.entries(p.s)){con
 function code(){const b=enc(pack(me));return 'LGT.'+b+'.'+sum(b)}
 const MAX=[5,5,5,5,10,10,5,4,999];
 const clean=o=>{const s={};for(const k of SKILLS){const a=o.s?.[k.id];if(!Array.isArray(a))continue;s[k.id]={};KEYS.forEach((q,j)=>{const v=a[j];if(Number.isInteger(v)&&v>=0&&v<=MAX[j])s[k.id][q]=v})}
- const i=String(o.i).replace(/[^a-z0-9]/g,'').slice(0,24);if(i.length<8)throw 0;return{i,n:String(o.n).slice(0,40),c:CLS.includes(o.c)?o.c:'',x:Number.isInteger(o.x)&&o.x>=0&&o.x<=20?o.x:null,u:[0,1,2,3].map(k=>{const v=o.u?.[k];return Number.isInteger(v)&&v>=0&&v<=100?v:-1}),t:+o.t||0,s}};
+ const i=String(o.i).replace(/[^a-z0-9]/g,'').slice(0,24);if(i.length<8)throw 0;return{i,n:String(o.n).slice(0,40),c:CLS.includes(cls(o.c))?cls(o.c):'',x:Number.isInteger(o.x)&&o.x>=0&&o.x<=20?o.x:null,u:[0,1,2,3].map(k=>{const v=o.u?.[k];return Number.isInteger(v)&&v>=0&&v<=100?v:-1}),t:+o.t||0,s}};
 const raw=o=>({...o,x:o.x??-1,s:Object.fromEntries(Object.entries(o.s).map(([k,r])=>[k,KEYS.map(q=>r[q]??-1)]))});
 function parse(txt){const out=[];let bad=0;for(const m of txt.matchAll(/LGT\.([\w-]+)\.([0-9a-z]{3})/g)){try{if(sum(m[1])!==m[2])throw 0;out.push(clean(dec(m[1])))}catch(e){bad++}}return{out,bad}}
 async function copy(t,b){try{await navigator.clipboard.writeText(t);b.textContent='تم النسخ'}catch(e){b.textContent='حدّد النص وانسخه يدويًا'}}
@@ -428,7 +429,7 @@ function parent(){if(!CLOUD)return go('home');const p=P[me],id=me;
 let inbox=[],rates=[],col=null,rows=CLOUD?{}:get('mhr-t',{}),fc='',pin=null,sig='',poll=null,lastOk=0;
 try{pin=sessionStorage.getItem('mhr-pin')}catch(e){}
 if(CLOUD)col={doc:i=>({set:o=>rpc('mhr_save',{p_id:i,p_data:raw(o)}),delete:()=>rpc('mhr_delete',{p_pin:pin,p_id:i})})};
-async function pull(){const L=await rpc('mhr_list',{p_pin:pin}),I=await rpc('mhr_inbox',{p_pin:pin})||[],T=(await rpc('mhr_ratings',{p_pin:pin})||[]).filter(r=>Array.isArray(r.scores)&&r.scores.length===4),o={};for(const d of L||[]){try{const c=clean({...d.data,i:d.id});c.at=Date.parse(d.updated_at)||0;o[c.i]=c}catch(e){}}lastOk=Date.now();const g=JSON.stringify([o,I,T]);if(g===sig)return false;sig=g;rows=o;inbox=I;rates=T;return true}
+async function pull(){const L=await rpc('mhr_list',{p_pin:pin}),I=await rpc('mhr_inbox',{p_pin:pin})||[],T=(await rpc('mhr_ratings',{p_pin:pin})||[]).filter(r=>Array.isArray(r.scores)&&r.scores.length===4),o={};for(const d of L||[]){try{const c=clean({...d.data,i:d.id});c.at=Date.parse(d.updated_at)||0;o[c.i]=c}catch(e){}}lastOk=Date.now();const g=JSON.stringify([o,I,T]);if(g===sig)return false;sig=g;rows=o;inbox=I.map(m=>({...m,class:cls(m.class)}));rates=T.map(m=>({...m,class:cls(m.class)}));return true}
 const live=(bad)=>{const e=$('lv');if(e)e.textContent=bad?'انقطع الاتصال. ستتحدث اللوحة تلقائيًا عند عودته.':'تتحدث النتائج تلقائيًا كل ١٠ ثوانٍ. آخر تحديث: '+N(new Date(lastOk).toLocaleTimeString('en-GB'))};
 function out(){pin=null;rows={};inbox=[];rates=[];sig='';clearInterval(poll);poll=null;try{sessionStorage.removeItem('mhr-pin')}catch(e){}}
 let stale=false;const redo=()=>{const y=scrollY,op=$('dt')?.open,ob=$('db')?.open;teacher();if(op)$('dt').open=true;if(ob&&$('db'))$('db').open=true;scrollTo(0,y)};
