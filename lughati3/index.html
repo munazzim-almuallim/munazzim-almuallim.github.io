@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منصة مهارات لغتي للصف الثالث</title>
+<title>منصة لغتي للصف الثالث</title>
 <meta name="claude:search" content="منصة تفاعلية لمهارات لغتي للصف الثالث الابتدائي: دروس ومهارات الجزء الأول موزعة على الوحدات الأربع، مع مهارات عامة. لكل مهارة اختبار قبلي وشرح وورقة عمل تُصحح آليًا وأربع ألعاب واختبار بعدي واختبار بقاء الأثر، مع اختبار لكل وحدة واختبار شامل. ينسخ الطالب رمز نتيجته، وتلصقه المعلمة في لوحة قياس الأثر.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ nav button{background:#ffffff1f}nav .on{background:var(--sun);color:#0d3240}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-block:14px 8px}}
 </style>
 <header><nav class="w"><b>مدرسة ابن هشام للطفولة المبكرة</b><button data-go="home">المهارات</button><button data-go="exam">الاختبارات</button><button data-go="me">إنجازي</button><button data-go="parent" id="np" hidden>ولي الأمر</button><button data-go="teacher">المعلمة</button></nav>
-<div class="w hero" id="hero"><div><h1>مهارات لغتي للصف الثالث</h1><p>دروس كتابك ومهاراته في الفصل الأول، وحدة بعد وحدة. اختبر نفسك، تعلّم، العب، ثم شاهد كم تقدّمت.</p><p style="margin-top:8px;font-weight:700;color:var(--sun)">المعلمة: حنان الصاعدي</p></div>
+<div class="w hero" id="hero"><div><h1>منصة لغتي للصف الثالث</h1><p>دروس كتابك ومهاراته في الفصل الأول، وحدة بعد وحدة. اختبر نفسك، تعلّم، العب، ثم شاهد كم تقدّمت.</p><p style="margin-top:8px;font-weight:700;color:var(--sun)">المعلمة: حنان الصاعدي</p></div>
 <svg viewBox="0 0 520 250" role="img" aria-label="أربعة كتب ترتفع كالسلّم وعليها حروف كلمة لغتي، وفوق أعلاها راية"><circle cx="86" cy="62" r="34" fill="#ffc83d"/><path d="M0 210Q130 150 270 205T520 170V250H0Z" fill="#0a4856"/>
 <g stroke="#0d3240" stroke-width="3"><rect x="392" y="190" width="100" height="60" rx="8" fill="#e8503a"/><rect x="284" y="155" width="100" height="95" rx="8" fill="#ffc83d"/><rect x="176" y="118" width="100" height="132" rx="8" fill="#fff8e7"/><rect x="68" y="78" width="100" height="172" rx="8" fill="#6cc5b8"/></g>
 <g fill="none" stroke="#0d3240" stroke-width="3" opacity=".35"><path d="M400 236h84M292 236h84M184 236h84M76 236h84M76 222h84M184 222h84"/></g>
@@ -343,7 +343,7 @@ function test(id,k){const s=by(id),r=R(id),mk=(a,txt)=>a.map(q=>({q,txt,id}));
  ask({pre:'الاختبار القبلي',post:'الاختبار البعدي',ret:'اختبار بقاء الأثر'}[k],Q,k!=='pre',res=>{const n=res.filter(x=>x.ok).length;
   if(k==='pre'){if(r.pre==null)r.pre=n}else if(k==='post'){if(r.p1==null)r.p1=n;r.post=n;r.at=Date.now();delete r.ret}else r.ret=n;save();
   const g=r.post-r.pre;
-  html(`<div class="card stk"><h2>${k==='pre'?`درجتك ${N(n)} من ٥، والآن حان وقت التعلّم`:k==='ret'?`تذكّرت ${N(n)} من ٥`:g>0?`أحسنت! ارتفعت من ${N(r.pre)} إلى ${N(n)}`:n>=4?'مستواك ثابت وممتاز':'راجع بطاقة الشرح ثم أعد المحاولة'}</h2>${bars(r)}</div>${k==='post'&&n>=4?`<div class="cert"><span>مدرسة ابن هشام للطفولة المبكرة</span><span>شهادة إتقان</span><b>${esc(P[me].n)}</b><span>لإتقان مهارة: ${s.t}</span><span>منصة مهارات لغتي، الصف الثالث الابتدائي</span><span style="font-weight:700">المعلمة: حنان الصاعدي</span></div>`:''}`);back(id)})}
+  html(`<div class="card stk"><h2>${k==='pre'?`درجتك ${N(n)} من ٥، والآن حان وقت التعلّم`:k==='ret'?`تذكّرت ${N(n)} من ٥`:g>0?`أحسنت! ارتفعت من ${N(r.pre)} إلى ${N(n)}`:n>=4?'مستواك ثابت وممتاز':'راجع بطاقة الشرح ثم أعد المحاولة'}</h2>${bars(r)}</div>${k==='post'&&n>=4?`<div class="cert"><span>مدرسة ابن هشام للطفولة المبكرة</span><span>شهادة إتقان</span><b>${esc(P[me].n)}</b><span>لإتقان مهارة: ${s.t}</span><span>منصة لغتي، الصف الثالث الابتدائي</span><span style="font-weight:700">المعلمة: حنان الصاعدي</span></div>`:''}`);back(id)})}
 function card(id){const s=by(id);R(id).tip=1;save();
  html(`<div class="card stk"><h2>${s.t}</h2>${s.tip.map(t=>`<p class="txt nk">${t}</p>`).join('')}${s.tt?`<h3>نص التدريب</h3><p class="nk" style="font-size:20px">${s.tt}</p>`:''}</div>`);back(id)}
 
@@ -404,7 +404,7 @@ const clean=o=>{const s={};for(const k of SKILLS){const a=o.s?.[k.id];if(!Array.
 const raw=o=>({...o,x:o.x??-1,s:Object.fromEntries(Object.entries(o.s).map(([k,r])=>[k,KEYS.map(q=>r[q]??-1)]))});
 function parse(txt){const out=[];let bad=0;for(const m of txt.matchAll(/LGT\.([\w-]+)\.([0-9a-z]{3})/g)){try{if(sum(m[1])!==m[2])throw 0;out.push(clean(dec(m[1])))}catch(e){bad++}}return{out,bad}}
 async function copy(t,b){try{await navigator.clipboard.writeText(t);b.textContent='تم النسخ'}catch(e){b.textContent='حدّد النص وانسخه يدويًا'}}
-function mine(){const p=P[me],D=SKILLS.filter(s=>R(s.id).pre!=null),c=code(),msg=`نتيجة ${p.n} (${p.c}) في منصة مهارات لغتي للصف الثالث:\n${c}`;
+function mine(){const p=P[me],D=SKILLS.filter(s=>R(s.id).pre!=null),c=code(),msg=`نتيجة ${p.n} (${p.c}) في منصة لغتي للصف الثالث:\n${c}`;
  html(`<h2>إنجاز ${esc(p.n)}</h2>${D.length?`<div class="imp">${D.map(s=>`<div class="card stk"><h3>${s.t}</h3>${bars(R(s.id))}</div>`).join('')}</div>`:'<div class="card"><p>لم تبدأ أي مهارة بعد. اختر مهارة وابدأ بالاختبار القبلي.</p></div>'}
  <div class="card stk"><h2>${CLOUD?'نتيجتك تُحفظ تلقائيًا':'أرسل نتيجتك إلى معلمتك'}</h2><p id="sv" role="status"></p><p>${CLOUD?'عند تعذّر الإنترنت يمكنك إرسال هذه الرسالة إلى معلمتك.':'انسخ الرسالة كاملة، أو أرسلها بواتساب. الرمز يحمل اسمك ودرجاتك.'}</p><textarea id="code" readonly>${esc(msg)}</textarea><div class="btns"><button id="cp">نسخ الرسالة</button><a class="bt sun" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">إرسال بواتساب</a><button class="lt" id="sw">تبديل الطالب</button></div></div>`);
  note();$('cp').onclick=()=>copy(msg,$('cp'));$('sw').onclick=()=>{me=null;save();go('home')}}
@@ -473,12 +473,12 @@ function teacher(){if(CLOUD&&!pin)return gate();if(CLOUD&&!lastOk){html('<div cl
   if(!col)put('mhr-t',rows);const left=fail.length?$('im').value:'';demo=false;teacher();$('dt').open=true;$('im').value=left;$('ms').textContent=`عدد النتائج المضافة: ${N(k)}`+(bad?`، وتعذّرت قراءة ${N(bad)} لأن الرمز ناقص`:'')+(fail.length?`، ولم تُحفظ: ${fail.join('، ')}`:'')};
  if(!all.length)return;$('fc').onchange=e=>{fc=e.target.value;teacher()};
  on('[data-d]',async b=>{if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='تأكيد الحذف';return}try{if(col)await col.doc(b.dataset.d).delete();delete rows[b.dataset.d];if(!col)put('mhr-t',rows);teacher()}catch(e){b.textContent='تعذّر الحذف'}});
- $('rp').onclick=()=>copy(['تقرير قياس أثر التعلم: مهارات لغتي، الصف الثالث الابتدائي\nمدرسة ابن هشام للطفولة المبكرة\nالمعلمة: حنان الصاعدي'+(fc?' ، الفصل '+fc:'')+(demo?' (بيانات تجريبية)':''),`العدد: ${N(A.length)} ، القبلي: ${pc(a0)} ، البعدي: ${pc(a1)}`+(a0==null?'':` ، الأثر: ${sg(a0,a1)} نقطة مئوية`),...K.map(k=>`${k.s.t}: قبلي ${pc(k.a)} ، بعدي ${pc(k.b)}${k.low.length?' ، علاجي: '+k.low.join('، '):''}`)].join('\n'),$('rp'))}
+ $('rp').onclick=()=>copy(['تقرير قياس أثر التعلم: منصة لغتي، الصف الثالث الابتدائي\nمدرسة ابن هشام للطفولة المبكرة\nالمعلمة: حنان الصاعدي'+(fc?' ، الفصل '+fc:'')+(demo?' (بيانات تجريبية)':''),`العدد: ${N(A.length)} ، القبلي: ${pc(a0)} ، البعدي: ${pc(a1)}`+(a0==null?'':` ، الأثر: ${sg(a0,a1)} نقطة مئوية`),...K.map(k=>`${k.s.t}: قبلي ${pc(k.a)} ، بعدي ${pc(k.b)}${k.low.length?' ، علاجي: '+k.low.join('، '):''}`)].join('\n'),$('rp'))}
 $('np').hidden=!CLOUD;go('home');if(Q.length)flush();addEventListener('online',()=>flush());addEventListener('pagehide',()=>{if(Q.length)flush(true)});
 (async()=>{if(CLOUD)return;try{const db=await window.claude?.use?.('db');if(!db)return;const c=db.collection('results'),s=await c.get();const L={};s.docs.forEach(d=>{const x=d.data();L[d.id]={...x,i:d.id}});
  for(const [i,o] of Object.entries(rows))if(!L[i]){await c.doc(i).set(o);L[i]=o}
  col=c;rows=L;try{localStorage.removeItem('mhr-t')}catch(e){}if(view==='teacher'&&!$('im')?.value)teacher()}catch(e){/* ليست مالكة الصفحة: يبقى الحفظ على الجهاز */}})();
 }
 </script>
-<footer style="background:var(--teal);color:#fff;text-align:center;padding:18px 16px">مدرسة ابن هشام للطفولة المبكرة<br>منصة مهارات لغتي، الصف الثالث الابتدائي<br>المعلمة: حنان الصاعدي</footer>
+<footer style="background:var(--teal);color:#fff;text-align:center;padding:18px 16px">مدرسة ابن هشام للطفولة المبكرة<br>منصة لغتي، الصف الثالث الابتدائي<br>المعلمة: حنان الصاعدي</footer>
 </body></html>
