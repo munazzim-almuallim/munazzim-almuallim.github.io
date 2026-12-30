@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="تدريب تفاعلي على مهارات نافس في القراءة والرياضيات للصف الثالث الابتدائي">
+<meta property="og:title" content="مضمار نافس للصف الثالث"><meta property="og:image" content="https://munazzim-almuallim.github.io/midmar/hero.jpg">
 <title>مضمار نافس للصف الثالث</title>
 <meta name="claude:search" content="مضمار نافس: موقع تدريب تفاعلي بالعربية للصف الثالث الابتدائي في القراءة والرياضيات. يدخل الطالب اسمه ويختار عدّاءه ثم يبدأ اختبارًا تشخيصيًا أو تدريبيًا أو علاجيًا، وتظهر نتيجته لكل مهارة على شكل مضمار سباق ملوّن. فيه لوحة للمعلمة تجمع النتائج وتعرض أضعف ٣ مهارات. Nafs practice quiz, grade 3.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light;--sky:#25bfd3;--track:#ee4f3a;--sun:#ffc933;--ink:#2d1652;--soft:#fff3d1;--ok:#12805a;--w:#fff}
+:root{color-scheme:light;--sky:#8fd0f8;--track:#c9443c;--sun:#ffce3a;--ink:#0d2b86;--soft:#fff3d1;--ok:#12805a;--w:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);font:500 17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;font-weight:800}h2{font-size:28px}h3{font-size:20px}
@@ -26,43 +27,43 @@ input,select,textarea{width:100%;min-height:48px;border:2px solid #b9a9d6;border
 <body>
 <style>
 header{position:relative;overflow:hidden;background:var(--sky)}
-header svg.scene{display:block;width:100%;height:clamp(300px,52vw,470px)}
-header .t{position:absolute;inset:0 0 auto 0;text-align:center;padding:20px 16px;color:var(--ink)}
-header h1{font-size:clamp(42px,9vw,76px);line-height:1.1}
-header p{font-size:18px;font-weight:700}
-.bob{animation:bob .5s ease-in-out infinite alternate}.b2{animation-delay:-.2s}.b3{animation-delay:-.35s}
-@keyframes bob{to{transform:translateY(-7px)}}
+header .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(18px)}
+header .scene{position:relative;display:block;margin:auto;width:auto;max-width:100%;height:auto;max-height:78vh}
+header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header p{position:relative;background:var(--ink);color:#fff;text-align:center;font-size:19px;font-weight:700;padding:8px 16px}
 nav{background:var(--ink);color:#fff}nav .in{padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 nav button{background:none;padding:8px 10px}nav button.on{color:var(--sun)}
+.clock{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;background:#e3f3fe;border-radius:18px;padding:8px 16px}.clock svg{width:36px;height:36px;flex:none}.clock div{flex:1;height:14px;border-radius:9px;background:#fff;overflow:hidden}.clock i{display:block;height:100%;background:#25a184}.clock.low{background:#ffd9d2;color:#a52a22}.clock.low i{background:var(--track)}
+#bub{--up:max(-900px,calc(-71vw - 200px));position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bb{position:absolute;bottom:-90px;width:var(--s);height:var(--s);padding:0;min-height:0;border-radius:50%;border:2px solid #ffffffd9;background:radial-gradient(circle at 32% 28%,#fff 0 9%,#ffffff66 10% 22%,transparent 48%),radial-gradient(circle at 70% 75%,#ff9ce055,transparent 45%),radial-gradient(circle,#ffffff14 55%,#7fd8ff77 100%);pointer-events:auto;animation:up var(--t) linear var(--w) infinite}
+@keyframes up{0%{transform:translate(0,0)}25%{transform:translate(18px,calc(var(--up)*.25))}50%{transform:translate(-14px,calc(var(--up)*.5))}75%{transform:translate(16px,calc(var(--up)*.75))}100%{transform:translate(0,calc(var(--up)*1))}}
+.fly{position:fixed;z-index:9;pointer-events:none;border-radius:50%;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.shirts [aria-pressed=true] .av,.run .av{animation:hop .55s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-5px)}}
+.score .rn{animation:hop .7s ease-in-out infinite alternate}
+main .type,main .opts button{animation:pop .4s ease-out backwards}.type:nth-child(2),.opts button:nth-child(2){animation-delay:.07s}.type:nth-child(3),.opts button:nth-child(3){animation-delay:.14s}.opts button:nth-child(4){animation-delay:.21s}.opts.still button{animation:none}
+@keyframes pop{from{transform:translateY(18px) scale(.95);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bb,.fly{display:none}}
 </style>
 <nav><div class="in"><b id="who">مضمار نافس</b><span class="row" style="gap:0"><button id="nHome">المضمار</button><button id="nTeach">للمعلمة</button></span></div></nav>
 <header id="hero">
-<svg class="scene" viewBox="0 0 800 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ثلاثة ثعالب صحراوية تتسابق على مضمار ملوّن">
-<circle cx="690" cy="95" r="52" fill="#ffc933"/>
-<g fill="#fff"><ellipse cx="110" cy="80" rx="58" ry="17"/><ellipse cx="135" cy="64" rx="32" ry="20"/><ellipse cx="560" cy="165" rx="46" ry="12"/></g>
-<path d="M0 240Q400 180 800 240V330H0Z" fill="#7a4fc0"/><path d="M0 262Q400 204 800 262V330H0Z" fill="#5f36a5"/>
-<g id="crowd"></g>
-<path d="M0 292Q400 250 800 292V350H0Z" fill="#63c04b"/>
-<path d="M0 312Q400 276 800 312V470H0Z" fill="#ee4f3a"/>
-<g fill="none" stroke="#fff" stroke-width="4"><path d="M0 312Q400 276 800 312"/><path d="M0 358Q400 326 800 358"/><path d="M0 410Q400 382 800 410"/></g>
-<g><path d="M92 210h10v150h-10z" fill="#fff"/><path d="M92 210h78v44H92z" fill="#fff"/><path d="M102 210h17v11h-17zm34 0h17v11h-17zm-17 11h17v11h-17zm34 0h17v11h-17zm-51 11h17v11h-17zm34 0h17v11h-17zm-17 11h17v11h-17zm34 0h17v11h-17z" fill="#2d1652"/></g>
-<g id="runners"></g>
-</svg>
-<div class="t"><h1>مضمار نافس</h1><p>القراءة والرياضيات للصف الثالث الابتدائي</p></div>
+<img class="bg" src="hero.jpg" alt="" aria-hidden="true"><img class="scene" src="hero.jpg" width="1491" height="1055" alt="مضمار نافس: طالبة وطالب يركضان على مضمار نحو خط النهاية والكأس">
+<h1>مضمار نافس</h1><p>القراءة والرياضيات للصف الثالث الابتدائي</p>
+<div id="bub" aria-hidden="true"></div>
 </header>
 <style>
 main{background:#fff;min-height:60vh}
 .join{background:var(--sun)}.join .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:end}
-.shirts{display:flex;gap:8px}.shirts button{padding:0;width:62px;height:62px;background:#fff;border-radius:18px}.shirts button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}.shirts svg{width:52px;height:52px}
-.subs{display:grid;grid-template-columns:1fr 1fr}.subs button{border-radius:0;min-height:78px;font-size:22px;background:#d8f4f8;color:var(--ink)}.subs button[aria-pressed=true]{background:var(--sky);box-shadow:inset 0 -8px 0 var(--ink)}
+.shirts{display:flex;gap:8px}.shirts button{padding:0;width:84px;height:84px;background:#fff;border-radius:50%}.shirts button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}.av{border-radius:50%;border:3px solid #fff;object-fit:cover}.shirts .av{width:78px;height:78px}
+.subs{display:grid;grid-template-columns:1fr 1fr}.subs button{border-radius:0;min-height:78px;font-size:22px;background:#e3f3fe;color:var(--ink)}.subs button[aria-pressed=true]{background:var(--sky);box-shadow:inset 0 -8px 0 var(--ink)}
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.type{border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.type svg{width:64px;height:64px}.type button{margin-top:auto}
-.type:nth-child(1){background:#ffd9d2}.type:nth-child(2){background:#cdf1f6}.type:nth-child(3){background:#e4d7fa}
+.type{border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.type{overflow:hidden}.type .pic{display:block;width:calc(100% + 44px);max-width:none;margin:-22px -22px 4px;height:170px;object-fit:cover}.type button{margin-top:auto}
+.type:nth-child(1){background:#fff0b8}.type:nth-child(2){background:#d3f1e6}.type:nth-child(3){background:#e4d7fa}
 .lane{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:12px}.lane .nm{display:flex;justify-content:space-between;font-weight:700}
-.bar{position:relative;height:46px;background:#f58d7e;border-block:3px solid #fff;box-shadow:0 0 0 2px #ee4f3a;border-radius:8px;overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 24px,#ffffff55 24px 42px);background-size:100% 3px;background-repeat:no-repeat;background-position:center}
+.bar{position:relative;height:46px;background:#e0857c;border-block:3px solid #fff;box-shadow:0 0 0 2px #c9443c;border-radius:8px;overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 24px,#ffffff55 24px 42px);background-size:100% 3px;background-repeat:no-repeat;background-position:center}
 .bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--c);transition:width .8s}
-.bar svg{position:absolute;top:0;width:42px;height:42px;transition:inset-inline-start .8s}
-.run .bar{height:58px}.run .bar svg{width:54px;height:54px}
+.bar .av{position:absolute;top:0;width:42px;height:42px;transition:inset-inline-start .8s}
+.run .bar{height:58px}.run .bar .av{width:54px;height:54px}
 .quiz{display:grid;gap:18px}.pass{background:var(--soft);border-radius:22px;padding:18px 20px;font:500 20px/2 "Noto Naskh Arabic",serif}.pass h3{font-family:"Baloo Bhaijaan 2"}
 .qt{font-size:23px;font-weight:700;line-height:1.5}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -72,7 +73,7 @@ main{background:#fff;min-height:60vh}
 .fb,.tip{border-radius:18px;padding:14px 18px}.fb.g{background:#c8f3dc}.fb.n{background:#ffe2dc}.tip{background:#e4d7fa}
 .fr{display:inline-grid;text-align:center;line-height:1.25;vertical-align:middle;font-weight:700}.fr i{font-style:normal;padding:0 8px}.fr i+i{border-top:3px solid}
 .vis svg{display:block;max-width:100%;height:auto}
-.score{background:var(--ink);color:#fff}.score .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.score .big{font-size:76px;font-weight:800;line-height:1;color:var(--sun)}.score svg{width:120px;height:120px}
+.score{background:var(--ink);color:#fff}.score .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.score .big{font-size:76px;font-weight:800;line-height:1;color:var(--sun)}.score .rn{width:150px;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:24px;border:5px solid var(--sun)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:#cdf1f6;color:var(--ink)}
 .weak{background:var(--track);color:#fff}.weak ol{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.weak li{background:#fff;color:var(--ink);border-radius:18px;padding:14px;font-weight:700}.weak li strong{display:block;font-size:36px;line-height:1.1}
 table{width:100%;border-collapse:collapse}td,th{text-align:start;padding:10px 6px;border-bottom:2px solid #e9e2f5}
@@ -89,15 +90,8 @@ const d=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const COL=['#7a4fc0','#ffc933','#25bfd3','#63c04b'];
-const fox=(c,x='')=>`<svg viewBox="0 0 120 120" aria-hidden="true" ${x}>${foxG(c)}</svg>`;
-function foxG(c){return `<path d="M84 74q34 2 32-28-14 6-34 14z" fill="#f2b766"/><path d="M116 46q-10 4-14 9 6 6 13 4z" fill="#fff"/>
-<g stroke="#d99a45" stroke-width="9" stroke-linecap="round" fill="none"><path d="M60 88L42 102 30 98"/><path d="M76 86L90 100 104 96"/></g><g fill="#2d1652"><ellipse cx="27" cy="99" rx="9" ry="5"/><ellipse cx="107" cy="96" rx="9" ry="5"/></g>
-<ellipse cx="68" cy="74" rx="24" ry="19" fill="${c}"/><path d="M50 74L36 84" stroke="#f2b766" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="74" r="10" fill="#fff"/><text x="72" y="80" font-size="17" font-weight="800" text-anchor="middle" fill="#2d1652">٣</text>
-<path d="M26 34L18 2 44 22zM54 22L76 2 70 36z" fill="#f2b766"/><path d="M28 28L23 11 38 22zM59 23L71 11 67 30z" fill="#ff9c8e"/>
-<ellipse cx="47" cy="42" rx="26" ry="22" fill="#f2b766"/><path d="M22 46q12-4 24 6 12-10 25-6-6 19-26 19T22 46z" fill="#fff"/><circle cx="37" cy="41" r="4.5" fill="#2d1652"/><circle cx="57" cy="41" r="4.5" fill="#2d1652"/><circle cx="38" cy="39.500" r="1.500" fill="#fff"/><circle cx="58" cy="39.500" r="1.500" fill="#fff"/><ellipse cx="46" cy="51" rx="4.500" ry="3.200" fill="#2d1652"/><path d="M39 56q7 7 14 0" stroke="#2d1652" stroke-width="2.500" fill="none" stroke-linecap="round"/>`}
-$('crowd').innerHTML=Array.from({length:66},(_,i)=>{const r=i%2,x=6+i*12.200,y=(r?238:262)-26*(1-((x-400)/400)**2);return `<circle cx="${x}" cy="${y}" r="8" fill="${['#ffc933','#ff9c8e','#fff','#25bfd3','#8fe07a'][i*7%5]}"/>`}).join('');
-$('runners').innerHTML=[[520,232,.95,0,''],[330,262,1.150,1,'b2'],[170,300,1.350,2,'b3']].map(([x,y,s,c,b])=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob ${b}">${foxG(COL[c])}</g></g>`).join('');
+const AV=[['girl','العدّاءة'],['boy','العدّاء']];
+const fox=(c,x='')=>`<img class="av" src="${AV[(+c||0)%2][0]}.jpg" alt="" ${x}>`;
 
 const SUB=['القراءة','الرياضيات'];
 const SK=[['المعلومة الصريحة','معنى الكلمة','الاستنتاج','الفكرة الرئيسة','ترتيب الأحداث','السبب والنتيجة'],['الأعداد والقيمة المنزلية','الجمع والطرح','الضرب والقسمة','الكسور','الهندسة والقياس','الأنماط والبيانات']];
@@ -165,8 +159,8 @@ const TX=[
 /* مولّد أسئلة الرياضيات */
 const num=(c,w)=>{const o=[c];for(const x of [...w,c+1,c+2,c+3,c+5])if(o.length<4&&x>=0&&!o.includes(x))o.push(x);return o.map(d)};
 const F=(a,b)=>`<span class="fr"><i>${d(a)}</i><i>${d(b)}</i></span>`;
-const grid=(w,h,dot)=>`<svg width="${w*36+4}" viewBox="0 0 ${w*36+4} ${h*36+4}" role="img" aria-label="شبكة">${Array.from({length:w*h},(_,i)=>{const x=2+i%w*36,y=2+Math.floor(i/w)*36;return dot?`<circle cx="${x+18}" cy="${y+18}" r="13" fill="#ee4f3a"/>`:`<rect x="${x}" y="${y}" width="36" height="36" fill="#9fe3ec" stroke="#2d1652" stroke-width="2"/>`}).join('')}</svg>`;
-const poly=n=>`<svg width="150" viewBox="0 0 120 120" role="img" aria-label="شكل هندسي"><polygon fill="#ffc933" stroke="#2d1652" stroke-width="4" points="${Array.from({length:n},(_,i)=>{const a=-Math.PI/2+(n==4?Math.PI/4:0)+i*2*Math.PI/n;return (60+52*Math.cos(a)).toFixed(1)+','+(62+52*Math.sin(a)).toFixed(1)}).join(' ')}"/></svg>`;
+const grid=(w,h,dot)=>`<svg width="${w*36+4}" viewBox="0 0 ${w*36+4} ${h*36+4}" role="img" aria-label="شبكة">${Array.from({length:w*h},(_,i)=>{const x=2+i%w*36,y=2+Math.floor(i/w)*36;return dot?`<circle cx="${x+18}" cy="${y+18}" r="13" fill="#d9534a"/>`:`<rect x="${x}" y="${y}" width="36" height="36" fill="#9fe3ec" stroke="#0d2b86" stroke-width="2"/>`}).join('')}</svg>`;
+const poly=n=>`<svg width="150" viewBox="0 0 120 120" role="img" aria-label="شكل هندسي"><polygon fill="#ffc933" stroke="#0d2b86" stroke-width="4" points="${Array.from({length:n},(_,i)=>{const a=-Math.PI/2+(n==4?Math.PI/4:0)+i*2*Math.PI/n;return (60+52*Math.cos(a)).toFixed(1)+','+(62+52*Math.sin(a)).toFixed(1)}).join(' ')}"/></svg>`;
 const G=[[
 ()=>{const g=shuf([1,2,3,4,5,6,7,8,9]).slice(0,4),p=R(1,3),x=g[3-p],n=g.join('');return[`ما القيمة المنزلية للرقم ${d(x)} في العدد ${d(n)}؟`,num(x*10**p,[x,x*10,x*100,x*1000]),`الرقم ${d(x)} في منزلة ${['','العشرات','المئات','الألوف'][p]}، فقيمته ${d(x*10**p)}.`]},
 ()=>{let n;do n=R(120,940);while(n%100==0);const c=Math.round(n/100)*100;return[`قرّب العدد ${d(n)} إلى أقرب مئة.`,num(c,[n%100<50?c+100:c-100,Math.round(n/10)*10,c+200]),`رقم العشرات ${d(Math.floor(n/10)%10)}، ${n%100<50?'وهو أقل من ٥ فتبقى المئات كما هي':'وهو ٥ أو أكثر فنزيد المئات واحدًا'}: ${d(c)}.`]},
@@ -177,15 +171,15 @@ const G=[[
 ()=>{const a=R(3,9),b=R(3,9),c=a*b;return[`ما ناتج ${d(a)} × ${d(b)}؟`,num(c,[c+a,c-a,a+b]),`${d(a)} × ${d(b)} = ${d(c)}.`]},
 ()=>{const k=R(3,9),c=R(3,9);return[`وزّعت المعلمة ${d(k*c)} من الأقلام بالتساوي على ${d(k)} أطفال. كم قلمًا يأخذ كل طفل؟`,num(c,[c+1,c-1,k*c-k]),`${d(k*c)} ÷ ${d(k)} = ${d(c)}، لأن ${d(c)} × ${d(k)} = ${d(k*c)}.`]},
 ()=>{const w=R(4,7),h=R(2,4);return['أيّ جملة ضرب تمثّل الشبكة؟',[`${d(h)} × ${d(w)}`,`${d(h)} × ${d(w+1)}`,`${d(h+1)} × ${d(w)}`,`${d(h)} + ${d(w)}`],`عدد الصفوف ${d(h)}، وفي كل صف ${d(w)}، فالجملة ${d(h)} × ${d(w)}.`,grid(w,h,1)]}],[
-()=>{const m=R(4,8);let n;do n=R(1,m-1);while(2*n==m);return['ما الكسر الذي يمثّل الجزء الملوّن؟',[F(n,m),F(m-n,m),F(n,m+1),F(m,n)],`الأجزاء كلها ${d(m)}، والملوّن منها ${d(n)}.`,`<svg width="320" viewBox="0 0 324 64" role="img" aria-label="شريط مقسّم">${Array.from({length:m},(_,i)=>`<rect x="${2+i*320/m}" y="2" width="${320/m}" height="60" fill="${i>=m-n?'#ee4f3a':'#fff'}" stroke="#2d1652" stroke-width="3"/>`).join('')}</svg>`]},
+()=>{const m=R(4,8);let n;do n=R(1,m-1);while(2*n==m);return['ما الكسر الذي يمثّل الجزء الملوّن؟',[F(n,m),F(m-n,m),F(n,m+1),F(m,n)],`الأجزاء كلها ${d(m)}، والملوّن منها ${d(n)}.`,`<svg width="320" viewBox="0 0 324 64" role="img" aria-label="شريط مقسّم">${Array.from({length:m},(_,i)=>`<rect x="${2+i*320/m}" y="2" width="${320/m}" height="60" fill="${i>=m-n?'#d9534a':'#fff'}" stroke="#0d2b86" stroke-width="3"/>`).join('')}</svg>`]},
 ()=>{const a=shuf([2,3,4,5,6,8,10]).slice(0,4).sort((x,y)=>x-y);return['أيّ الكسور التالية هو الأكبر؟',a.map(x=>F(1,x)),`إذا تساوى البسط فالكسر الأكبر هو صاحب المقام الأصغر، أي ${F(1,a[0])}.`]},
 ()=>{const k=R(2,5),c=R(3,9),n=k*c;return[`لدى خالد ${d(n)} من الطوابع. أعطى أخاه ${F(1,k)} الطوابع. كم طابعًا أعطاه؟`,num(c,[n-k,n-c,c+2]),`نقسم ${d(n)} ÷ ${d(k)} = ${d(c)}.`]}],[
-()=>{const w=R(5,9),h=R(2,4),c=2*(w+h);return['ما محيط المستطيل المرسوم بالسنتمترات؟',num(c,[w+h,w*h,c+2]),`${d(w)} + ${d(h)} + ${d(w)} + ${d(h)} = ${d(c)}.`,`<svg width="280" viewBox="0 0 280 150" role="img" aria-label="مستطيل طوله ${d(w)} وعرضه ${d(h)}"><rect x="60" y="8" width="210" height="100" fill="#cdf1f6" stroke="#2d1652" stroke-width="4"/><g font-size="19" font-weight="700" fill="#2d1652" text-anchor="middle"><text x="165" y="136">${d(w)} سم</text><text x="29" y="64">${d(h)} سم</text></g></svg>`]},
+()=>{const w=R(5,9),h=R(2,4),c=2*(w+h);return['ما محيط المستطيل المرسوم بالسنتمترات؟',num(c,[w+h,w*h,c+2]),`${d(w)} + ${d(h)} + ${d(w)} + ${d(h)} = ${d(c)}.`,`<svg width="280" viewBox="0 0 280 150" role="img" aria-label="مستطيل طوله ${d(w)} وعرضه ${d(h)}"><rect x="60" y="8" width="210" height="100" fill="#cdf1f6" stroke="#0d2b86" stroke-width="4"/><g font-size="19" font-weight="700" fill="#0d2b86" text-anchor="middle"><text x="165" y="136">${d(w)} سم</text><text x="29" y="64">${d(h)} سم</text></g></svg>`]},
 ()=>{const w=R(4,7),h=R(2,4),c=w*h;return['كم وحدة مربعة مساحة الشكل؟',num(c,[2*(w+h),c+w,c-1]),`في كل صف ${d(w)} مربعات، وعدد الصفوف ${d(h)}: ${d(w)} × ${d(h)} = ${d(c)}.`,grid(w,h)]},
 ()=>{const N={3:'مثلث',4:'مربع',5:'خماسي',6:'سداسي'},n=R(3,6);return['ما اسم هذا الشكل؟',[N[n],...Object.keys(N).filter(x=>x!=n).map(x=>N[x])],`عدد أضلاعه ${d(n)}، فهو ${N[n]}.`,poly(n)]},
 ()=>{const n=R(3,9);return[`كم سنتمترًا في ${d(n)} أمتار؟`,num(n*100,[n*10,n*1000,n]),`المتر الواحد ١٠٠ سنتمتر، إذن ${d(n)} × ١٠٠ = ${d(n*100)}.`]}],[
 ()=>{const s=R(3,9),a=R(2,30),c=a+4*s;return[`ما العدد التالي في النمط؟ ${[0,1,2,3].map(i=>d(a+i*s)).join(' ، ')} ، ...`,num(c,[c+1,c-1,c+s]),`يزيد النمط ${d(s)} كل مرة: ${d(a+3*s)} + ${d(s)} = ${d(c)}.`]},
-()=>{const N=['تفاح','موز','برتقال','عنب'],v=shuf([3,4,5,6,7,8,9,10]).slice(0,4),o=shuf([0,1,2,3]).slice(0,2).sort((a,b)=>v[b]-v[a]),c=v[o[0]]-v[o[1]];return[`يبيّن التمثيل الفاكهة المفضلة لطلاب الصف. كم يزيد عدد من اختاروا ال${N[o[0]]} على من اختاروا ال${N[o[1]]}؟`,num(c,[v[o[0]],v[o[1]],v[o[0]]+v[o[1]]]),`${d(v[o[0]])} − ${d(v[o[1]])} = ${d(c)}.`,`<div style="max-width:420px">${N.map((n,i)=>`<div style="display:grid;grid-template-columns:64px 1fr 32px;gap:8px;align-items:center;margin:6px 0"><span>${n}</span><i style="height:28px;border-radius:6px;background:${['#ee4f3a','#ffc933','#f58a1f','#7a4fc0'][i]};width:${v[i]*10}%"></i><b>${d(v[i])}</b></div>`).join('')}</div>`]}]];
+()=>{const N=['تفاح','موز','برتقال','عنب'],v=shuf([3,4,5,6,7,8,9,10]).slice(0,4),o=shuf([0,1,2,3]).slice(0,2).sort((a,b)=>v[b]-v[a]),c=v[o[0]]-v[o[1]];return[`يبيّن التمثيل الفاكهة المفضلة لطلاب الصف. كم يزيد عدد من اختاروا ال${N[o[0]]} على من اختاروا ال${N[o[1]]}؟`,num(c,[v[o[0]],v[o[1]],v[o[0]]+v[o[1]]]),`${d(v[o[0]])} − ${d(v[o[1]])} = ${d(c)}.`,`<div style="max-width:420px">${N.map((n,i)=>`<div style="display:grid;grid-template-columns:64px 1fr 32px;gap:8px;align-items:center;margin:6px 0"><span>${n}</span><i style="height:28px;border-radius:6px;background:${['#d9534a','#ffc933','#f58a1f','#8b5cc9'][i]};width:${v[i]*10}%"></i><b>${d(v[i])}</b></div>`).join('')}</div>`]}]];
 
 const pack=(s,q,p)=>{const k=shuf([0,1,2,3]);return{s,t:q[0],o:k.map(i=>q[1][i]),a:k.indexOf(0),e:q[2],v:q[3]||'',p}};
 const rq=(t,s)=>pack(s,[...TX[t][2][s]],t);
@@ -201,7 +195,7 @@ const tot=a=>pc(a.sk.reduce((t,x)=>[t[0]+x[0],t[1]+x[1]],[0,0]));
 const last=(p,sub)=>p.att.filter(a=>a.sub==sub&&a.type==0).slice(-1)[0];
 const weak=(p,sub)=>{const l=last(p,sub);return l?six.filter(s=>pc(l.sk[s])<80).sort((a,b)=>pc(l.sk[a])-pc(l.sk[b])).slice(0,3):[]};
 const TYPE=['تشخيصي','تدريبي','علاجي'];
-const clr=x=>x>=80?'#3fae7a':x>=50?'#ffc933':'#2d1652';
+const clr=x=>x>=80?'#25a184':x>=50?'#ffc933':'#0d2b86';
 const lane=(nm,x,c)=>`<div class="lane"><div class="nm"><span>${nm}</span><span>${d(x)}٪</span></div><div class="bar"><i style="width:${x}%;--c:${clr(x)}"></i>${fox(c,`style="inset-inline-start:calc((100% - 42px)*${x/100})"`)}</div></div>`;
 
 let S={pl:{},cur:'',sub:0,draft:{}},T=[],view='home',res=null,cls='',tsub=0,sure=false,demo=false;
@@ -215,17 +209,22 @@ const on=(i,f)=>{const e=$(i);if(e)e.onclick=f};
 const all=(q,f)=>app.querySelectorAll(q).forEach(e=>e.onclick=()=>f(+e.dataset.i));
 const CL=[1,2,3,4,5,6].map(i=>'٣-'+d(i));
 
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function burst(x,y,n,c){if(calm)return;for(let i=0;i<n;i++){const e=document.createElement('i'),z=R(8,24),a=Math.random()*6.283,l=R(60,190);e.className='fly';e.style.cssText=`left:${x}px;top:${y}px;width:${z}px;height:${z}px;background:${c[i%c.length]};--x:${Math.cos(a)*l}px;--y:${Math.sin(a)*l-60}px`;document.body.append(e);setTimeout(()=>e.remove(),1200)}}
+const PAL=['#ffce3a','#8b5cc9','#25a184','#8fd0f8','#ff8f86'];
+$('bub').innerHTML=Array.from({length:14},(_,i)=>`<button class="bb" tabindex="-1" style="left:${(i*37+4)%94}%;--s:${R(22,62)}px;--t:${R(9,17)}s;--w:-${R(0,16)}s"></button>`).join('');
+$('bub').onclick=e=>{const b=e.target.closest('.bb');if(!b)return;const q=b.getBoundingClientRect();burst(q.x+q.width/2,q.y+q.height/2,10,['#ffffffcc','#8fd0f8','#ffb3e6']);b.style.visibility='hidden';setTimeout(()=>b.style.visibility='',2500)};
 function render(){
  $('hero').hidden=view!='home';$('nHome').className=view=='teach'?'':'on';$('nTeach').className=view=='teach'?'on':'';
  $('who').textContent=P()&&view!='teach'?P().name:'مضمار نافس';
  if(view=='quiz'&&!P()?.quiz||view=='res'&&!res||view=='pick'&&!P())view='home';
  ({home,pick,quiz,res:result,teach})[view]();
 }
-const ICO=['<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="19" fill="#fff" stroke="#2d1652" stroke-width="6"/><path d="M42 42l15 15" stroke="#2d1652" stroke-width="9" stroke-linecap="round"/><path d="M19 29l6 7 12-14" stroke="#ee4f3a" stroke-width="5" fill="none"/></svg>','<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24h9v16H8zm39 0h9v16h-9z" fill="#2d1652"/><path d="M15 16h9v32h-9zm25 0h9v32h-9z" fill="#25bfd3" stroke="#2d1652" stroke-width="3"/><path d="M24 29h16v6H24z" fill="#2d1652"/></svg>','<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="18" width="50" height="38" rx="8" fill="#7a4fc0"/><path d="M22 18v-8h20v8" stroke="#2d1652" stroke-width="6" fill="none"/><path d="M28 26h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/></svg>'];
+const ICO=[0,1,2].map(i=>`<img class="pic" src="c${i}.jpg" alt="">`);
 function home(){
  const p=P();
  if(!p){const f=S.draft;f.c=f.c??0;
-  app.innerHTML=`<section class="join"><form class="in" id="jf"><label>اسم الطالب أو الطالبة<input id="nm" maxlength="40" autocomplete="off" value="${esc(f.n||'')}"></label><label>الفصل<select id="cl">${CL.map(c=>`<option${c==f.k?' selected':''}>${c}</option>`).join('')}</select></label><div>لون القميص<div class="shirts">${COL.map((c,i)=>`<button type="button" data-i="${i}" aria-label="قميص ${d(i+1)}" aria-pressed="${i==f.c}">${fox(c)}</button>`).join('')}</div></div><button>إلى خط البداية</button><p id="er" role="alert" style="font-weight:700"></p></form></section>
+  app.innerHTML=`<section class="join"><form class="in" id="jf"><label>اسم الطالب أو الطالبة<input id="nm" maxlength="40" autocomplete="off" value="${esc(f.n||'')}"></label><label>الفصل<select id="cl">${CL.map(c=>`<option${c==f.k?' selected':''}>${c}</option>`).join('')}</select></label><div>اختر من يركض معك<div class="shirts">${AV.map((c,i)=>`<button type="button" data-i="${i}" aria-label="${c[1]}" aria-pressed="${i==f.c%2}">${fox(i)}</button>`).join('')}</div></div><button>إلى خط البداية</button><p id="er" role="alert" style="font-weight:700"></p></form></section>
   <div class="in stack"><h2>ثلاثة أشواط للوصول</h2><div class="types">${[['تشخيصي','يكشف مستواك في ست مهارات.'],['تدريبي','تختار مهارة وتعرف الجواب فورًا.'],['علاجي','يقوّي أضعف ثلاث مهارات عندك.']].map((t,i)=>`<div class="type">${ICO[i]}<h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div>
   ${Object.keys(S.pl).length?`<h3>سبق أن تسابق على هذا الجهاز</h3><div class="chips">${Object.keys(S.pl).map((k,i)=>`<button class="old" data-i="${i}">${esc(S.pl[k].name)}</button>`).join('')}</div>`:''}</div>`;
   $('nm').oninput=()=>{f.n=$('nm').value;save()};$('cl').onchange=()=>{f.k=$('cl').value;save()};
@@ -238,41 +237,46 @@ function home(){
  app.innerHTML=`<div class="subs">${SUB.map((s,i)=>`<button data-i="${i}" aria-pressed="${i==S.sub}">${s}</button>`).join('')}</div><div class="in stack">
  ${p.quiz?`<div class="tip row"><b style="flex:1 1 200px">لديك اختبار ${TYPE[p.quiz.type]} لم يكتمل في ${SUB[p.quiz.sub]}.</b><button id="cont">أكمل السباق</button></div>`:''}
  <h2>أهلًا ${esc(p.name.split(' ')[0])}، اختر الشوط</h2><div class="types">
- <div class="type">${ICO[0]}<h3>تشخيصي</h3><p>${d(12)} سؤالًا في ست مهارات. تظهر النتيجة في النهاية.</p><button id="t0">${l?'أعد القياس بأسئلة أخرى':'ابدأ التشخيص'}</button></div>
+ <div class="type">${ICO[0]}<h3>تشخيصي</h3><p>${d(12)} سؤالًا، والوقت ${d(20)} دقيقة. تظهر النتيجة في النهاية.</p><button id="t0">${l?'أعد القياس بأسئلة أخرى':'ابدأ التشخيص'}</button></div>
  <div class="type">${ICO[1]}<h3>تدريبي</h3><p>اختر مهارة، واعرف الجواب والشرح بعد كل سؤال.</p><button id="t1">اختر مهارة</button></div>
  <div class="type">${ICO[2]}<h3>علاجي</h3><p>${!l?'يُفتح بعد الاختبار التشخيصي.':w.length?'مهاراتك التي تحتاج تقوية: '+w.map(s=>SK[S.sub][s]).join('، ')+'.':'أتقنت كل المهارات في آخر تشخيص، لا تحتاج علاجًا.'}</p><button id="t2"${w.length?'':' disabled'}>ابدأ العلاج</button></div></div>
- ${l?`<h2>مضمار مهاراتي في ${SUB[S.sub]}</h2><div>${six.map(s=>lane(SK[S.sub][s],pc(l.sk[s]),COL[p.c])).join('')}</div><button id="send">أرسل نتائجي للمعلمة</button>`:''}
+ ${l?`<h2>مضمار مهاراتي في ${SUB[S.sub]}</h2><div>${six.map(s=>lane(SK[S.sub][s],pc(l.sk[s]),p.c)).join('')}</div><button id="send">أرسل نتائجي للمعلمة</button>`:''}
  <div><button class="btn l" id="sw">تبديل الطالب</button></div></div>`;
  all('.subs button',i=>{S.sub=i;save();home()});
  on('cont',()=>go('quiz'));on('t0',()=>start(0));on('t1',()=>go('pick'));on('t2',()=>start(2));on('sw',()=>{S.cur='';save();go('home')});
  on('send',()=>{res=l;go('res');$('sendbox').scrollIntoView()});
 }
 function pick(){app.innerHTML=`<div class="in stack"><h2>تدريب ${SUB[S.sub]}</h2><p>أي مهارة نتدرب عليها؟</p><div class="opts">${['كل المهارات',...SK[S.sub]].map((s,i)=>`<button data-i="${i-1}">${s}</button>`).join('')}</div><button class="btn l" id="bk">رجوع</button></div>`;all('.opts button',i=>start(1,i));on('bk',()=>go('home'))}
-function start(type,skill=-1){const p=P();p.quiz={sub:S.sub,type,i:0,q:build(S.sub,type,skill,p),r:[]};save();go('quiz')}
+const LIM=20*60,mmss=t=>d(Math.floor(t/60))+':'+d(String(t%60).padStart(2,'0'));
+function clock(){const z=P()?.quiz,e=$('ck');if(!z||!e)return;e.className='clock'+(z.left<=120?' low':'');$('ct').textContent=mmss(z.left);$('cb').style.width=100*z.left/LIM+'%'}
+setInterval(()=>{const z=P()?.quiz;if(view!='quiz'||document.hidden||!z||z.type)return;z.left=Math.max(0,z.left-1);if(z.left%5==0)save();clock();if(!z.left)finish(true)},1000);
+function start(type,skill=-1){const p=P();p.quiz={sub:S.sub,type,i:0,q:build(S.sub,type,skill,p),r:[],left:LIM};save();go('quiz')}
 function quiz(){
- const p=P(),z=p.quiz,q=z.q[z.i],n=z.q.length,r=z.r[z.i],live=z.type>0,done=live&&r!=null,x=100*z.i/n;
- app.innerHTML=`<div class="in quiz"><div class="lane run"><div class="nm"><span>${TYPE[z.type]}، ${SUB[z.sub]}</span><span>السؤال ${d(z.i+1)} من ${d(n)}</span></div><div class="bar"><i style="width:${x}%;--c:#ffc933"></i>${fox(COL[p.c],`style="inset-inline-start:calc((100% - 54px)*${x/100})"`)}</div></div>
+ const p=P(),z=p.quiz;z.left??(z.left=LIM);const q=z.q[z.i],n=z.q.length,r=z.r[z.i],live=z.type>0,done=live&&r!=null,x=100*z.i/n;
+ app.innerHTML=`<div class="in quiz"><div class="lane run"><div class="nm"><span>${TYPE[z.type]}، ${SUB[z.sub]}</span><span>السؤال ${d(z.i+1)} من ${d(n)}</span></div><div class="bar"><i style="width:${x}%;--c:#ffc933"></i>${fox(p.c,`style="inset-inline-start:calc((100% - 54px)*${x/100})"`)}</div></div>
+ ${z.type==0?`<div class="clock" id="ck" role="timer" aria-label="الوقت المتبقي"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 2h8v6h-8z" fill="currentColor"/><circle cx="20" cy="23" r="14" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M20 14v9l6 4" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></svg><span id="ct"></span><div><i id="cb"></i></div></div>`:''}
  ${z.type==2&&(z.i==0||z.q[z.i-1].s!=q.s)?`<div class="tip"><h3>تذكّر: ${SK[z.sub][q.s]}</h3><p>${TIP[z.sub][q.s]}</p></div>`:''}
  ${q.p!=null?`<article class="pass"><h3>${TX[q.p][0]}</h3><p>${TX[q.p][1]}</p></article>`:''}
  <div class="qt">${q.t}</div>${q.v?`<div class="vis">${q.v}</div>`:''}
  <div class="opts">${q.o.map((o,i)=>`<button data-i="${i}" aria-pressed="${r==i}"${done?' disabled':''} class="${done?(i==q.a?'good':i==r?'bad':''):''}"><b>${'أبجد'[i]}</b><span>${o}</span></button>`).join('')}</div>
  <div id="fb" role="status">${done?`<div class="fb ${r==q.a?'g':'n'}"><h3>${r==q.a?'إجابة صحيحة، أحسنت!':'اقتربت. الجواب: '+q.o[q.a]}</h3><p>${q.e}</p></div>`:''}</div>
  <div class="row"><button id="nx"${r==null?' disabled':''}>${z.i==n-1?'خط النهاية':'التالي'}</button>${!live&&z.i?'<button class="btn l" id="pv">السابق</button>':''}<button class="btn l" id="qt">توقف وأكمل لاحقًا</button></div></div>`;
- all('.opts button',i=>{z.r[z.i]=i;save();const y=scrollY;quiz();scrollTo(0,y);if(live)$('fb').scrollIntoView({block:'center'})});
+ clock();
+ all('.opts button',i=>{z.r[z.i]=i;save();const y=scrollY;quiz();app.querySelector('.opts').classList.add('still');scrollTo(0,y);if(live){$('fb').scrollIntoView({block:'center'});if(i==q.a)burst(innerWidth/2,innerHeight/2,26,PAL)}});
  on('nx',()=>{if(z.i<n-1){z.i++;save();const same=q.p!=null&&z.q[z.i].p==q.p&&z.type==0;const y=scrollY;quiz();if(!same)scrollTo(0,0);else scrollTo(0,y)}else finish()});
  on('pv',()=>{z.i--;save();quiz()});on('qt',()=>go('home'));
 }
-function finish(){const p=P(),z=p.quiz,sk=six.map(()=>[0,0]);z.q.forEach((q,i)=>{sk[q.s][1]++;if(z.r[i]==q.a)sk[q.s][0]++});
- const t=new Date;res={id:Math.random().toString(36).slice(2,8),sub:z.sub,type:z.type,d:t.getDate()+'/'+(t.getMonth()+1),sk,rev:z.q.map((q,i)=>[q,z.r[i]]).filter(([q,r])=>q.a!=r)};
- const {rev,...a}=res;p.att.push(a);delete p.quiz;S.sub=z.sub;save();go('res')}
+function finish(out){const p=P(),z=p.quiz,sk=six.map(()=>[0,0]);z.q.forEach((q,i)=>{sk[q.s][1]++;if(z.r[i]==q.a)sk[q.s][0]++});
+ const t=new Date;res={id:Math.random().toString(36).slice(2,8),sub:z.sub,type:z.type,d:t.getDate()+'/'+(t.getMonth()+1),sk,rev:z.q.map((q,i)=>[q,z.r[i]]).filter(([q,r])=>q.a!=r),out:out===true,used:z.type?0:LIM-z.left};
+ const {rev,out:o_,used,...a}=res;p.att.push(a);delete p.quiz;S.sub=z.sub;save();go('res');if(tot(a)>=50)[0,350,700].forEach((t,i)=>setTimeout(()=>burst(innerWidth*[.5,.2,.8][i],innerHeight*.35,30,PAL),t))}
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
 const msg=(p,a)=>{const f=[0,1].flatMap(s=>{const x=p.att.filter(a=>a.sub==s&&a.type==0);return x.length>1?[x[0],x[x.length-1]]:x}),k=p.att.filter(a=>a.type==2).slice(-2);
  return `مضمار نافس: ${p.name}، فصل ${p.cls}\n${SUB[a.sub]}، ${TYPE[a.type]}: ${d(tot(a))}٪\nالرمز:\nNF1.${enc([p.id,p.name,p.cls,[...f,...k].map(a=>[a.id,a.sub,a.type,a.d,a.sk])])}.`};
 function result(){
  const p=P(),a=res,x=tot(a),sk=six.filter(s=>a.sk[s][1]),m=msg(p,a),w=weak(p,a.sub);
- app.innerHTML=`<section class="score"><div class="in">${fox(COL[p.c])}<div><div class="big">${d(x)}٪</div><h2>${x>=80?'وصلت خط النهاية بطلًا!':x>=50?'سباق جيد، واصل التدريب':'بداية شجاعة، والتدريب يقوّيك'}</h2><p>${esc(p.name)}، ${SUB[a.sub]}، اختبار ${TYPE[a.type]}</p></div></div></section>
- <div class="in stack"><h2>نتيجتك في كل مهارة</h2><div>${sk.map(s=>lane(SK[a.sub][s],pc(a.sk[s]),COL[p.c])).join('')}</div>
+ app.innerHTML=`<section class="score"><div class="in"><img class="rn" src="run-${AV[(+p.c||0)%2][0]}.jpg" alt=""><div><div class="big">${d(x)}٪</div><h2>${x>=80?'وصلت خط النهاية بطلًا!':x>=50?'سباق جيد، واصل التدريب':'بداية شجاعة، والتدريب يقوّيك'}</h2><p>${esc(p.name)}، ${SUB[a.sub]}، اختبار ${TYPE[a.type]}</p>${a.out?'<p><b>انتهى الوقت. الأسئلة التي لم تُجب عنها لم تُحسب لها درجة.</b></p>':a.used?`<p>أنهيت الاختبار في ${mmss(a.used)}</p>`:''}</div></div></section>
+ <div class="in stack"><h2>نتيجتك في كل مهارة</h2><div>${sk.map(s=>lane(SK[a.sub][s],pc(a.sk[s]),p.c)).join('')}</div>
  <div class="row">${a.type!=1&&w.length?`<button id="fix">${a.type==2?'أعد العلاج':'ابدأ العلاج لأضعف مهاراتي'}</button>`:''}<button class="btn l" id="hm">العودة إلى المضمار</button></div>
  ${a.rev?.length?`<details class="tip"><summary><b>راجع أخطائي (${d(a.rev.length)})</b></summary>${a.rev.map(([q])=>`<div style="margin-top:14px"><b>${q.p!=null?'«'+TX[q.p][0]+'» ':''}${q.t}</b>${q.v?`<div class="vis">${q.v}</div>`:''}<p>الجواب: ${q.o[q.a]}. ${q.e}</p></div>`).join('')}</details>`:''}</div>
  ${a.type!=1?`<section class="join" id="sendbox"><div class="in" style="display:block"><h2>أرسل نتيجتك للمعلمة</h2><p>تُرسل رسالة فيها اسمك ونتيجتك ورمزها كما هي دون تعديل.</p><div class="row" style="margin-top:12px"><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">إرسال بالواتساب</a><button class="btn l" id="cp">نسخ الرسالة</button></div><textarea id="mt" readonly hidden rows="5" style="margin-top:12px"></textarea></div></section>`:''}`;
@@ -291,7 +295,7 @@ function teach(note=''){
  <div class="row"><button id="add">أضيفي النتائج</button>${!T.length||demo?`<button class="btn l" id="dm">${demo?'إخفاء المثال':'شاهدي مثالًا'}</button>`:''}</div><p id="nt" role="status"><b>${note}</b></p>
  ${src.length?`<div class="row"><label style="flex:1 1 130px">الفصل<select id="fc"><option value="">كل الفصول</option>${CL.map(c=>`<option${c==cls?' selected':''}>${c}</option>`).join('')}</select></label><label style="flex:1 1 130px">المادة<select id="fs">${SUB.map((s,i)=>`<option value="${i}"${i==tsub?' selected':''}>${s}</option>`).join('')}</select></label></div>${demo?'<p><b>هذه بيانات مثال وليست لطلاب حقيقيين.</b></p>':''}`:'<p>لا توجد نتائج بعد.</p>'}</div>
  ${L.length?`<section class="weak"><div class="in"><h2>أضعف ٣ مهارات</h2><ol>${wk.map(([s,x])=>{const g=L.filter(p=>pc(last(p,tsub).sk[s])<80);return `<li>${SK[tsub][s]}<strong>${d(x)}٪</strong><span class="sm">${g.length?'مجموعة العلاج: '+g.map(p=>esc(p.name)).join('، '):'الجميع أتقنها'}</span></li>`}).join('')}</ol></div></section>
- <div class="in stack"><h2>إتقان المهارات</h2><div>${av.map(([s,x])=>lane(SK[tsub][s],x,COL[0])).join('')}</div><h2>${d(L.length)} من الطلاب والطالبات</h2>
+ <div class="in stack"><h2>إتقان المهارات</h2><div>${av.map(([s,x])=>lane(SK[tsub][s],x,0)).join('')}</div><h2>${d(L.length)} من الطلاب والطالبات</h2>
  <table><thead><tr><th>الاسم</th><th>الفصل</th><th>أول قياس</th><th>آخر قياس</th></tr></thead><tbody>${L.map(p=>[p,tot(last(p,tsub))]).sort((a,b)=>a[1]-b[1]).map(([p,x])=>{const f=p.att.filter(a=>a.sub==tsub&&a.type==0);return `<tr><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td>${d(tot(f[0]))}٪</td><td><b>${f.length>1?d(x)+'٪':'لم يُعد'}</b></td></tr>`}).join('')}</tbody></table>
  ${demo?'':`<p class="sm">النتائج محفوظة على هذا الجهاز وفي هذا المتصفح فقط.</p><button class="btn l" id="rm">${sure?'اضغطي مرة أخرى لتأكيد حذف كل النتائج':'حذف كل النتائج'}</button>`}</div>`:src.length?'<div class="in"><p>لا توجد نتائج تشخيصية لهذا الاختيار.</p></div>':''}`;
  $('tx').oninput=()=>{S.tx=$('tx').value;save()};
