@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="تدريب تفاعلي على مهارات نافس في القراءة والرياضيات للصف الثالث الابتدائي">
+<meta name="description" content="تدريب تفاعلي على مهارات نافس في لغتي للصف الثالث الابتدائي">
 <meta property="og:title" content="مضمار نافس للصف الثالث"><meta property="og:image" content="https://munazzim-almuallim.github.io/midmar/hero.jpg">
 <title>مضمار نافس للصف الثالث</title>
-<meta name="claude:search" content="مضمار نافس: موقع تدريب تفاعلي بالعربية للصف الثالث الابتدائي في القراءة والرياضيات. يدخل الطالب اسمه ويختار عدّاءه ثم يبدأ اختبارًا تشخيصيًا أو تدريبيًا أو علاجيًا، وتظهر نتيجته لكل مهارة على شكل مضمار سباق ملوّن. فيه لوحة للمعلمة تجمع النتائج وتعرض أضعف ٣ مهارات. Nafs practice quiz, grade 3.">
+<meta name="claude:search" content="مضمار نافس: موقع تدريب تفاعلي بالعربية للصف الثالث الابتدائي في لغتي. يدخل الطالب اسمه ويختار عدّاءه ثم يبدأ اختبارًا تشخيصيًا أو تدريبيًا أو علاجيًا، وتظهر نتيجته لكل مهارة على شكل مضمار سباق ملوّن. فيه لوحة للمعلمة تجمع النتائج وتعرض أضعف ٣ مهارات. Nafs practice quiz, grade 3.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--sky:#8fd0f8;--track:#c9443c;--sun:#ffce3a;--ink:#0d2b86;--soft:#fff3d1;--ok:#12805a;--w:#fff}
@@ -48,14 +48,13 @@ main .type,main .opts button{animation:pop .4s ease-out backwards}.type:nth-chil
 <nav><div class="in"><b id="who">مضمار نافس</b><span class="row" style="gap:0"><button id="nHome">المضمار</button><button id="nTeach">للمعلمة</button></span></div></nav>
 <header id="hero">
 <img class="bg" src="hero.jpg" alt="" aria-hidden="true"><img class="scene" src="hero.jpg" width="1491" height="1055" alt="مضمار نافس: طالبة وطالب يركضان على مضمار نحو خط النهاية والكأس">
-<h1>مضمار نافس</h1><p>القراءة والرياضيات للصف الثالث الابتدائي</p>
+<h1>مضمار نافس</h1><p>لغتي للصف الثالث الابتدائي</p>
 <div id="bub" aria-hidden="true"></div>
 </header>
 <style>
 main{background:#fff;min-height:60vh}
 .join{background:var(--sun)}.join .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:end}
 .shirts{display:flex;gap:8px}.shirts button{padding:0;width:84px;height:84px;background:#fff;border-radius:50%}.shirts button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}.av{border-radius:50%;border:3px solid #fff;object-fit:cover}.shirts .av{width:78px;height:78px}
-.subs{display:grid;grid-template-columns:1fr 1fr}.subs button{border-radius:0;min-height:78px;font-size:22px;background:#e3f3fe;color:var(--ink)}.subs button[aria-pressed=true]{background:var(--sky);box-shadow:inset 0 -8px 0 var(--ink)}
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .type{border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.type{overflow:hidden}.type .pic{display:block;width:calc(100% + 44px);max-width:none;margin:-22px -22px 4px;height:170px;object-fit:cover}.type button{margin-top:auto}
 .type:nth-child(1){background:#fff0b8}.type:nth-child(2){background:#d3f1e6}.type:nth-child(3){background:#e4d7fa}
@@ -93,10 +92,9 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]
 const AV=[['girl','العدّاءة'],['boy','العدّاء']];
 const fox=(c,x='')=>`<img class="av" src="${AV[(+c||0)%2][0]}.jpg" alt="" ${x}>`;
 
-const SUB=['القراءة','الرياضيات'];
-const SK=[['المعلومة الصريحة','معنى الكلمة','الاستنتاج','الفكرة الرئيسة','ترتيب الأحداث','السبب والنتيجة'],['الأعداد والقيمة المنزلية','الجمع والطرح','الضرب والقسمة','الكسور','الهندسة والقياس','الأنماط والبيانات']];
-const TIP=[['الجواب مكتوب في النص. ابحث عن كلمة من السؤال داخل النص، ثم اقرأ الجملة كاملة.','اقرأ الجملة التي فيها الكلمة، وضع كل خيار مكانها. الخيار الذي لا يغيّر المعنى هو الصحيح.','الجواب ليس مكتوبًا، لكن في النص دليل عليه. اسأل نفسك: ما الذي يدل عليه تصرّف الشخصية؟','الفكرة الرئيسة تتحدث عن النص كله، لا عن جملة واحدة منه.','ابحث عن كلمات الترتيب مثل: أولًا، ثم، بعد ذلك، أخيرًا.','السبب يجيب عن «لماذا؟» والنتيجة تجيب عن «ماذا حدث بعد ذلك؟».'],
-['المنازل من اليمين: آحاد، ثم عشرات، ثم مئات، ثم ألوف. وللتقريب إلى أقرب مئة انظر إلى رقم العشرات.','ابدأ من الآحاد. في الجمع قد تحمل ١، وفي الطرح قد تستلف من المنزلة التالية.','الضرب جمع متكرر: ٣ × ٤ تعني ٤ + ٤ + ٤. والقسمة توزيع بالتساوي، وهي عكس الضرب.','العدد السفلي (المقام) عدد الأجزاء كلها، والعدد العلوي (البسط) عدد الأجزاء التي نتحدث عنها.','المحيط مجموع أطوال الأضلاع حول الشكل، والمساحة عدد المربعات داخله.','في النمط اعرف كم يزيد العدد كل مرة. وفي التمثيل اقرأ العدد الذي بجانب كل عمود.']];
+const SUB=['لغتي'];
+const SK=[['المعلومة الصريحة','معنى الكلمة','الاستنتاج','الفكرة الرئيسة','ترتيب الأحداث','السبب والنتيجة']];
+const TIP=[['الجواب مكتوب في النص. ابحث عن كلمة من السؤال داخل النص، ثم اقرأ الجملة كاملة.','اقرأ الجملة التي فيها الكلمة، وضع كل خيار مكانها. الخيار الذي لا يغيّر المعنى هو الصحيح.','الجواب ليس مكتوبًا، لكن في النص دليل عليه. اسأل نفسك: ما الذي يدل عليه تصرّف الشخصية؟','الفكرة الرئيسة تتحدث عن النص كله، لا عن جملة واحدة منه.','ابحث عن كلمات الترتيب مثل: أولًا، ثم، بعد ذلك، أخيرًا.','السبب يجيب عن «لماذا؟» والنتيجة تجيب عن «ماذا حدث بعد ذلك؟».']];
 /* لكل نص ستة أسئلة بترتيب المهارات، والخيار الأول هو الصحيح (تُخلط الخيارات عند العرض) */
 const TX=[
 ['نَخْلَةُ جَدِّي','في مزرعة جدي نخلة عالية زرعها قبل أن يولد أبي. في الصيف الماضي لاحظت سارة أن سعف النخلة أصبح أصفر. أخبرت سارة جدها، ففحص التربة فوجدها جافة، ثم أصلح أنبوب الماء المكسور، وبعد ذلك سقى النخلة كل صباح. بعد أسابيع عاد السعف أخضر، فابتسم الجد وقال: لولا انتباهك لخسرنا نخلتنا.',[
@@ -156,39 +154,13 @@ const TX=[
 ['ماذا فعلت نورة بعد فتح الحصالة مباشرة؟',['عدّت النقود','ذهبت إلى المتجر','اختارت الوشاح','عانقت أمها'],'ورد: فتحت الحصالة، ثم عدت النقود.'],
 ['لماذا اختارت نورة اللون الأزرق؟',['لأن أمها تحبه','لأنه أرخص الألوان','لأن أباها طلبه','لأنه اللون الوحيد'],'ورد: لأن أمها تحب هذا اللون.']]]];
 
-/* مولّد أسئلة الرياضيات */
-const num=(c,w)=>{const o=[c];for(const x of [...w,c+1,c+2,c+3,c+5])if(o.length<4&&x>=0&&!o.includes(x))o.push(x);return o.map(d)};
-const F=(a,b)=>`<span class="fr"><i>${d(a)}</i><i>${d(b)}</i></span>`;
-const grid=(w,h,dot)=>`<svg width="${w*36+4}" viewBox="0 0 ${w*36+4} ${h*36+4}" role="img" aria-label="شبكة">${Array.from({length:w*h},(_,i)=>{const x=2+i%w*36,y=2+Math.floor(i/w)*36;return dot?`<circle cx="${x+18}" cy="${y+18}" r="13" fill="#d9534a"/>`:`<rect x="${x}" y="${y}" width="36" height="36" fill="#9fe3ec" stroke="#0d2b86" stroke-width="2"/>`}).join('')}</svg>`;
-const poly=n=>`<svg width="150" viewBox="0 0 120 120" role="img" aria-label="شكل هندسي"><polygon fill="#ffc933" stroke="#0d2b86" stroke-width="4" points="${Array.from({length:n},(_,i)=>{const a=-Math.PI/2+(n==4?Math.PI/4:0)+i*2*Math.PI/n;return (60+52*Math.cos(a)).toFixed(1)+','+(62+52*Math.sin(a)).toFixed(1)}).join(' ')}"/></svg>`;
-const G=[[
-()=>{const g=shuf([1,2,3,4,5,6,7,8,9]).slice(0,4),p=R(1,3),x=g[3-p],n=g.join('');return[`ما القيمة المنزلية للرقم ${d(x)} في العدد ${d(n)}؟`,num(x*10**p,[x,x*10,x*100,x*1000]),`الرقم ${d(x)} في منزلة ${['','العشرات','المئات','الألوف'][p]}، فقيمته ${d(x*10**p)}.`]},
-()=>{let n;do n=R(120,940);while(n%100==0);const c=Math.round(n/100)*100;return[`قرّب العدد ${d(n)} إلى أقرب مئة.`,num(c,[n%100<50?c+100:c-100,Math.round(n/10)*10,c+200]),`رقم العشرات ${d(Math.floor(n/10)%10)}، ${n%100<50?'وهو أقل من ٥ فتبقى المئات كما هي':'وهو ٥ أو أكثر فنزيد المئات واحدًا'}: ${d(c)}.`]},
-()=>{const g=shuf([1,2,3,4,5,6,7,8,9]).slice(0,4),s=new Set;while(s.size<4)s.add(+shuf(g).join(''));const a=[...s].sort((x,y)=>y-x);return['أيّ الأعداد التالية هو الأكبر؟',a.map(d),`نقارن من منزلة الألوف ثم المئات، فالأكبر ${d(a[0])}.`]}],[
-()=>{const a=R(125,480),b=R(115,490),c=a+b;return[`ما ناتج ${d(a)} + ${d(b)}؟`,num(c,[c-10,c+10,c-100]),`نجمع الآحاد ثم العشرات ثم المئات: ${d(c)}.`]},
-()=>{const b=R(115,390),c=R(110,480),a=b+c;return[`ما ناتج ${d(a)} − ${d(b)}؟`,num(c,[c+10,c-10,c+100]),`للتحقق: ${d(c)} + ${d(b)} = ${d(a)}.`]},
-()=>{const a=R(210,480),b=R(105,190),e=R(30,95),c=a-b+e;return[`في المكتبة ${d(a)} من الكتب. أُعير منها ${d(b)}، ثم أُضيف إليها ${d(e)}. كم عدد الكتب الآن؟`,num(c,[a-b,a+b+e,a-b-e]),`نطرح ثم نجمع: ${d(a)} − ${d(b)} = ${d(a-b)}، ثم ${d(a-b)} + ${d(e)} = ${d(c)}.`]}],[
-()=>{const a=R(3,9),b=R(3,9),c=a*b;return[`ما ناتج ${d(a)} × ${d(b)}؟`,num(c,[c+a,c-a,a+b]),`${d(a)} × ${d(b)} = ${d(c)}.`]},
-()=>{const k=R(3,9),c=R(3,9);return[`وزّعت المعلمة ${d(k*c)} من الأقلام بالتساوي على ${d(k)} أطفال. كم قلمًا يأخذ كل طفل؟`,num(c,[c+1,c-1,k*c-k]),`${d(k*c)} ÷ ${d(k)} = ${d(c)}، لأن ${d(c)} × ${d(k)} = ${d(k*c)}.`]},
-()=>{const w=R(4,7),h=R(2,4);return['أيّ جملة ضرب تمثّل الشبكة؟',[`${d(h)} × ${d(w)}`,`${d(h)} × ${d(w+1)}`,`${d(h+1)} × ${d(w)}`,`${d(h)} + ${d(w)}`],`عدد الصفوف ${d(h)}، وفي كل صف ${d(w)}، فالجملة ${d(h)} × ${d(w)}.`,grid(w,h,1)]}],[
-()=>{const m=R(4,8);let n;do n=R(1,m-1);while(2*n==m);return['ما الكسر الذي يمثّل الجزء الملوّن؟',[F(n,m),F(m-n,m),F(n,m+1),F(m,n)],`الأجزاء كلها ${d(m)}، والملوّن منها ${d(n)}.`,`<svg width="320" viewBox="0 0 324 64" role="img" aria-label="شريط مقسّم">${Array.from({length:m},(_,i)=>`<rect x="${2+i*320/m}" y="2" width="${320/m}" height="60" fill="${i>=m-n?'#d9534a':'#fff'}" stroke="#0d2b86" stroke-width="3"/>`).join('')}</svg>`]},
-()=>{const a=shuf([2,3,4,5,6,8,10]).slice(0,4).sort((x,y)=>x-y);return['أيّ الكسور التالية هو الأكبر؟',a.map(x=>F(1,x)),`إذا تساوى البسط فالكسر الأكبر هو صاحب المقام الأصغر، أي ${F(1,a[0])}.`]},
-()=>{const k=R(2,5),c=R(3,9),n=k*c;return[`لدى خالد ${d(n)} من الطوابع. أعطى أخاه ${F(1,k)} الطوابع. كم طابعًا أعطاه؟`,num(c,[n-k,n-c,c+2]),`نقسم ${d(n)} ÷ ${d(k)} = ${d(c)}.`]}],[
-()=>{const w=R(5,9),h=R(2,4),c=2*(w+h);return['ما محيط المستطيل المرسوم بالسنتمترات؟',num(c,[w+h,w*h,c+2]),`${d(w)} + ${d(h)} + ${d(w)} + ${d(h)} = ${d(c)}.`,`<svg width="280" viewBox="0 0 280 150" role="img" aria-label="مستطيل طوله ${d(w)} وعرضه ${d(h)}"><rect x="60" y="8" width="210" height="100" fill="#cdf1f6" stroke="#0d2b86" stroke-width="4"/><g font-size="19" font-weight="700" fill="#0d2b86" text-anchor="middle"><text x="165" y="136">${d(w)} سم</text><text x="29" y="64">${d(h)} سم</text></g></svg>`]},
-()=>{const w=R(4,7),h=R(2,4),c=w*h;return['كم وحدة مربعة مساحة الشكل؟',num(c,[2*(w+h),c+w,c-1]),`في كل صف ${d(w)} مربعات، وعدد الصفوف ${d(h)}: ${d(w)} × ${d(h)} = ${d(c)}.`,grid(w,h)]},
-()=>{const N={3:'مثلث',4:'مربع',5:'خماسي',6:'سداسي'},n=R(3,6);return['ما اسم هذا الشكل؟',[N[n],...Object.keys(N).filter(x=>x!=n).map(x=>N[x])],`عدد أضلاعه ${d(n)}، فهو ${N[n]}.`,poly(n)]},
-()=>{const n=R(3,9);return[`كم سنتمترًا في ${d(n)} أمتار؟`,num(n*100,[n*10,n*1000,n]),`المتر الواحد ١٠٠ سنتمتر، إذن ${d(n)} × ١٠٠ = ${d(n*100)}.`]}],[
-()=>{const s=R(3,9),a=R(2,30),c=a+4*s;return[`ما العدد التالي في النمط؟ ${[0,1,2,3].map(i=>d(a+i*s)).join(' ، ')} ، ...`,num(c,[c+1,c-1,c+s]),`يزيد النمط ${d(s)} كل مرة: ${d(a+3*s)} + ${d(s)} = ${d(c)}.`]},
-()=>{const N=['تفاح','موز','برتقال','عنب'],v=shuf([3,4,5,6,7,8,9,10]).slice(0,4),o=shuf([0,1,2,3]).slice(0,2).sort((a,b)=>v[b]-v[a]),c=v[o[0]]-v[o[1]];return[`يبيّن التمثيل الفاكهة المفضلة لطلاب الصف. كم يزيد عدد من اختاروا ال${N[o[0]]} على من اختاروا ال${N[o[1]]}؟`,num(c,[v[o[0]],v[o[1]],v[o[0]]+v[o[1]]]),`${d(v[o[0]])} − ${d(v[o[1]])} = ${d(c)}.`,`<div style="max-width:420px">${N.map((n,i)=>`<div style="display:grid;grid-template-columns:64px 1fr 32px;gap:8px;align-items:center;margin:6px 0"><span>${n}</span><i style="height:28px;border-radius:6px;background:${['#d9534a','#ffc933','#f58a1f','#8b5cc9'][i]};width:${v[i]*10}%"></i><b>${d(v[i])}</b></div>`).join('')}</div>`]}]];
-
 const pack=(s,q,p)=>{const k=shuf([0,1,2,3]);return{s,t:q[0],o:k.map(i=>q[1][i]),a:k.indexOf(0),e:q[2],v:q[3]||'',p}};
 const rq=(t,s)=>pack(s,[...TX[t][2][s]],t);
-const mq=(s,n)=>{const g=[];while(g.length<n)g.push(...shuf(G[s]));return g.slice(0,n).map(f=>pack(s,f()))};
 const six=[0,1,2,3,4,5];
 function build(sub,type,skill,p){
- if(type==0){const n=p.att.filter(a=>a.sub==sub&&a.type==0).length%2*2;return sub?six.flatMap(s=>mq(s,2)):[n,n+1].flatMap(t=>six.map(s=>rq(t,s)))}
- if(type==1)return sub?(skill<0?six.flatMap(s=>mq(s,1)):mq(skill,6)):(skill<0?(t=>six.map(s=>rq(t,s)))(R(4,7)):shuf([4,5,6,7]).map(t=>rq(t,skill)));
- return weak(p,sub).flatMap(s=>sub?mq(s,3):shuf([4,5,6,7]).slice(0,3).map(t=>rq(t,s)));
+ if(type==0){const n=p.att.filter(a=>a.sub==sub&&a.type==0).length%2*2;return [n,n+1].flatMap(t=>six.map(s=>rq(t,s)))}
+ if(type==1)return skill<0?(t=>six.map(s=>rq(t,s)))(R(4,7)):shuf([4,5,6,7]).map(t=>rq(t,skill));
+ return weak(p,sub).flatMap(s=>shuf([4,5,6,7]).slice(0,3).map(t=>rq(t,s)));
 }
 const pc=x=>x&&x[1]?Math.round(100*x[0]/x[1]):0;
 const tot=a=>pc(a.sk.reduce((t,x)=>[t[0]+x[0],t[1]+x[1]],[0,0]));
@@ -202,7 +174,7 @@ let S={pl:{},cur:'',sub:0,draft:{}},T=[],view='home',res=null,cls='',tsub=0,sure
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
 const save=()=>{try{localStorage.setItem('midmar1',JSON.stringify(S))}catch{}};
 const saveT=()=>{try{localStorage.setItem('midmar1t',JSON.stringify(T))}catch{}};
-S=load('midmar1',S);T=load('midmar1t',T);
+S=load('midmar1',S);S.sub=0;for(const k in S.pl)if(S.pl[k].quiz?.sub)delete S.pl[k].quiz;T=load('midmar1t',T);
 const P=()=>S.pl[S.cur];
 const go=v=>{view=v;render();scrollTo(0,0)};
 const on=(i,f)=>{const e=$(i);if(e)e.onclick=f};
@@ -234,7 +206,7 @@ function home(){
    const k=n+'|'+$('cl').value;S.pl[k]=S.pl[k]??{id:Math.random().toString(36).slice(2,9),name:n,cls:$('cl').value,att:[]};S.pl[k].c=f.c;S.cur=k;S.draft={};save();go('home')};
   return}
  const l=last(p,S.sub),w=weak(p,S.sub);
- app.innerHTML=`<div class="subs">${SUB.map((s,i)=>`<button data-i="${i}" aria-pressed="${i==S.sub}">${s}</button>`).join('')}</div><div class="in stack">
+ app.innerHTML=`<div class="in stack">
  ${p.quiz?`<div class="tip row"><b style="flex:1 1 200px">لديك اختبار ${TYPE[p.quiz.type]} لم يكتمل في ${SUB[p.quiz.sub]}.</b><button id="cont">أكمل السباق</button></div>`:''}
  <h2>أهلًا ${esc(p.name.split(' ')[0])}، اختر الشوط</h2><div class="types">
  <div class="type">${ICO[0]}<h3>تشخيصي</h3><p>${d(12)} سؤالًا، والوقت ${d(20)} دقيقة. تظهر النتيجة في النهاية.</p><button id="t0">${l?'أعد القياس بأسئلة أخرى':'ابدأ التشخيص'}</button></div>
@@ -242,7 +214,6 @@ function home(){
  <div class="type">${ICO[2]}<h3>علاجي</h3><p>${!l?'يُفتح بعد الاختبار التشخيصي.':w.length?'مهاراتك التي تحتاج تقوية: '+w.map(s=>SK[S.sub][s]).join('، ')+'.':'أتقنت كل المهارات في آخر تشخيص، لا تحتاج علاجًا.'}</p><button id="t2"${w.length?'':' disabled'}>ابدأ العلاج</button></div></div>
  ${l?`<h2>مضمار مهاراتي في ${SUB[S.sub]}</h2><div>${six.map(s=>lane(SK[S.sub][s],pc(l.sk[s]),p.c)).join('')}</div><button id="send">أرسل نتائجي للمعلمة</button>`:''}
  <div><button class="btn l" id="sw">تبديل الطالب</button></div></div>`;
- all('.subs button',i=>{S.sub=i;save();home()});
  on('cont',()=>go('quiz'));on('t0',()=>start(0));on('t1',()=>go('pick'));on('t2',()=>start(2));on('sw',()=>{S.cur='';save();go('home')});
  on('send',()=>{res=l;go('res');$('sendbox').scrollIntoView()});
 }
@@ -271,7 +242,7 @@ function finish(out){const p=P(),z=p.quiz,sk=six.map(()=>[0,0]);z.q.forEach((q,i
  const {rev,out:o_,used,...a}=res;p.att.push(a);delete p.quiz;S.sub=z.sub;save();go('res');if(tot(a)>=50)[0,350,700].forEach((t,i)=>setTimeout(()=>burst(innerWidth*[.5,.2,.8][i],innerHeight*.35,30,PAL),t))}
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
-const msg=(p,a)=>{const f=[0,1].flatMap(s=>{const x=p.att.filter(a=>a.sub==s&&a.type==0);return x.length>1?[x[0],x[x.length-1]]:x}),k=p.att.filter(a=>a.type==2).slice(-2);
+const msg=(p,a)=>{const f=[0].flatMap(s=>{const x=p.att.filter(a=>a.sub==s&&a.type==0);return x.length>1?[x[0],x[x.length-1]]:x}),k=p.att.filter(a=>a.type==2&&!a.sub).slice(-2);
  return `مضمار نافس: ${p.name}، فصل ${p.cls}\n${SUB[a.sub]}، ${TYPE[a.type]}: ${d(tot(a))}٪\nالرمز:\nNF1.${enc([p.id,p.name,p.cls,[...f,...k].map(a=>[a.id,a.sub,a.type,a.d,a.sk])])}.`};
 function result(){
  const p=P(),a=res,x=tot(a),sk=six.filter(s=>a.sk[s][1]),m=msg(p,a),w=weak(p,a.sub);
@@ -284,7 +255,7 @@ function result(){
  on('cp',async()=>{try{await navigator.clipboard.writeText(m);$('cp').textContent='تم النسخ'}catch{const t=$('mt');t.hidden=false;t.value=m;t.select()}});
 }
 function parse(txt){let ok=0,bad=0;for(const m of txt.matchAll(/NF1\.([\w-]+)/g))try{const [id,n,c,at]=dec(m[1]);
- const A=at.filter(a=>(a[1]==0||a[1]==1)&&(a[2]==0||a[2]==2)&&a[4].length==6).map(a=>({id:String(a[0]),sub:+a[1],type:+a[2],d:String(a[3]).slice(0,5),sk:a[4].map(x=>{const t=Math.min(20,Math.max(0,+x[1]||0));return[Math.min(t,Math.max(0,+x[0]||0)),t]})}));
+ const A=at.filter(a=>a[1]==0&&(a[2]==0||a[2]==2)&&a[4].length==6).map(a=>({id:String(a[0]),sub:+a[1],type:+a[2],d:String(a[3]).slice(0,5),sk:a[4].map(x=>{const t=Math.min(20,Math.max(0,+x[1]||0));return[Math.min(t,Math.max(0,+x[0]||0)),t]})}));
  if(!A.length)throw 0;let s=T.find(t=>t.id==id);if(!s){s={id:String(id).slice(0,12),name:String(n).slice(0,40),cls:String(c).slice(0,6),att:[]};T.push(s)}
  for(const a of A)if(!s.att.some(b=>b.id==a.id))s.att.push(a);ok++}catch{bad++}
  return[ok,bad]}
@@ -293,7 +264,7 @@ function teach(note=''){
  const src=demo?DEMO:T,L=src.filter(s=>!cls||s.cls==cls).filter(s=>last(s,tsub)),av=six.map(s=>[s,pc(L.reduce((t,p)=>{const x=last(p,tsub).sk[s];return[t[0]+x[0],t[1]+x[1]]},[0,0]))]),wk=[...av].sort((a,b)=>a[1]-b[1]).slice(0,3);
  app.innerHTML=`<div class="in stack"><h2>لوحة المعلمة</h2><p>الصقي هنا رسائل الطلاب والطالبات كلها دفعة واحدة، واللوحة تستخرج النتائج وتجمعها.</p><textarea id="tx" rows="4" aria-label="رسائل النتائج">${esc(S.tx||'')}</textarea>
  <div class="row"><button id="add">أضيفي النتائج</button>${!T.length||demo?`<button class="btn l" id="dm">${demo?'إخفاء المثال':'شاهدي مثالًا'}</button>`:''}</div><p id="nt" role="status"><b>${note}</b></p>
- ${src.length?`<div class="row"><label style="flex:1 1 130px">الفصل<select id="fc"><option value="">كل الفصول</option>${CL.map(c=>`<option${c==cls?' selected':''}>${c}</option>`).join('')}</select></label><label style="flex:1 1 130px">المادة<select id="fs">${SUB.map((s,i)=>`<option value="${i}"${i==tsub?' selected':''}>${s}</option>`).join('')}</select></label></div>${demo?'<p><b>هذه بيانات مثال وليست لطلاب حقيقيين.</b></p>':''}`:'<p>لا توجد نتائج بعد.</p>'}</div>
+ ${src.length?`<div class="row"><label style="flex:1 1 130px">الفصل<select id="fc"><option value="">كل الفصول</option>${CL.map(c=>`<option${c==cls?' selected':''}>${c}</option>`).join('')}</select></label></div>${demo?'<p><b>هذه بيانات مثال وليست لطلاب حقيقيين.</b></p>':''}`:'<p>لا توجد نتائج بعد.</p>'}</div>
  ${L.length?`<section class="weak"><div class="in"><h2>أضعف ٣ مهارات</h2><ol>${wk.map(([s,x])=>{const g=L.filter(p=>pc(last(p,tsub).sk[s])<80);return `<li>${SK[tsub][s]}<strong>${d(x)}٪</strong><span class="sm">${g.length?'مجموعة العلاج: '+g.map(p=>esc(p.name)).join('، '):'الجميع أتقنها'}</span></li>`}).join('')}</ol></div></section>
  <div class="in stack"><h2>إتقان المهارات</h2><div>${av.map(([s,x])=>lane(SK[tsub][s],x,0)).join('')}</div><h2>${d(L.length)} من الطلاب والطالبات</h2>
  <table><thead><tr><th>الاسم</th><th>الفصل</th><th>أول قياس</th><th>آخر قياس</th></tr></thead><tbody>${L.map(p=>[p,tot(last(p,tsub))]).sort((a,b)=>a[1]-b[1]).map(([p,x])=>{const f=p.att.filter(a=>a.sub==tsub&&a.type==0);return `<tr><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td>${d(tot(f[0]))}٪</td><td><b>${f.length>1?d(x)+'٪':'لم يُعد'}</b></td></tr>`}).join('')}</tbody></table>
@@ -301,7 +272,7 @@ function teach(note=''){
  $('tx').oninput=()=>{S.tx=$('tx').value;save()};
  on('add',()=>{const [a,b]=parse($('tx').value);if(a){demo=false;S.tx='';save();saveT()}teach(a?`أُضيفت ${d(a)} من الرسائل.${b?` وتعذرت قراءة ${d(b)}، اطلبي إعادة إرسالها كاملة.`:''}`:'لم أجد رمز نتيجة صالحًا. تأكدي من لصق الرسالة كاملة.')});
  on('dm',()=>{demo=!demo;teach()});on('rm',()=>{if(sure){T=[];saveT()}sure=!sure;const y=scrollY;teach();scrollTo(0,y)});
- if($('fc')){$('fc').onchange=e=>{cls=e.target.value;teach()};$('fs').onchange=e=>{tsub=+e.target.value;teach()}}
+ if($('fc')){$('fc').onchange=e=>{cls=e.target.value;teach()};}
 }
 $('nHome').onclick=()=>go('home');$('nTeach').onclick=()=>{sure=false;go('teach')};
 const hot=window.claude?.hot;hot?.snapshot(()=>({view:view=='res'?'home':view}));
